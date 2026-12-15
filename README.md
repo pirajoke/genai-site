@@ -1,2 +1,12 @@
-# genai-site
-GEN.AI — сайт-предложение для генеалогических агентств
+# GEN.AI — сайт для генеалогических агентств
+
+Одна статичная страница: `site/index.html` и картинки рядом.
+Каждый push в `main`, который меняет `site/`, выкладывает сайт на GitHub Pages
+(workflow `.github/workflows/pages.yml`).
+
+- Сайт: https://pirajoke.github.io/genai-site/
+- Правки: ветка → PR → merge в `main` (merge = выкладка).
+- Проверки (Playwright): `cd shot && npm install && node s21.mjs all && node tl.mjs`
+  — переполнение, битые картинки, шрифты, ошибки консоли на 1440 / 820 / 390.
+
+Черновик: цены не утверждены, отзывы помечены «пример».

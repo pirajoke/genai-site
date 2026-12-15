@@ -1,0 +1,4 @@
+import { chromium } from 'playwright-core'; import path from 'path'; import { pathToFileURL } from 'url';
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+for(const a of process.argv.slice(2)){const [n,sel,w]=a.split('|');const p=await b.newPage({viewport:{width:+w||1440,height:(+w||1440)<600?844:900}});await p.goto(pathToFileURL(path.resolve(import.meta.dirname,'../brand',n,'index.html')).href);await p.waitForTimeout(2500);const e=p.locator(sel).first();await e.scrollIntoViewIfNeeded();await p.waitForTimeout(900);await e.screenshot({path:path.resolve(import.meta.dirname,'../old',`s-${n}-${sel.replace(/\W/g,'')}-${w||1440}.jpg`),type:'jpeg',quality:82});await p.close()}
+console.log('ok');setTimeout(()=>process.exit(0),1500);await b.close();process.exit(0)

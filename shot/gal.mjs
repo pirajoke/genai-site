@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const root=path.resolve(import.meta.dirname,'../gallery'); const T={html:'text/html',jpg:'image/jpeg',webp:'image/webp',png:'image/png'};
+const s=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(e?'':d)})}).listen(0,'127.0.0.1');
+await new Promise(r=>s.once('listening',r)); const u=`http://127.0.0.1:${s.address().port}/index.html`;
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+for(const [n,w,h] of [['desk',1440,900],['phone',390,844]]){const p=await b.newPage({viewport:{width:w,height:h}});const er=[];p.on('console',m=>m.type()==='error'&&!m.location().url.includes('favicon')&&er.push(m.text()));p.on('pageerror',e=>er.push(String(e)));p.on('response',r=>r.status()>=400&&!r.url().includes('favicon')&&er.push(r.status()+' '+r.url()));
+await p.goto(u);await p.waitForTimeout(900);await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)});console.log(n,'broken thumbs',await p.evaluate(()=>[...document.images].filter(i=>!i.naturalWidth).length));await p.screenshot({path:`gal-${n}.jpg`,type:'jpeg',quality:80,fullPage:true});const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+const seen=[];await p.click('#o21');for(let i=0;i<21;i++){await p.waitForTimeout(900);const f=p.frames()[1];seen.push((await p.textContent('#vt'))+'|'+(await f?.title()));if(i==0)await p.screenshot({path:`gal-${n}-open.jpg`,type:'jpeg',quality:80});await p.click('#next')}
+await p.waitForTimeout(300);await p.click('#close');await p.waitForTimeout(200);console.log(n,'overflow',over,'closed',await p.isHidden('#view'),er.length?er:'no errors');console.log(seen.join('\n'))}
+await b.close();s.close();
