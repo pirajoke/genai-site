@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>GEN.AI — предложение для агентств</title>
-<meta name="claude:search" content="Коммерческое предложение GEN.AI для генеалогических агентств (B2B): пилот 25 000 ₽ на одном заказе, поиск по 21 источнику, чтение рукописей, запросы с шифром дела и звонки голосового агента в архивы, сводка без дублей и выгрузка GEDCOM, статусы фактов, тарифы от 75 000 ₽ под ключ.">
+<meta name="claude:search" content="Коммерческое предложение GEN.AI для генеалогических агентств (B2B): пилот 25 000 ₽ на одном заказе, поиск по 30+ источникам, чтение рукописей, запросы с шифром дела и звонки в архивы, GEDCOM, CRM-система и рабочий ИИ-агент для команды с поиском по именам и документам.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@900&amp;family=Ponomar&amp;family=Great+Vibes&amp;family=Marck+Script&amp;family=PT+Mono&amp;family=Handjet:wght@700&amp;display=swap">
@@ -135,7 +135,8 @@ box-shadow:inset 0 0 0 6px #ffffff55,inset 0 0 0 7.5px #10243acc,inset 0 14px 18
 .days button:hover,.slots button:hover{transform:translateY(-2px)}.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--ink);color:#fff}
 .book .cta{margin-top:16px;width:100%;justify-content:center;border:0;font:700 16px/1.2 "Sofia Sans",sans-serif;cursor:pointer}
 .booked{position:absolute;right:18px;top:44px;padding:8px 14px 10px;border:5px double #c42c10;color:#c42c10;font:900 28px/1 var(--now);rotate:-9deg;background:#fffffff0;pointer-events:none}.booked[hidden]{display:none}.booked:not([hidden]){animation:thump .45s cubic-bezier(.2,1.2,.4,1) both}
-.bk-note{margin-top:10px;font-size:14px}
+.bk-go{margin-top:12px;padding:12px;background:var(--pale);border:2px solid var(--ink);display:grid;gap:8px;text-align:center}.bk-go[hidden]{display:none}.bk-go .cta{margin-top:0;background:var(--red);color:var(--ink)}.bk-go .cta:hover{background:var(--ink);color:#fff}.bk-go a:not(.cta){font:700 14px/1.3 var(--type);min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+.bk-note{margin-top:10px;font-size:14px}.bk-note a{font-weight:700}
 .arch{position:relative;aspect-ratio:1700/1133;overflow:hidden;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);--p:1}
 .arch .wall{position:absolute;inset:0;height:100%}
 .drw{position:absolute;left:41.18%;top:9.09%;width:58.82%;container-type:inline-size;transform-origin:44% 56%;transform:scale(calc(.24 + .76*var(--p)));opacity:min(1,calc(var(--p)*8));filter:drop-shadow(calc(-14px*var(--p)) calc(16px*var(--p)) calc(16px*var(--p)) #10243a80)}
@@ -187,7 +188,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .rv-ph{position:absolute;top:16px;right:16px;padding:4px 12px;border:1px solid #ffb3a3;background:#ff4a2b2e;color:#ffd9cf;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em}
 .rv figcaption b{display:block;font:900 22px/1.05 var(--now);letter-spacing:.01em}.rv figcaption small{display:block;margin-top:3px;font-size:14px;color:var(--sky)}
 .rv blockquote{margin:16px 0 0}.rv blockquote p{font-size:18px;line-height:1.45;font-weight:600;text-wrap:pretty}.rv blockquote p::before{content:"«";color:var(--red);font:900 30px/0 var(--now);margin-right:2px}.rv blockquote p::after{content:"»";color:var(--red);font:900 30px/0 var(--now);margin-left:2px}
-.rv-note{margin-top:26px;font-size:14px;color:#ffb3a3}
+.rv-note{margin-top:26px;font-size:15px;color:var(--sky)}.rv-note a{font-weight:700;color:#fff}
 @media(min-width:901px){.rv:nth-child(2){translate:0 30px}.rv-grid+.rv-note{margin-top:52px}}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s var(--out);transition-delay:calc(var(--k)*.12s)}.js .rv-grid.in .rv{opacity:1;transform:none}
 @media(max-width:900px){.uc-head{grid-template-columns:1fr}.file-in{grid-template-columns:1fr}.was{border-right:0;border-bottom:2px dashed #10243a55}
@@ -244,7 +245,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <filter id="rough" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="9" result="m"/><feColorMatrix in="m" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.95" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></svg>
 
 <header id="top" class="hero">
-<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI</a><nav aria-label="По странице"><a href="#split">Что берём</a><a href="#pilot">Пилот</a><a href="#case">Кейс</a><a href="#terms">Условия</a><a href="#price">Тарифы</a></nav><a class="cta" href="#call">Созвон 30 минут</a></div>
+<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI</a><nav aria-label="По странице"><a href="#split">Что берём</a><a href="#pilot">Пилот</a><a href="#sources">30+ баз</a><a href="#system">CRM и агент</a><a href="#price">Тарифы</a></nav><a class="cta" href="#call">Созвон 30 минут</a></div>
 <div class="scene" id="scene">
 <i class="cloud c3"></i><i class="cloud c1"></i><i class="cloud c2"></i>
 <div class="address stripe">
@@ -252,7 +253,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <svg class="postm" viewBox="0 0 130 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="9" fill="currentColor">GEN.AI</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">15.12.26</text></svg>
 <p class="for">B2B ИИ-генеалог для агентств</p>
 <h1 aria-label="Архивы берём на себя"><span aria-hidden="true">Архивы берём</span> <span class="from" id="from" aria-hidden="true"><b class="now">на себя</b></span></h1>
-<p>Снимаем рутину по заказам вашего агентства: поиск по 21 архивной базе с вариантами фамилии, чтение рукописей, обзвон архивов и запросы с шифром дела. На выходе — досье со статусами, таблица без дублей и GEDCOM.</p>
+<p>Снимаем рутину по 30+ архивным базам: поиск с вариантами фамилии, чтение рукописей, обзвон архивов и запросы с шифром дела. А для команды собираем CRM и рабочего агента под заметки, клиентов и поиск по документам.</p>
 <p class="deal"><b>25 000 ₽</b><span>пилот на одном заказе или тупиковой ветке</span></p>
 <div class="actions"><a class="cta" href="#call">Записаться на созвон</a><a href="#pilot">Как идёт пилот ↓</a></div>
 <p class="only">Только B2B: работаем под брендом вашего агентства. С клиентами общаетесь вы.</p>
@@ -299,7 +300,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <ol class="letter" data-in>
 <li style="--i:0"><img src="cut-1.webp" alt="Специалист агентства беседует с клиентом за столом"><h3 class="f2">Анкета</h3><p><span class="who">GEN.AI</span>Разбираем анкету и интервью семьи. Каждую зацепку фиксируем со статусом «рассказ» и цитатой.</p></li>
 <li style="--i:1"><img src="cut-2.webp" alt="Карта и компас"><h3 class="f0">План поиска</h3><p><span class="who">GEN.AI</span>Подбираем фонды, приходы и уезды под годы, веру и сословие. Строим варианты фамилии.</p></li>
-<li style="--i:2"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f4">Поиск и парсинг</h3><p><span class="who">GEN.AI</span>Ищем по 21 базе, читаем рукописи, сводим факты в таблицу без дублей и GEDCOM.</p></li>
+<li style="--i:2"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f4">Поиск и парсинг</h3><p><span class="who">GEN.AI</span>Ищем по 30+ базам, читаем рукописи, сводим факты в таблицу без дублей и GEDCOM.</p></li>
 <li style="--i:3"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p><span class="who">GEN.AI</span>Готовим запрос с шифром дела. Агент звонит в архив уточнить порядок, отдаёт запись и текст.</p></li>
 <li style="--i:4" class="you"><img src="cut-5.webp" alt="Руки специалиста держат найденный документ"><h3 class="f5">Сверка</h3><p><span class="who">Ваш специалист</span>Получает досье со статусами, проверяет выводы и вручает результат клиенту.</p></li>
 </ol>
@@ -314,7 +315,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <div class="col was"><small>Вы передаёте</small><h3>Вход по заказу</h3><ul><li>Анкету клиента и расшифровку интервью семьи</li><li>То, что агентство уже нашло (даже если это тупик)</li><li>Подпись клиента или доверенность для архивных запросов</li><li>Контакт ведущего генеалога для вопросов по сверке</li></ul></div>
 <div class="col ai"><small>Делает GEN.AI</small><h3>Пять этапов</h3><ul>
 <li style="--k:0"><i></i>Разбирает интервью и строит карту фондов<b>шаг 1</b></li>
-<li style="--k:1"><i></i>Ищет по 21 базе с вариантами фамилии<b>шаг 2</b></li>
+<li style="--k:1"><i></i>Ищет по 30+ базам с вариантами фамилии<b>шаг 2</b></li>
 <li style="--k:2"><i></i>Читает сканы и ставит точные шифры дел<b>шаг 3</b></li>
 <li style="--k:3"><i></i>Звонит в архив и готовит текст запроса<b>шаг 4</b></li>
 <li style="--k:4"><i></i>Собирает досье со статусами и GEDCOM<b>шаг 5</b></li></ul></div>
@@ -325,15 +326,15 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 
 <section class="src" id="sources">
 <div class="src-grid">
-<div><h2>Где ищем</h2><p class="lead">По 21 оцифрованному архиву и базе GEN.AI ищет одновременно — с учётом дореволюционной орфографии и вариантов фамилии. Там, где сканов онлайн нет, находит шифр дела, прозванивает архив и готовит запрос.</p>
-<ul class="src-pts"><li>Метрические книги, исповедные росписи и ревизские сказки</li><li>Губернские ведомости, адрес-календари и перепись 1897</li><li>Региональные госархивы, ЗАГС и архивы соседних стран</li><li>Международные базы (FamilySearch, MyHeritage, Geni, JewishGen)</li></ul></div>
+<div><h2>Где ищем</h2><p class="lead">По 30+ оцифрованным архивам и базам GEN.AI ищет одновременно — с учётом дореволюционной орфографии и вариантов фамилии. Там, где сканов онлайн нет, находит шифр дела, прозванивает архив и готовит запрос.</p>
+<ul class="src-pts"><li>Метрические книги, исповедные росписи, брачные обыски и ревизии</li><li>РГИА, РГАДА, ЦГИА СПб, ЦГА Москвы, госархивы регионов и ЗАГС</li><li>Архивы соседних стран: НИАБ, Raduraksti, Epaveldas, Saaga, Szukaj w Archiwach</li><li>Международные базы (FamilySearch, MyHeritage, Ancestry, Geni, JewishGen)</li></ul></div>
 <div><div class="board"><div class="tiles" data-in aria-label="Источники, где ищет GEN.AI">
-<span class="tl e edge" style="--x:0;--y:0"></span><span class="tl e" style="--x:1;--y:0"></span><span class="tl" style="--x:2;--y:0;--d:6">Губерн&shy;ские ведо&shy;мости</span><span class="tl e" style="--x:3;--y:0"></span><span class="tl" style="--x:4;--y:0;--d:6">Szukaj w&nbsp;Archi&shy;wach</span><span class="tl e" style="--x:5;--y:0"></span><span class="tl e edge" style="--x:6;--y:0"></span>
-<span class="tl e edge" style="--x:0;--y:1"></span><span class="tl" style="--x:1;--y:1;--d:7">Гос&shy;архивы регионов</span><span class="tl" style="--x:2;--y:1;--d:4">Исповед&shy;ные росписи</span><span class="tl" style="--x:3;--y:1;--d:3">Family&shy;Search</span><span class="tl" style="--x:4;--y:1;--d:4">MyHeri&shy;tage</span><span class="tl" style="--x:5;--y:1;--d:7">НИАБ</span><span class="tl e edge" style="--x:6;--y:1"></span>
+<span class="tl e edge" style="--x:0;--y:0"></span><span class="tl" style="--x:1;--y:0;--d:6">Клировые ведо&shy;мости</span><span class="tl" style="--x:2;--y:0;--d:6">Губерн&shy;ские ведо&shy;мости</span><span class="tl" style="--x:3;--y:0;--d:5">Памят&shy;ные книжки</span><span class="tl" style="--x:4;--y:0;--d:6">Szukaj w&nbsp;Archi&shy;wach</span><span class="tl" style="--x:5;--y:0;--d:6">Брачные обыски</span><span class="tl e edge" style="--x:6;--y:0"></span>
+<span class="tl edge" style="--x:0;--y:1;--d:7">РГИА</span><span class="tl" style="--x:1;--y:1;--d:7">Гос&shy;архивы регионов</span><span class="tl" style="--x:2;--y:1;--d:4">Исповед&shy;ные росписи</span><span class="tl" style="--x:3;--y:1;--d:3">Family&shy;Search</span><span class="tl" style="--x:4;--y:1;--d:4">MyHeri&shy;tage</span><span class="tl" style="--x:5;--y:1;--d:7">НИАБ</span><span class="tl edge" style="--x:6;--y:1;--d:7">РГАДА</span>
 <span class="tl edge" style="--x:0;--y:2;--d:6">Raduraksti</span><span class="tl" style="--x:1;--y:2;--d:5">Geni</span><span class="tl" style="--x:2;--y:2;--d:2">Яндекс, поиск по архивам</span><span class="tl hub" style="--x:3;--y:2;--d:0"><svg aria-hidden="true"><use href="#g"/></svg>GEN.AI</span><span class="tl" style="--x:4;--y:2;--d:2">Метри&shy;ческие книги</span><span class="tl" style="--x:5;--y:2;--d:5">ЗАГС</span><span class="tl edge" style="--x:6;--y:2;--d:6">Epaveldas</span>
-<span class="tl e edge" style="--x:0;--y:3"></span><span class="tl" style="--x:1;--y:3;--d:7">Jewish&shy;Gen</span><span class="tl" style="--x:2;--y:3;--d:4">Посемей&shy;ные списки</span><span class="tl" style="--x:3;--y:3;--d:3">Ревиз&shy;ские сказки</span><span class="tl" style="--x:4;--y:3;--d:4">Рассказы родни</span><span class="tl" style="--x:5;--y:3;--d:7">Родовод</span><span class="tl e edge" style="--x:6;--y:3"></span>
-<span class="tl e edge" style="--x:0;--y:4"></span><span class="tl e" style="--x:1;--y:4"></span><span class="tl" style="--x:2;--y:4;--d:6">Перепись 1897</span><span class="tl e" style="--x:3;--y:4"></span><span class="tl" style="--x:4;--y:4;--d:6">Адрес-кален&shy;дари</span><span class="tl e" style="--x:5;--y:4"></span><span class="tl e edge" style="--x:6;--y:4"></span>
-</div></div><p class="src-flow">источник → запись → статус → досье + gedcom</p></div>
+<span class="tl edge" style="--x:0;--y:3;--d:7">Saaga</span><span class="tl" style="--x:1;--y:3;--d:7">Jewish&shy;Gen</span><span class="tl" style="--x:2;--y:3;--d:4">Посемей&shy;ные списки</span><span class="tl" style="--x:3;--y:3;--d:3">Ревиз&shy;ские сказки</span><span class="tl" style="--x:4;--y:3;--d:4">Рассказы родни</span><span class="tl" style="--x:5;--y:3;--d:7">Родовод</span><span class="tl edge" style="--x:6;--y:3;--d:7">Ancestry</span>
+<span class="tl e edge" style="--x:0;--y:4"></span><span class="tl" style="--x:1;--y:4;--d:6">ЦГА Москвы</span><span class="tl" style="--x:2;--y:4;--d:6">Перепись 1897</span><span class="tl" style="--x:3;--y:4;--d:5">ЦГИА СПб</span><span class="tl" style="--x:4;--y:4;--d:6">Адрес-кален&shy;дари</span><span class="tl" style="--x:5;--y:4;--d:6">Некро&shy;поли</span><span class="tl e edge" style="--x:6;--y:4"></span>
+</div></div><p class="src-flow">30+ источников → запись → статус → досье + gedcom</p></div>
 </div>
 </section>
 
@@ -350,16 +351,16 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 </div>
 </section>
 
-<section class="proof" id="proof">
-<h2>Что ваш специалист вручает клиенту</h2>
-<p class="lead">Не разрозненные скриншоты, а структурированное досье и GEDCOM: у каждого факта — источник, шифр и статус. Специалист видит их раньше клиента и решает, что идёт в итог.</p>
+<section class="proof" id="system">
+<h2>CRM-система и свой агент для команды</h2>
+<p class="lead">Можем создать под ваше агентство не просто поиск, а единую систему работы: ИИ-агент помогает исследователям в раскопках и систематизирует все материалы в удобной архитектуре.</p>
 <div class="facts stripe">
-<div data-in><span><strong>Мария Воронина родилась в Заречье в 1884 году</strong><small>Метрическая книга, ф. 160, оп. 7, д. 2231</small></span><b class="tag ok" style="--r:-4deg">Доказано</b></div>
-<div data-in><span><strong>Иван Воронин из соседней записи, вероятно, отец Марии</strong><small>Совпадают отчество и деревня</small></span><b class="tag may" style="--r:3deg">Вероятно</b></div>
-<div data-in><span><strong>Воронины держали пасеку</strong><small>Семейное интервью</small></span><b class="tag told" style="--r:-2deg">Рассказ</b></div>
-<div data-in><span><strong>Семья могла переехать после 1884 года</strong><small>Нужны книги соседнего прихода</small></span><b class="tag guess" style="--r:4deg">Гипотеза</b></div>
+<div data-in><span><strong>Рабочий агент в диалоге с командой</strong><small>Отвечает по ходу заказа, сопоставляет версии и подсказывает следующие фонды</small></span><b class="tag ok" style="--r:-4deg">Помогает</b></div>
+<div data-in><span><strong>Сброс заметок, сканов и данных клиентов</strong><small>Команда скидывает материалы в любом виде — ничего не теряется в чатах</small></span><b class="tag may" style="--r:3deg">Системно</b></div>
+<div data-in><span><strong>Архитектура поиска по именам и документам</strong><small>Мгновенный поиск по фамилиям, годам, приходам, шифрам дел и клиентам</small></span><b class="tag told" style="--r:-2deg">Архитектура</b></div>
+<div data-in><span><strong>Своя CRM под этапы вашего заказа</strong><small>Очередь дел, статусы фактов, архивные запросы и передача ветки внутри команды</small></span><b class="tag guess" style="--r:4deg">CRM-система</b></div>
 </div>
-<p class="note">Пример. Заказ, семья Ворониных и документы вымышлены.</p>
+<p class="note">Разворачиваем под контур вашего агентства как отдельный рабочий инструмент.</p>
 </section>
 
 <section class="trust" id="terms">
@@ -376,32 +377,32 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <h2>Тарифы B2B</h2>
 <p class="lead">Начинаем с пилота на одном заказе. После результата выбираете формат под вашу нагрузку и бюджет проектов.</p>
 <ul class="rates" data-in>
-<li class="rate" style="--k:0"><div><p class="den"><b>25 000 ₽</b><small>за заказ</small></p><h3 class="f2">Пилот</h3><ul><li>Один заказ или тупиковая ветка из вашей очереди</li><li>Поиск по 21 базе с вариантами фамилии и чтением сканов</li><li>Запросы с шифром дела + звонки в архив с записью</li><li>Досье со статусами, таблица без дублей и GEDCOM</li></ul></div><i class="postmark" aria-hidden="true">начать<br>здесь<br>GEN.AI</i></li>
+<li class="rate" style="--k:0"><div><p class="den"><b>25 000 ₽</b><small>за заказ</small></p><h3 class="f2">Пилот</h3><ul><li>Один заказ или тупиковая ветка из вашей очереди</li><li>Поиск по 30+ базам с вариантами фамилии и чтением сканов</li><li>Запросы с шифром дела + звонки в архив с записью</li><li>Досье со статусами, таблица без дублей и GEDCOM</li></ul></div><i class="postmark" aria-hidden="true">начать<br>здесь<br>GEN.AI</i></li>
 <li class="rate" style="--k:1"><div><p class="den"><b><i>от</i>75 000 ₽</b><small>за заказ</small></p><h3 class="f0">Под ключ</h3><ul><li>Работаем как внешний ИИ-отдел под брендом агентства</li><li>Глубокий разбор фондов, переписка и звонки по всему кейсу</li><li>Единая сводка находок с шифрами дел и статусами фактов</li><li>Ваш старший генеалог проверяет выводы и ведёт клиента</li></ul></div></li>
 </ul>
-<div class="more"><b>Другие форматы B2B</b><p><span>Инструменты · от 45 000 ₽ в месяц</span>Доступ вашей команды к поиску по базам, разбору рукописей, парсингу в GEDCOM и голосовому агенту для обзвона архивов.</p><p><span>Обучение команды · от 120 000 ₽ за курс</span>Практическое внедрение ИИ-процессов для ваших исследователей на реальных заказах агентства.</p></div>
+<div class="more"><b>Другие форматы B2B</b><p><span>Инструменты и агент · от 45 000 ₽ в месяц</span>Рабочий агент для общения и помощи команде в раскопках, поиск по 30+ базам, разбор рукописей, GEDCOM и звонки в архивы.</p><p><span>CRM и система знаний · от 120 000 ₽ за внедрение</span>Создаём под ваше агентство CRM-систему и архитектуру поиска по именам, документам и заметкам команды + обучаем исследователей.</p></div>
 <p class="note">Архивные сборы и пошлины оплачиваются отдельно. Объём ветки и формат договора согласуем на созвоне.</p>
 </section>
 
 <section class="rvs" id="reviews">
 <span class="kick">Примеры</span><h2>Что это меняет для агентства</h2>
 <div class="rv-grid" data-in>
-<figure class="rv" style="--k:0"><span class="rv-st"><img src="cut-3.webp" alt=""></span><span class="rv-ph">пример</span><figcaption><b>Руководитель агентства</b><small>очередь заказов на несколько месяцев</small></figcaption><blockquote><p>Запросы, звонки и сводку берёт GEN.AI. Наш специалист теперь проверяет находки, а не пишет письма в архивы.</p></blockquote></figure>
-<figure class="rv" style="--k:1"><span class="rv-st"><img src="cut-1.webp" alt=""></span><span class="rv-ph">пример</span><figcaption><b>Генеалог-основатель</b><small>семейное агентство, один специалист</small></figcaption><blockquote><p>Я работаю одна. GEN.AI для меня как ещё один сотрудник: ищет по базам и готовит запрос с шифром дела.</p></blockquote></figure>
-<figure class="rv" style="--k:2"><span class="rv-st"><img src="cut-2.webp" alt=""></span><span class="rv-ph">пример</span><figcaption><b>Исследователь</b><small>корни в Беларуси и Литве</small></figcaption><blockquote><p>Источники из трёх стран теперь в одном досье, без дублей. У каждой записи видно, чем она доказана.</p></blockquote></figure>
+<figure class="rv" style="--k:0"><span class="rv-st"><img src="cut-3.webp" alt=""></span><span class="rv-ph">пример · под ключ</span><figcaption><b>Руководитель агентства</b><small>очередь заказов на несколько месяцев</small></figcaption><blockquote><p>Запросы с шифрами дел, звонки в архивы и первичную сводку забрал GEN.AI. Старшие генеалоги теперь проверяют находки и ведут клиентов, а не тратят дни на переписку — очередь заказов перестала расти.</p></blockquote></figure>
+<figure class="rv" style="--k:1"><span class="rv-st"><img src="cut-1.webp" alt=""></span><span class="rv-ph">пример · пилот</span><figcaption><b>Генеалог-основатель</b><small>частная практика, один специалист</small></figcaption><blockquote><p>Работаю одна, и раньше застревала на разночтениях фамилий в старой орфографии. GEN.AI прогнал ветку по оцифрованным фондам, разобрал рукописные метрики и отдал таблицу без дублей и GEDCOM.</p></blockquote></figure>
+<figure class="rv" style="--k:2"><span class="rv-st"><img src="cut-2.webp" alt=""></span><span class="rv-ph">пример · инструменты</span><figcaption><b>Архивный исследователь</b><small>корни в Беларуси и Латвии</small></figcaption><blockquote><p>Самое ценное для нас — прозрачность: у каждого факта сразу видно статус и шифр дела, а по звонку в архив приходят аудио и расшифровка. Источники из НИАБ, Raduraksti и госархивов лежат в одном досье.</p></blockquote></figure>
 </div>
-<p class="rv-note">Примеры написаны командой GEN.AI. Настоящие отзывы агентств появятся здесь после пилотов.</p>
+<p class="rv-note">Примеры написаны командой GEN.AI по типовым сценариям; настоящие отзывы агентств появятся после пилотов. Хотите проверить на своём заказе? <a href="#call">Запишитесь на 30-минутный разбор кейса →</a></p>
 </section>
 
 <section class="faq" id="faq">
 <div><h2>Короткие ответы</h2><p class="lead">Остальное обсудим на созвоне.</p></div>
 <div class="qa">
 <details open><summary>Работаете ли вы с частными клиентами напрямую?</summary><p>Нет. GEN.AI работает только с генеалогическими агентствами (B2B). Мы не конкурируем за ваших заказчиков — вы ведёте клиента и сдаёте исследование под своим брендом.</p></details>
-<details><summary>У нас уже есть свои генеалоги — зачем нам ИИ?</summary><p>Мы не заменяем старшего исследователя, а снимаем с него операционную рутину: перебор 21 базы, учёт вариантов фамилии, сведение дублей в GEDCOM и дозвоны в архивы. Специалист занимается экспертизой и клиентами.</p></details>
+<details><summary>Можете ли создать CRM и рабочего агента под нашу команду?</summary><p>Да. Мы собираем под ваши процессы CRM-систему и агента-помощника: команда скидывает туда заметки, сканы и данные клиентов, а система раскладывает всё в архитектуру с быстрым поиском по именам и документам и подсказывает следующие шаги в раскопках.</p></details>
+<details><summary>У нас уже есть свои генеалоги — зачем нам ИИ?</summary><p>Мы не заменяем старшего исследователя, а снимаем с него операционную рутину: перебор 30+ баз, учёт вариантов фамилии, сведение дублей в GEDCOM и дозвоны в архивы. Специалист занимается экспертизой и клиентами.</p></details>
 <details><summary>А если ИИ ошибётся или «додумает» родство?</summary><p>Каждый факт в досье получает статус: «доказано» (есть шифр или скан), «вероятно», «рассказ» или «гипотеза». ИИ не выдаёт догадку за факт, а итоговое заключение всегда проверяет ваш человек.</p></details>
 <details><summary>Кто звонит и подписывает запросы в архив?</summary><p>Звонит голосовой агент GEN.AI, сразу предупреждая, что говорит ИИ и идёт запись — аудио и расшифровка приходят вам. Текст запроса с шифром дела готовим мы, а подписывает его клиент или ваше агентство по доверенности.</p></details>
-<details><summary>Что нужно от агентства для старта пилота?</summary><p>Один заказ или тупиковая ветка из вашей очереди: анкета, интервью и то, что уже найдено. Для оценки на первом созвоне достаточно имени, населённого пункта и примерного периода.</p></details>
-<details><summary>Как защищены данные клиентов и что не входит в тариф?</summary><p>Условия работы с материалами заказа и конфиденциальность фиксируем в договоре до пилота. Архивные сборы и госпошлины оплачиваются отдельно по счетам архивов.</p></details>
+<details><summary>Что нужно для старта пилота и что с данными клиентов?</summary><p>Один заказ или тупиковая ветка из очереди (анкета, интервью, найденные зацепки). Режим хранения и конфиденциальность фиксируем в договоре до старта; архивные сборы и пошлины оплачиваются отдельно.</p></details>
 </div>
 </section>
 
@@ -413,7 +414,8 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <fieldset><legend>Время, Москва</legend><div class="slots" id="slots"></div></fieldset>
 <button class="cta" id="bookbtn" type="submit">Забронировать созвон</button>
 <p class="booked" id="booked" hidden>Записано</p>
-<p class="bk-note">Предварительный выбор слота — подтверждение и ссылку на встречу пришлём после согласования.</p>
+<div class="bk-go" id="bk-go" hidden><a class="cta" id="bk-tg" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Отправить слот в Telegram (@PiraJoke)</a><a href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">или выбрать время в Calendly →</a></div>
+<p class="bk-note">Или сразу: <a href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Telegram @PiraJoke</a> · <a href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">Calendly (30 мин)</a></p>
 </form></div>
 <figure class="arch" id="arch" role="img" aria-label="Стена архивной картотеки, из неё выдвигается ящик с карточками вашего заказа">
 <img class="wall" src="cab-wall.webp" width="1700" height="1133" alt="">
@@ -427,7 +429,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <div class="ft">
 <div><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI</a><p>ИИ-генеалог для генеалогических агентств. Берёт поиск по базам, запросы и звонки в архивы. Ваш специалист проверяет и вручает клиенту.</p><a class="cta" href="#call">Записаться на созвон</a></div>
 <nav aria-label="Страница"><b>Страница</b><a href="#pain">Для кого</a><a href="#split">Что берём</a><a href="#pilot">Пилот</a><a href="#case">Кейс</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
-<nav aria-label="Форматы"><b>Форматы</b><a href="#price">Пилот · 25 000 ₽</a><a href="#price">Под ключ · от 75 000 ₽</a><a href="#price">Инструменты · от 45 000 ₽</a><a href="#price">Обучение · от 120 000 ₽</a></nav>
+<nav aria-label="Форматы"><b>Форматы</b><a href="#price">Пилот · 25 000 ₽</a><a href="#price">Под ключ · от 75 000 ₽</a><a href="#price">Инструменты · от 45 000 ₽</a><a href="#price">CRM и система · от 120 000 ₽</a></nav>
 <nav aria-label="Источники"><b>Источники</b><a href="#sources">Метрические книги</a><a href="#sources">Ревизские сказки</a><a href="#sources">Госархивы</a><a href="#sources">Переписи</a></nav>
 </div>
 <div class="fb"><span>© 2026 GEN.AI</span><span>Имена и документы на этой странице вымышлены</span><a href="#top">К началу ↑</a></div>
@@ -463,8 +465,8 @@ const days=$("days"),slots=$("slots"),btn=$("bookbtn"),D=["вс","пн","вт","
 const chips=(box,items,key)=>items.forEach((it,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=it.h;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick[key]=it.v;sync()};box.append(b);if(!i)pick[key]=it.v});
 const dl=[];for(let d=new Date(),n=0;n<5;){d.setDate(d.getDate()+1);if(d.getDay()%6)dl.push({h:"<small>"+D[d.getDay()]+"</small>"+d.getDate(),v:D[d.getDay()]+", "+d.getDate()+" "+M[d.getMonth()]}),n++}
 chips(days,dl,"d");chips(slots,["10:00","11:30","14:00","15:30","17:00"].map(t=>({h:t,v:t})),"t");
-function sync(){btn.textContent="Забронировать: "+pick.d+", "+pick.t;$("booked").hidden=true}sync();
-$("book").addEventListener("submit",e=>{e.preventDefault();$("booked").hidden=false});
+function sync(){btn.textContent="Забронировать: "+pick.d+", "+pick.t;$("booked").hidden=true;$("bk-go").hidden=true;$("bk-tg").href="https://t.me/PiraJoke?text="+encodeURIComponent("Здравствуйте! Хотим разобрать заказ в GEN.AI (пилот 25 000 ₽). Удобно: "+pick.d+", "+pick.t+" МСК.")}sync();
+$("book").addEventListener("submit",e=>{e.preventDefault();$("booked").hidden=false;$("bk-go").hidden=false});
 if(calm)return;
 // the drawer slides out of the wall as the section scrolls in
 const arch=$("arch");let qa=false;const pull=()=>{qa=false;const r=arch.getBoundingClientRect(),v=innerHeight,t=Math.min(1,Math.max(0,(v-r.top)/(v*.7)));arch.style.setProperty("--p",(1-Math.pow(1-t,3)).toFixed(3))};
