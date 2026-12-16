@@ -460,7 +460,7 @@ footer{color:#fff;background:var(--ink)}
 /* cookie consent: counters load only after «Разрешить» */
 .ck{position:fixed;z-index:50;left:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);max-width:min(440px,calc(100vw - 20px));background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 #10243a40;padding:16px 18px 16px;font-size:15px;line-height:1.45}
 .ck::before{content:"";position:absolute;inset:-2px -2px auto;height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 0 24px,var(--sky) 0 36px,var(--paper) 0 48px)}
-.ck p{margin:4px 0 12px}.ck div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ck .cta{min-height:44px}
+.ck p{margin:4px 0 12px}.ck button.cta{border:0;font:700 16px/1 "Sofia Sans",sans-serif;cursor:pointer}.ck div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ck .cta{min-height:44px}
 .ck button.no{min-height:44px;padding:0 6px;background:none;border:0;font:700 15px/1 "Sofia Sans",sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.ck{animation:h-in .5s var(--out) both}}
 </style>
@@ -739,8 +739,8 @@ footer{color:#fff;background:var(--ink)}
 (()=>{const YM=0,GA="",K="genai-consent",box=document.getElementById("cookie");if(!YM&&!GA)return;
 let v=null;try{v=localStorage.getItem(K)}catch(e){}
 function load(){if(YM){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(YM,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
-if(GA){const g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA)}}
-box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const y=b.dataset.c==="yes";try{localStorage.setItem(K,y?"yes":"no")}catch(e){}box.hidden=true;if(y)load();else if(v==="yes")location.reload()});
+if(GA){const g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}}
+box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const y=b.dataset.c==="yes";try{localStorage.setItem(K,y?"yes":"no")}catch(e){}box.hidden=true;if(location.hash==="#cookie")history.replaceState(null,"",location.pathname+location.search);if(y)load();else if(v==="yes")location.reload()});
 if(v==="yes")load();if(v===null||location.hash==="#cookie")box.hidden=false})();
 </script>
 
