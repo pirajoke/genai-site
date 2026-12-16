@@ -157,27 +157,27 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .usecase{background:var(--paper)}
 .uc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
 .kick{display:inline-block;margin-bottom:12px;padding:4px 12px;font:700 12px/1.4 var(--type);text-transform:uppercase;letter-spacing:.14em;background:var(--red);color:var(--ink)}
-.file{position:relative;margin-top:clamp(40px,4vw,60px);background:var(--pale);box-shadow:8px 8px var(--ink);border:2px solid var(--ink)}
-.file-tab{position:absolute;left:-2px;bottom:100%;padding:8px 18px 6px;background:var(--pale);border:2px solid var(--ink);border-bottom:0;font:700 13px/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em}
-.file-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)}
-.col{padding:clamp(18px,2.2vw,32px)}.col h3{font:900 clamp(26px,2.4vw,36px)/1 var(--now);margin-bottom:14px}.col>small{display:block;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:6px}
-.col ul,.col ol{list-style:none;display:grid;gap:10px}.col li{display:flex;gap:10px;align-items:baseline;font-size:16.5px}
-.was li::before,.now li::before{content:"";flex:none;width:10px;height:10px;border:2px solid var(--ink);rotate:45deg;translate:0 -1px}
-.was{border-right:2px dashed #10243a55}
-.ai{background:var(--ink);color:#fff;position:relative}.ai>small{color:var(--sky);opacity:1}
-.ai li{font:600 16.5px/1.3 "Sofia Sans",sans-serif;align-items:center;gap:14px;padding:10px 14px 10px 10px;background:#ffffff0f;border:1px solid #8fd3ff33}.ai ol{gap:8px}
-.ai li i{flex:none;width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--sky);color:var(--ink);font-style:normal;font-size:13px;transition:background .3s,border-color .3s}
-.ai li i::after{content:"✓";opacity:0;transition:opacity .2s}
-.ai li .n{flex:none;width:34px;text-align:center;font:900 38px/.9 var(--now);color:var(--sky)}.ai li>span{flex:1;min-width:0}.ai li i{margin-left:auto}
-.file.in .ai li i{background:var(--sky);animation:tick .3s calc(.5s + var(--k)*.55s) both}.file.in .ai li i::after{opacity:1;transition-delay:calc(.5s + var(--k)*.55s)}
-@keyframes tick{0%{background:transparent;scale:.6}70%{scale:1.2}100%{background:var(--sky);scale:1}}
-.js .ai li{opacity:.35;transition:opacity .3s calc(.4s + var(--k)*.55s)}.js .file.in .ai li{opacity:1}
-.now li::before{background:var(--red)}
-.col{position:relative}.ar{position:absolute;z-index:2;right:-23px;top:50%;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;background:var(--red);color:var(--ink);border:2px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);font:900 26px/1 "Sofia Sans",sans-serif}
-.js .ar{opacity:0;scale:.4}.file.in .ar{opacity:1;scale:1;transition:opacity .3s,scale .45s cubic-bezier(.2,1.2,.4,1);transition-delay:.3s}.file.in .ai .ar{transition-delay:3.1s}
+/* pilot: the archive wall itself is the plan (rows = who, drawer plates = what) */
+.wp{position:relative;margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:clamp(140px,12vw,172px) repeat(5,minmax(0,1fr));gap:8px;padding:10px;background:var(--ink);border:3px solid var(--ink);box-shadow:12px 12px 0 #10243a55}
+.wp-row,.wp-drs{display:contents}
+.wp-lab{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 14px;background:#0b1d31;border:1px solid #8fd3ff44;color:#fff}
+.wp-lab small{font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.12em;color:var(--sky)}.wp-lab h3{font:900 clamp(22px,2vw,28px)/.95 var(--now)}
+.wp-get .wp-lab small{color:#ffb3a3}
+.wp-dr{position:relative;margin:0;aspect-ratio:283/189;border:1px solid #000;background:url(cab-wall.webp) calc(var(--c)*20%) calc(var(--r)*20%)/600% auto;container-type:inline-size}
+.wp-dr span{position:absolute;left:9%;right:9%;top:13%;height:54%;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fdfbf3;box-shadow:0 0 0 2px #b9c9d6,0 0 0 3.5px var(--ink),inset 0 0 0 1px #10243a33;font:700 clamp(12px,6.3cqw,15px)/1.22 "Sofia Sans",sans-serif;text-wrap:balance}
+.wp-give .wp-dr span::before,.wp-get .wp-dr span::before{content:"";flex:none;width:12px;height:12px;border:2px solid var(--ink)}
+.wp-get .wp-dr span{background:#ffe1d9}.wp-get .wp-dr span::before{background:var(--red)}
+.wp-get .wp-dr.hot span{background:var(--red)}.wp-get .wp-dr.hot span::before{background:var(--ink)}
+.wp-ai .wp-dr span{background:var(--sky)}.wp-dr span b{flex:none;font:900 30px/.8 var(--now)}
+.wp-ai .wp-dr{translate:-5px -5px;box-shadow:7px 7px 0 #000c}
+.wp .pilot{top:-30px;right:-14px;z-index:3}
+.js .wp-give .wp-dr,.js .wp-get .wp-dr{opacity:0;translate:0 10px;transition:opacity .35s,translate .5s var(--out);transition-delay:calc(var(--k)*.07s)}.wp.in .wp-give .wp-dr,.wp.in .wp-get .wp-dr{opacity:1;translate:none}
+.wp.in .wp-get .wp-dr{transition-delay:calc(2.4s + var(--k)*.08s)}
+.js .wp-ai .wp-dr{translate:0 0;box-shadow:0 0 0 #000c;transition:translate .4s var(--out),box-shadow .4s var(--out);transition-delay:calc(.6s + var(--k)*.35s)}.wp.in .wp-ai .wp-dr{translate:-5px -5px;box-shadow:7px 7px 0 #000c}
+@media(max-width:1200px){.wp{grid-template-columns:minmax(0,1fr);gap:10px}.wp-row{display:block;min-width:0}.wp-lab{flex-direction:row;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:4px 12px}
+.wp-drs{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(196px,26vw,236px);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:8px;padding:6px 0 8px 6px;scrollbar-width:thin}.wp-dr{scroll-snap-align:start}}
 .pilot{position:absolute;right:clamp(14px,2vw,30px);top:-30px;font:900 clamp(24px,2.2vw,34px)/1 var(--now);color:#c42c10;padding:6px 16px 8px;border:6px double;rotate:-7deg;background:#ffffffd9}
-.js .pilot{opacity:0}.file.in .pilot{animation:thump .42s 3.4s cubic-bezier(.2,1.2,.4,1) both}
-.uc-note{margin-top:16px;font-size:14px}
+.js .pilot{opacity:0}.wp.in .pilot{animation:thump .42s 3.4s cubic-bezier(.2,1.2,.4,1) both}
 
 /* reviews: engraved stamps on glass cards (Offrys pattern, site colours) */
 .rvs{color:#fff;background:radial-gradient(circle at 15% 20%,#ff4a2b66 0,#ff4a2b00 30%),radial-gradient(circle at 85% 75%,#8fd3ff80 0,#8fd3ff00 38%),linear-gradient(#10243ae6,#10243ae6),url(cab-wall.webp) center/cover,var(--ink)}
@@ -194,9 +194,9 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .rv-note{margin-top:26px;font-size:15px;color:var(--sky)}.rv-note a{font-weight:700;color:#fff}
 @media(min-width:901px){.rv:nth-child(2){translate:0 30px}.rv-grid+.rv-note{margin-top:52px}}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s var(--out);transition-delay:calc(var(--k)*.12s)}.js .rv-grid.in .rv{opacity:1;transform:none}
-@media(max-width:900px){.uc-head{grid-template-columns:1fr}.file-in{grid-template-columns:1fr}.was{border-right:0;border-bottom:2px dashed #10243a55}.ar{right:auto;top:auto;left:50%;bottom:-23px;margin:0 0 0 -22px;rotate:90deg;box-shadow:-3px 3px 0 var(--ink)}
+@media(max-width:900px){.uc-head{grid-template-columns:1fr}
 .rv-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,340px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:58px var(--pad) 8px;scrollbar-width:none}.rv-grid::-webkit-scrollbar{display:none}.rv{scroll-snap-align:center}}
-@media(max-width:600px){.file-tab{font-size:11px;padding:6px 12px 5px}.pilot{top:-24px}.ai li{font-size:15.5px;gap:10px}.ai li .n{width:24px;font-size:32px}.tab-x{display:none}.board{padding:8px}.rv blockquote p{font-size:16.5px}}
+@media(max-width:600px){.pilot{top:-24px}.board{padding:8px}.rv blockquote p{font-size:16.5px}}
 
 /* agency framing */
 .for{margin:0 0 8px!important;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.14em;color:#c42c10}
@@ -282,7 +282,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .js .ask-pm{opacity:0}.faq-side.in .ask-pm{animation:thumpm .45s .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes thumpm{0%{opacity:0;transform:scale(2.6)}55%{opacity:.6;transform:scale(.93)}100%{opacity:.6;transform:none}}
 .rv-lead{color:#ffffffd0}
 @media(max-width:600px){.ask{padding:20px 106px 20px 18px}.ask-st{width:78px;right:14px}.ask-pm{right:20px;width:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .tr li{opacity:1;transform:none}.js .pilot,.js .ai li,.js .rv,.js .ar{opacity:1;transform:none;scale:1}.file .ai li i{background:var(--sky)}.file .ai li i::after{opacity:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .record>span{clip-path:none}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .tr li{opacity:1;transform:none}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .record>span{clip-path:none}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
 </style>
 </head>
 <body>
@@ -355,19 +355,11 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 
 <section class="usecase" id="pilot">
 <div class="uc-head"><div><span class="kick">Пилот · 25 000 ₽</span><h2>Как идёт пилот</h2><p class="lead">Один заказ или «зависшая» ветка из вашей очереди: что вы даёте, что делаем мы и что получаете на проверку. После пилота выбираете постоянный формат.</p></div><a class="cta" href="#call">Записаться на созвон</a></div>
-<div class="file" data-in>
-<span class="file-tab">Пилот<span class="tab-x"> · один заказ из очереди</span></span><b class="pilot" aria-hidden="true">Пилот</b>
-<div class="file-in">
-<div class="col was"><small>Вы даёте</small><h3>Материалы заказа</h3><ul><li>Анкету клиента и расшифровку интервью семьи</li><li>То, что агентство уже нашло (даже если это тупик)</li><li>Подпись клиента или доверенность для архивных запросов</li><li>Контакт ведущего генеалога для вопросов по сверке</li></ul><i class="ar" aria-hidden="true">→</i></div>
-<div class="col ai"><small>Делаем мы</small><h3>Пять шагов GEN.AI</h3><ol>
-<li style="--k:0"><b class="n">1</b><span>Разбирает интервью и составляет план: какие фонды смотреть</span><i></i></li>
-<li style="--k:1"><b class="n">2</b><span>Ищет по 30+ базам с вариантами фамилии</span><i></i></li>
-<li style="--k:2"><b class="n">3</b><span>Читает сканы и находит точные шифры дел</span><i></i></li>
-<li style="--k:3"><b class="n">4</b><span>Звонит в архив и готовит текст запроса</span><i></i></li>
-<li style="--k:4"><b class="n">5</b><span>Собирает досье со статусами фактов и GEDCOM</span><i></i></li></ol><i class="ar" aria-hidden="true">→</i></div>
-<div class="col now"><small>Вы получаете</small><h3>Пакет на проверку</h3><ul><li>Таблицу находок без дублей: даты, места, шифры</li><li>Статусы фактов: доказано, вероятно, рассказ, гипотеза</li><li>Готовые черновики запросов в неоцифрованные архивы</li><li>Аудиозаписи и расшифровки звонков в архивы</li><li>Древо и файл GEDCOM для импорта в вашу программу</li></ul></div>
-</div></div>
-<p class="uc-note">Глубину ветки и границы пилота фиксируем на 30-минутном созвоне до старта.</p>
+<div class="wp" data-in><b class="pilot" aria-hidden="true">Пилот</b>
+<div class="wp-row wp-give"><div class="wp-lab"><small>Вы даёте</small><h3>Материалы заказа</h3></div><div class="wp-drs" role="list" tabindex="0" aria-label="Материалы заказа"><p class="wp-dr" role="listitem" style="--c:0;--r:1;--k:0"><span>30 минут на созвон: глубина и границы</span></p><p class="wp-dr" role="listitem" style="--c:1;--r:1;--k:1"><span>Анкета клиента и интервью семьи</span></p><p class="wp-dr" role="listitem" style="--c:2;--r:1;--k:2"><span>Что агентство уже нашло, даже тупики</span></p><p class="wp-dr" role="listitem" style="--c:3;--r:1;--k:3"><span>Подпись клиента или доверенность</span></p><p class="wp-dr" role="listitem" style="--c:4;--r:1;--k:4"><span>Контакт ведущего генеалога</span></p></div></div>
+<div class="wp-row wp-ai"><div class="wp-lab"><small>Делаем мы</small><h3>Пять шагов GEN.AI</h3></div><div class="wp-drs" role="list" tabindex="0" aria-label="Пять шагов GEN.AI"><p class="wp-dr" role="listitem" style="--c:0;--r:2;--k:0"><span><b>1</b>Разбирает интервью и план фондов</span></p><p class="wp-dr" role="listitem" style="--c:1;--r:2;--k:1"><span><b>2</b>Ищет по 30+ базам и вариантам фамилии</span></p><p class="wp-dr" role="listitem" style="--c:2;--r:2;--k:2"><span><b>3</b>Читает сканы, находит шифры дел</span></p><p class="wp-dr" role="listitem" style="--c:3;--r:2;--k:3"><span><b>4</b>Звонит в архив, пишет запрос</span></p><p class="wp-dr" role="listitem" style="--c:4;--r:2;--k:4"><span><b>5</b>Собирает досье и GEDCOM</span></p></div></div>
+<div class="wp-row wp-get"><div class="wp-lab"><small>Вы получаете</small><h3>Пакет на проверку</h3></div><div class="wp-drs" role="list" tabindex="0" aria-label="Пакет на проверку"><p class="wp-dr" role="listitem" style="--c:0;--r:3;--k:0"><span>Таблица находок без дублей</span></p><p class="wp-dr" role="listitem" style="--c:1;--r:3;--k:1"><span>Статусы фактов: доказано → гипотеза</span></p><p class="wp-dr" role="listitem" style="--c:2;--r:3;--k:2"><span>Черновики запросов в архивы</span></p><p class="wp-dr" role="listitem" style="--c:3;--r:3;--k:3"><span>Аудио и расшифровки звонков</span></p><p class="wp-dr hot" role="listitem" style="--c:4;--r:3;--k:4"><span>Древо и файл GEDCOM</span></p></div></div>
+</div>
 </section>
 
 <section class="src" id="sources">
