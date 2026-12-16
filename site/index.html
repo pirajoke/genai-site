@@ -17,7 +17,7 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 .cta{display:inline-flex;align-items:center;min-height:46px;background:var(--ink);color:#fff;padding:8px 18px;text-decoration:none;font-weight:700;transition:background .2s,color .2s,transform .2s var(--out)}.cta:hover{background:var(--red);color:var(--ink);transform:translateY(-2px)}
 .lead{max-width:52ch;margin-top:14px;font-size:clamp(17px,1.3vw,19px)}
 /* era faces: sizes tuned so every face reads at the same height */
-.f0{font-family:var(--ustav);font-weight:400;word-spacing:-.12em}.f1{font-family:var(--quill);font-weight:400}.f2{font-family:var(--hand);font-weight:400;word-spacing:-.28em}.f3{font-family:var(--type);font-weight:700;word-spacing:-.2em}.from .f3,.record .f3{filter:url(#rough)}.f4{font-family:var(--pixel);font-weight:700}
+.f0{font-family:var(--ustav);font-weight:400;word-spacing:-.12em}.f1{font-family:var(--quill);font-weight:400}.f2{font-family:var(--hand);font-weight:400;word-spacing:-.28em}.f3{font-family:var(--type);font-weight:700;word-spacing:-.2em}.from .f3,.scan .f3{filter:url(#rough)}.f4{font-family:var(--pixel);font-weight:700}
 
 /* pigeon: four engraved frames played as a flip book */
 .pigeon{position:absolute;aspect-ratio:449/490;background:url(wings.webp) 0 0/400% 100% no-repeat;animation:flap .5s step-end infinite}
@@ -64,36 +64,58 @@ section{position:relative;padding:clamp(48px,5.6vw,88px) var(--pad);overflow:cli
 .letter .f3{font-size:clamp(17px,1.4vw,22px);letter-spacing:-.05em}.letter .f2,.letter .f0{font-size:clamp(25px,2.3vw,36px)}.letter .f4{font-size:clamp(26px,2.4vw,38px)}.letter .f5{font-family:var(--now);font-weight:900;font-size:clamp(26px,2.5vw,40px)}
 .js .letter li{rotate:y 88deg;opacity:0;transition:rotate .8s var(--out),opacity .2s;transition-delay:calc(var(--i)*.14s)}.js .letter li:nth-child(even){rotate:y -88deg}.js .letter.in li{rotate:y 0deg;opacity:1}
 
-/* sources around the hub */
-.src{background:var(--paper)}.src-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,80px);align-items:center}
-.src-pts{list-style:none;display:grid;gap:10px;margin-top:20px}.src-pts li{display:flex;gap:12px;align-items:baseline}.src-pts li::before{content:"";flex:none;width:10px;height:10px;background:var(--red);rotate:45deg;translate:0 -2px}
+/* sources: a stamp album (klasser), five strips = five kinds of source, every stamp is one base */
 .src{background:radial-gradient(circle,#8fd3ff 1.2px,#0000 1.8px) 0 0/16px 16px,linear-gradient(170deg,var(--pale),#fff 70%)}
-.src-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
-.src-card{position:relative;background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(20px,2.4vw,36px) clamp(18px,2.4vw,36px) clamp(22px,2.6vw,38px)}.src-card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,#fff 0 18px,var(--sky) 0 27px,#fff 0 36px);border-bottom:2px solid var(--ink)}.src-card .kick{margin-top:6px}.src-card .lead{max-width:none}.src-pts li{font-size:16.5px}.src-pts{border-top:2px dashed #10243a55;padding-top:16px}
-.board{position:relative;container-type:inline-size;padding:clamp(12px,1.6vw,22px);box-shadow:8px 8px var(--ink);overflow:hidden;
-background:radial-gradient(circle at 50% 50%,#ff4a2bd9 0,#ff4a2b00 26%),radial-gradient(circle at 8% 12%,#8fd3ffee 0,#8fd3ff00 34%),radial-gradient(circle at 94% 90%,#8fd3ffee 0,#8fd3ff00 36%),radial-gradient(circle at 90% 8%,#ff4a2b80 0,#ff4a2b00 22%),linear-gradient(#e8f7ff80,#e8f7ff80),url(cab-wall.webp) 30% 40%/cover,var(--pale)}
-.tiles{--n:7;--o:0;--c:calc(100cqw/var(--n));position:relative;width:100%;height:calc(var(--c)*5)}
-.tl{position:absolute;left:calc((var(--x) - var(--o))*var(--c) + 4px);top:calc(var(--y)*var(--c) + 4px);width:calc(var(--c) - 8px);height:calc(var(--c) - 8px);display:grid;place-items:center;text-align:center;padding:9px;color:var(--ink);font:800 clamp(10.5px,1.8cqw,13.5px)/1.12 "Sofia Sans",sans-serif;hyphens:manual;
---t:radial-gradient(circle,#0000 2.6px,#000 3.1px);mask:var(--t) -5px -5px/10px 10px,linear-gradient(#000 0 0) center/calc(100% - 9px) calc(100% - 9px) no-repeat;
-background:linear-gradient(145deg,#ffffffc4,#ffffff5c 60%,#ffffff8a);-webkit-backdrop-filter:blur(7px) saturate(170%);backdrop-filter:blur(7px) saturate(170%);
-box-shadow:inset 0 0 0 6px #ffffff55,inset 0 0 0 7.5px #10243acc,inset 0 14px 18px -12px #fff;animation:bob 5s calc(var(--x)*-.7s - var(--y)*1.1s) ease-in-out infinite;transition:scale .2s var(--out),background .2s}
-.tl:nth-child(3n){background:linear-gradient(145deg,#d9f1ffd0,#8fd3ff66 60%,#d9f1ff99)}
-.tl.e{background:linear-gradient(145deg,#ffffff45,#ffffff12);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:inset 0 0 0 1px #ffffff8c,inset 0 10px 14px -10px #ffffffaa;animation:none}
-.tl.hub{color:var(--ink);background:linear-gradient(145deg,#ff6a4ef2,#ff4a2bd0);box-shadow:inset 0 0 0 6px #ffb3a355,inset 0 0 0 7.5px var(--ink),inset 0 14px 18px -12px #ffd2c8;font:900 clamp(15px,2.4cqw,22px)/1 var(--now);gap:4px;align-content:center;animation:hub 3.6s ease-in-out infinite}.tl.hub svg{width:38%;height:38%}
-.tl:not(.e):not(.hub):hover{scale:1.08;background:#fff}@keyframes bob{50%{translate:0 -5px}}@keyframes hub{50%{scale:1.06}}
-.src-flow{margin-top:18px;text-align:center;font:700 13px/1.3 var(--type);text-transform:uppercase;letter-spacing:.04em}
-.js .tiles .tl:not(.e){opacity:0;transition:opacity .5s calc(var(--d)*.06s),scale .2s var(--out)}.js .tiles.in .tl{opacity:1}
+.klr-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(28px,3.4vw,48px);align-items:start}
+.how{list-style:none;display:grid;gap:10px;margin-top:22px;padding-top:16px;border-top:2px dashed #10243a55}.how li{display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.35}.how b{flex:none;width:16px;font:900 28px/.8 var(--now);color:var(--red)}
+.klr-big{margin-top:28px;width:min(272px,100%);background:var(--red);padding:14px;rotate:-3deg;--t:radial-gradient(circle,#0000 4px,#000 4.6px);mask:var(--t) -8px -8px/16px 16px,linear-gradient(#000 0 0) center/calc(100% - 14px) calc(100% - 14px) no-repeat}
+.klr-big div{display:grid;grid-template-columns:104px 1fr;gap:2px 8px;align-items:center;background:#fff;border:2px solid var(--ink);padding:8px 12px 10px}.klr-big img{grid-row:span 2}.klr-big b{align-self:end;font:900 34px/.9 var(--now)}.klr-big small{align-self:start;font:700 11px/1.25 var(--type);text-transform:uppercase}
+.klr{position:relative;margin-top:30px;padding:16px 16px 4px;background:var(--ink);box-shadow:12px 12px 0 #10243a55}
+.klr-h{position:absolute;left:16px;top:-28px;padding:5px 12px;background:var(--ink);color:var(--sky);font:700 12px/18px var(--type);text-transform:uppercase;letter-spacing:.1em}
+.strip{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;padding:8px 10px 8px 0;background:linear-gradient(#ffffff1f,#ffffff0a);border-top:2px solid #ffffff55}
+.strip h3{padding-left:12px;color:#fff;font:900 23px/.95 var(--now)}.strip h3 small{display:block;margin-top:5px;font:700 11px/1.2 var(--type);color:var(--sky);letter-spacing:.1em;text-transform:uppercase}
+.stamps{position:relative;list-style:none;display:flex;gap:9px}
+.stp{flex:1 1 0;min-width:0;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:11px 10px 9px;background:#fff;rotate:var(--rt,0deg);--t:radial-gradient(circle,#0000 3px,#000 3.6px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat;transition:scale .2s var(--out)}
+.stp:nth-child(7n+1){--rt:-1.5deg}.stp:nth-child(7n+2){--rt:1deg}.stp:nth-child(7n+4){--rt:-.5deg}.stp:nth-child(7n+5){--rt:1.5deg}.stp:nth-child(7n+6){--rt:-1deg}.stp:nth-child(7n){--rt:.5deg}.stp:hover{scale:1.06}
+.stp i{display:flex;justify-content:space-between;font:700 10px/1 var(--type);font-style:normal;color:#10243acc}
+.stp b{font:700 14px/1.12 "Sofia Sans",sans-serif;hyphens:manual}
+.s2 .stp{background:var(--pale)}.s3 .stp{background:var(--sky)}.s4 .stp{background:#ffe1d9}.s5 .stp{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px var(--ink)}
+.cancel{position:absolute;right:3%;top:2px;width:min(200px,46%);color:#c42c10;opacity:.85;mix-blend-mode:multiply;pointer-events:none}
+.js .klr .stp{opacity:0;translate:0 -12px}.klr.in .stp{opacity:1;translate:none;transition:opacity .35s calc(var(--k)*.035s),translate .5s calc(var(--k)*.035s) var(--out),scale .2s var(--out)}
+.js .cancel{opacity:0}.klr.in .cancel{animation:cancel .45s 1.5s cubic-bezier(.2,1.2,.4,1) both}@keyframes cancel{0%{opacity:0;transform:scale(2.4)}55%{opacity:.85;transform:scale(.94)}100%{opacity:.85;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .klr .stp{opacity:1;translate:none}.js .cancel{opacity:.85}}
+@media(max-width:1280px){.klr-grid{grid-template-columns:1fr}.klr-side{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:20px clamp(24px,3vw,44px);align-items:end}.how{margin-top:0}.klr-big{margin:0 8px 6px 0}}
+@media(max-width:1000px){.klr-side{grid-template-columns:minmax(0,1fr) auto}.klr-t{grid-column:1/-1}.strip{grid-template-columns:1fr;gap:10px;padding:8px 8px 8px 0}.strip h3{display:flex;align-items:baseline;gap:10px}.strip h3 small{margin:0}.stamps{gap:7px}.stp{padding:10px 8px 8px}.stp b{font-size:13px}}
+@media(max-width:600px){.klr-side{grid-template-columns:1fr}.klr-big{width:250px;margin:4px 0 0 6px}.klr{padding:14px 12px 2px}.strip{padding-left:0}.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 8px}.stp:nth-child(7):last-child{grid-column:span 3;min-height:64px}.cancel{top:auto;bottom:8px;right:0;width:calc(33.3% - 4px);mix-blend-mode:normal;color:#ff6a4e}}
 
 /* running line of surnames */
 .ribbon{background:var(--red);padding:8px 0;overflow:hidden;white-space:nowrap}.ribbon div{display:inline-flex;align-items:center;animation:run 46s linear infinite}.ribbon span{font-size:clamp(24px,2.4vw,36px);line-height:1.2;padding-right:.9em}.ribbon .f3{font-size:clamp(18px,1.8vw,27px)}.ribbon .now{font:900 clamp(26px,2.5vw,38px)/1.2 var(--now)}@keyframes run{to{transform:translateX(-50%)}}
 
-/* five hands */
-.hands{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:20px 5vw;align-items:start}.hands h2{color:var(--sky);max-width:12ch}.hands>div:first-child{position:sticky;top:30px}.lens{position:relative;width:clamp(250px,22vw,330px);aspect-ratio:1;margin:clamp(22px,2.6vw,40px) 0 0 -4px;filter:drop-shadow(7px 7px 0 #07121e);animation:peer 7s ease-in-out infinite}.lens svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lens-txt{position:absolute;left:11.9%;top:11.9%;width:58.75%;aspect-ratio:1;display:grid;place-items:center;align-content:center;text-align:center}.lens span{display:block;color:var(--ink);font-size:clamp(30px,2.7vw,40px);line-height:1.1;white-space:nowrap}.lens .f3{font-size:clamp(18px,1.6vw,23px)}.lens .f1{font-size:clamp(32px,2.9vw,44px)}.lens small{font:900 24px/1 var(--now);color:#c42c10;margin-top:6px}@keyframes peer{50%{transform:translate(10px,-6px) rotate(3deg)}}.record{transition:background .3s}.record.on{background:linear-gradient(90deg,#8fd3ff24,#0000 70%)}.record.on small b{color:var(--red)}.hands .lead{max-width:36ch}
-.records{border-top:1px solid #ffffff3d;align-self:center}
-.record{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:4px 24px;border-bottom:1px solid #ffffff3d;min-height:clamp(64px,7.4vw,116px);padding:6px 0}
-.record small{font-size:14px;line-height:1.3;color:#ffffffc0}.record small b{display:block;font:900 26px/1 var(--now);color:var(--sky);margin-bottom:2px}
-.record>span{font-size:clamp(30px,3.6vw,54px);line-height:1.15;white-space:nowrap;justify-self:start;padding:.06em .12em .1em 0}.record .f3{font-size:clamp(20px,2.3vw,34px);letter-spacing:-.05em}.record .f1{font-size:clamp(32px,3.5vw,54px)}.record .f4{color:var(--sky);font-size:clamp(32px,3.9vw,58px)}
-.js .record>span{clip-path:inset(-20% 100% -20% 0)}.js .record.in>span{clip-path:none;animation:write 1.2s cubic-bezier(.45,.1,.55,.9) .1s both}.js .record.in>.f3,.js .record.in>.f4{animation-timing-function:steps(14,end)}
+/* case: a reconciliation ledger — the scan in its own hand, what GEN.AI read, which surname it belongs to */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cs{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;background:var(--paper)}.cs .lead{max-width:40ch}
+.lens{position:relative;width:clamp(250px,20vw,290px);aspect-ratio:1;margin:clamp(22px,2.6vw,40px) 0 0 -4px;filter:drop-shadow(7px 7px 0 var(--ink));animation:peer 7s ease-in-out infinite}.lens svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lens-txt{position:absolute;left:11.9%;top:11.9%;width:58.75%;aspect-ratio:1;display:grid;place-items:center;align-content:center;text-align:center}.lens span{display:block;color:var(--ink);font-size:clamp(30px,2.6vw,38px);line-height:1.1;white-space:nowrap}.lens .f3{font-size:clamp(18px,1.5vw,22px)}.lens .f1{font-size:clamp(32px,2.8vw,42px)}.lens small{font:900 24px/1 var(--now);color:#c42c10;margin-top:6px}@keyframes peer{50%{transform:translate(10px,-6px) rotate(3deg)}}
+.led{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.led thead th{padding:10px 14px;background:var(--ink);color:#fff;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em;text-align:left}
+.led thead th:nth-child(1){width:88px}.led thead th:nth-child(2){width:40%}.led thead th:nth-child(4){width:132px}
+.led tbody tr{border-bottom:1px solid #10243a33;transition:background .3s}.led tbody tr.on{background:linear-gradient(90deg,#8fd3ff40,#0000 75%)}
+.led tbody th,.led td{padding:8px 14px;vertical-align:middle;text-align:left}
+.led .y{font:900 30px/1 var(--now);color:#c42c10}
+.scan{position:relative;container-type:inline-size;height:72px;margin:6px 0;display:grid;place-items:center;padding-top:8px;background:var(--pale) linear-gradient(170deg,#0000 60%,#8fd3ff55);border:1.5px dashed #10243a77;box-shadow:inset 0 0 18px #8fd3ff88;rotate:var(--rt)}
+.scan small{position:absolute;left:6px;top:3px;font:700 9px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em;opacity:.65}
+.scan span{white-space:nowrap;line-height:1.15;padding:0 .1em;font-size:min(34px,10cqw)}.scan .f1{font-size:min(36px,11cqw)}.scan .f2{font-size:min(34px,10cqw)}.scan .f3{font-size:min(22px,7cqw);letter-spacing:-.04em}.scan .f4{font-size:min(36px,11cqw);color:#1f6fb2}
+.rd{position:relative;padding-left:46px!important}.rd::before{content:"→";position:absolute;left:10px;top:50%;translate:0 -54%;font:900 28px/1 var(--now);color:var(--red)}
+.rd b{display:block;font:700 clamp(17px,1.4vw,20px)/1.15 "Sofia Sans",sans-serif}.rd small{display:block;margin-top:3px;font:700 11px/1.2 var(--type);text-transform:uppercase;opacity:.7}
+.sur{display:inline-block;padding:5px 10px 6px;font:900 20px/1 var(--now);background:var(--sky);border:2px solid var(--ink)}.sur.f{background:#ffe1d9}
+.led tfoot td{padding:14px 18px;background:var(--pale)}.tot{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}.tot b{font:900 clamp(22px,2vw,26px)/1.05 var(--now)}
+.rub{display:inline-block;padding:6px 14px 8px;font:900 22px/1 var(--now);color:#c42c10;border:6px double;rotate:-3deg;background:#ffffffd9;text-transform:uppercase;white-space:nowrap}
+.js .led tbody tr{opacity:0;translate:-12px 0}.led.in tbody tr{opacity:1;translate:none;transition:opacity .4s calc(var(--k)*.12s),translate .6s calc(var(--k)*.12s) var(--out),background .3s}
+.js .led .scan span{clip-path:inset(-20% 100% -20% 0)}.led.in .scan span{animation:write 1.1s calc(.3s + var(--k)*.22s) cubic-bezier(.45,.1,.55,.9) both}.led.in .scan .f3,.led.in .scan .f4{animation-timing-function:steps(14,end)}
+.js .led .rub{opacity:0}.led.in .rub{animation:thump .45s 1.9s cubic-bezier(.2,1.2,.4,1) both}
+@media(max-width:1100px){.cs{grid-template-columns:1fr}.cs-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}.lens{width:220px;margin:0 10px 0 0}}
+@media(max-width:760px){.led thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.led tbody tr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;padding:10px 12px 12px}.led tbody th,.led td{padding:0}.led tbody td:nth-child(2){grid-column:1/-1}.led .scan{margin:8px 0}.led td:last-child{grid-row:1;grid-column:2;justify-self:end}.led .rd{grid-column:1/-1;padding-left:36px!important}.rd::before{left:0}.led tfoot td{padding:14px 12px}}
+@media(max-width:600px){.cs-side{grid-template-columns:1fr}.lens{display:none}.rub{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.js .led tbody tr{opacity:1;translate:none}.js .led .scan span{clip-path:none}.js .led .rub{opacity:1}}
 
 /* family album */
 .album{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center}.album p{max-width:36ch;margin:16px 0 20px}
@@ -114,44 +136,89 @@ box-shadow:inset 0 0 0 6px #ffffff55,inset 0 0 0 7.5px #10243acc,inset 0 14px 18
 .js .tag{opacity:0}.js .in>.tag{animation:thump .42s .25s cubic-bezier(.2,1.2,.4,1) both}@keyframes thump{0%{opacity:0;transform:scale(2.6)}55%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:none}}
 .note{margin-top:18px;font-size:14px}
 
-/* rates as postage stamps */
-.price{background:var(--paper)}
-.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(26px,3vw,44px);list-style:none}
-.rate{position:relative;background:var(--sky);padding:12px;--t:radial-gradient(circle,#0000 4px,#000 4.6px);mask:var(--t) -8px -8px/16px 16px,linear-gradient(#000 0 0) center/calc(100% - 14px) calc(100% - 14px) no-repeat;transition:transform .3s var(--out)}
-.rate:first-child{background:var(--red)}.rate:hover{transform:translateY(-4px) rotate(-1deg)}
-.rate>div{background:#fff;border:2px solid var(--ink);height:100%;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px}
-.rate h3{font-size:clamp(28px,2.4vw,38px);line-height:1;min-height:1.15em}.rate h3.f3{font-size:clamp(20px,1.7vw,27px);letter-spacing:-.04em}.rate h3.f0{font-size:clamp(27px,2.3vw,36px)}.rate h3.f4{font-size:clamp(29px,2.5vw,40px)}
-.den{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:8px}.den{flex-wrap:wrap}.den b{font:900 clamp(30px,2.6vw,42px)/1 var(--now);white-space:nowrap}.den b i{font-style:normal;font-size:.55em;margin-right:.12em}.den small{font:700 13px/1.2 var(--type);text-transform:uppercase;text-align:right}
-.rate ul{list-style:none;display:grid;gap:7px;font-size:15.5px;line-height:1.35}.rate li{padding-left:18px;position:relative}.rate li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border:2px solid var(--ink);transform:rotate(45deg)}
-.rate:first-child>div{padding-bottom:78px}.postmark{position:absolute;right:22px;bottom:22px;width:72px;height:72px;border:3px double var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;font:700 10px/1.15 var(--type);color:#c42c10;text-transform:uppercase;rotate:-14deg;pointer-events:none}
-.js .rate{opacity:0;transform:translateY(26px) rotate(calc(var(--k)*1deg - 1.5deg))}.js .rates.in .rate{opacity:1;transform:none;transition:opacity .4s calc(var(--k)*.12s),transform .7s calc(var(--k)*.12s) var(--out)}.js .rates.in .rate:hover{transform:translateY(-4px) rotate(-1deg);transition-delay:0s}
-.js .postmark{opacity:0}.js .rates.in .postmark{animation:thump .45s 1s cubic-bezier(.2,1.2,.4,1) both}
+/* price: five shipping tags hang on a twine under the sky */
+.price{background:var(--sky);container-type:inline-size;isolation:isolate}.price .cloud{z-index:-1;opacity:.85}
+.pr-head{position:relative;display:grid;grid-template-columns:auto minmax(0,500px) minmax(0,1fr);gap:16px clamp(24px,3vw,44px);align-items:end}.pr-head .lead{margin:0 0 6px}
+.pr-bird{justify-self:end;align-self:start;width:clamp(150px,15vw,230px);margin:-24px -6px -64px 0;transform:scaleX(-1);animation:perch 5s ease-in-out infinite}@keyframes perch{50%{translate:0 -6px}}
+.pr-rail{position:relative;margin-top:clamp(18px,2vw,26px)}
+.pr-tw{position:absolute;left:calc(var(--pad)*-1);top:0;width:calc(100% + var(--pad)*2);height:60px;overflow:visible;fill:none}.pr-tw path{stroke:#7a5b3a;stroke-width:3}.pr-tw path+path{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 5}
+.pr-tags{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;align-items:stretch}
+.tg{position:relative;display:flex;margin-top:calc(var(--y,0px) + 40px);transform-origin:50% -30px;rotate:var(--r,0deg);filter:drop-shadow(6px 6px 0 var(--ink))}
+.tg:nth-child(1){--y:22px;--r:-2.2deg}.tg:nth-child(2){--y:38px;--r:1.6deg}.tg:nth-child(3){--y:44px;--r:-1.1deg}.tg:nth-child(4){--y:38px;--r:1.4deg}.tg:nth-child(5){--y:22px;--r:2.2deg}
+.tg::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:44px;margin-left:-1px;background:#7a5b3a;z-index:2}
+.peg{position:absolute;left:50%;top:-46px;width:14px;height:38px;margin-left:-7px;background:#e9dcc4;border:2px solid var(--ink);border-radius:2px;z-index:3}.peg::after{content:"";position:absolute;left:2px;right:2px;top:15px;height:2px;background:var(--ink)}
+.tg-b{flex:1;display:flex;padding:2px;background:var(--ink);--cl:polygon(16% 0,84% 0,100% 30px,100% 100%,0 100%,0 30px);clip-path:var(--cl)}
+.tg-i{position:relative;flex:1;container-type:inline-size;display:flex;flex-direction:column;gap:10px;padding:56px 18px 18px;background:#fff;clip-path:polygon(16% 0,84% 0,100% 29px,100% 100%,0 100%,0 29px)}
+.tg-eye{position:absolute;left:50%;top:12px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--sky);border:2px solid var(--ink);box-shadow:inset 0 0 0 6px var(--pale),inset 0 0 0 8px var(--ink)}.tg.hot .tg-eye{background:var(--red)}
+.tg-no{display:flex;justify-content:space-between;gap:8px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#c42c10}
+.tg-band{margin:0 -18px;padding:8px 18px 9px;background:var(--pale);border-block:2px solid var(--ink)}.tg.hot .tg-band{background:var(--red)}
+.tg-band b{font:900 min(46px,19cqw)/.95 var(--now);white-space:nowrap;letter-spacing:-.01em}.tg-band i{font-style:normal;font-size:.55em;margin-right:.12em}
+.tg h3{font:900 clamp(27px,2.2vw,32px)/1 var(--now)}
+.dia{list-style:none;display:grid;gap:7px;font-size:15px;line-height:1.33}.dia li{position:relative;padding-left:18px}.dia li::before{content:"";position:absolute;left:1px;top:.45em;width:8px;height:8px;border:2px solid var(--ink);rotate:45deg}
+.tg-d{font-size:15.5px;line-height:1.4}.tg-e{width:100%;max-width:190px;margin:auto auto 0;mix-blend-mode:multiply}
+.tg .rub{align-self:flex-end;margin-top:auto;font-size:15px;padding:4px 10px 6px;border-width:5px;rotate:-8deg}
+.pr-note{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;grid-column:1/-1;margin-top:26px;padding:12px 14px 12px 20px;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:15.5px}.pr-note .cta{flex:none}.pr-nb{display:none;width:min(230px,80%);align-self:center;margin:-10px 0 4px;transform:scaleX(-1)}
+.js .tg{opacity:0;translate:0 -26px}.tg.in{opacity:1;translate:none;transition:opacity .4s calc(var(--k)*.1s),translate .8s calc(var(--k)*.1s) cubic-bezier(.3,1.6,.5,1)}.tg.in .tg-b{animation:sway 7s calc(1s + var(--k)*-1.3s) ease-in-out infinite}@keyframes sway{50%{rotate:.9deg}}.tg-b{transform-origin:50% -30px}
+@media(max-width:1279px){.pr-tw{display:none}.pr-tags{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 22px}.tg{--y:0px!important;--r:0deg!important}.tg:nth-child(even){--r:1deg!important}.tg:nth-child(odd){--r:-1deg!important}
+.tg::after{content:"";position:absolute;left:-12px;right:-12px;top:-26px;height:3px;background:#7a5b3a;box-shadow:0 1px 0 #10243a66;rotate:calc(var(--r)*-1)}.pr-note{grid-column:auto;margin:40px 0 0;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px}.pr-nb{display:block}.pr-head{grid-template-columns:auto minmax(0,1fr)}.pr-bird{display:none}}
+@media(max-width:900px){.pr-tags{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-head{grid-template-columns:1fr}}
+@media(max-width:600px){.pr-tags{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;row-gap:58px}.pr-note{margin-top:4px}.tg-e{max-width:140px}.pr-nb{width:170px}}
+@media(prefers-reduced-motion:reduce){.js .tg{opacity:1;translate:none}}
 
-/* last: booking ticket + the engraved archive drawer slides out on scroll */
-.last{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 4vw;align-items:center;padding-bottom:clamp(64px,7vw,110px)}.last .lead{margin-bottom:20px;max-width:44ch}
-.book{position:relative;padding:18px 20px 20px;max-width:480px;box-shadow:8px 8px 0 var(--ink)}
-.bk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}.bk-h b{font:900 26px/1 var(--now)}.bk-h small{font:700 12px/1.2 var(--type);text-transform:uppercase}
-.book fieldset{border:0;margin:12px 0 0;padding:0}.book legend{font:700 12px/1 var(--type);text-transform:uppercase;margin-bottom:8px;padding:0}
-.days,.slots{display:flex;flex-wrap:wrap;gap:6px}.days button,.slots button{font:700 15px/1 "Sofia Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);min-height:44px;min-width:56px;padding:4px 10px;cursor:pointer;transition:background .15s,transform .15s var(--out)}.days button small{display:block;font:700 10px/1 var(--type);text-transform:uppercase;margin-bottom:3px}
-.days button:hover,.slots button:hover{transform:translateY(-2px)}.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--ink);color:#fff}
-.book .cta{margin-top:16px;width:100%;justify-content:center;border:0;font:700 16px/1.2 "Sofia Sans",sans-serif;cursor:pointer}
-.booked{position:absolute;right:18px;top:44px;padding:8px 14px 10px;border:5px double #c42c10;color:#c42c10;font:900 28px/1 var(--now);rotate:-9deg;background:#fffffff0;pointer-events:none}.booked[hidden]{display:none}.booked:not([hidden]){animation:thump .45s cubic-bezier(.2,1.2,.4,1) both}
-.bk-go{margin-top:12px;padding:12px;background:var(--pale);border:2px solid var(--ink);display:grid;gap:8px;text-align:center}.bk-go[hidden]{display:none}.bk-go .cta{margin-top:0;background:var(--red);color:var(--ink)}.bk-go .cta:hover{background:var(--ink);color:#fff}.bk-go a:not(.cta){font:700 14px/1.3 var(--type);min-height:36px;display:inline-flex;align-items:center;justify-content:center}
-.bk-note{margin-top:10px;font-size:14px}.bk-note a{font-weight:700}
-.arch{position:relative;aspect-ratio:1700/1133;overflow:hidden;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);--p:1}
-.arch .wall{position:absolute;inset:0;height:100%}
-.drw{position:absolute;left:41.18%;top:9.09%;width:58.82%;container-type:inline-size;transform-origin:44% 56%;transform:scale(calc(.24 + .76*var(--p)));opacity:min(1,calc(var(--p)*8));filter:drop-shadow(calc(-14px*var(--p)) calc(16px*var(--p)) calc(16px*var(--p)) #10243a80)}
-.drw .lbl{position:absolute;left:47.5%;top:74%;width:34.5%;height:8.7%;display:grid;place-items:center;font:700 4.6cqw/1 var(--type);letter-spacing:.06em;color:var(--ink);opacity:clamp(0,calc(var(--p)*4 - 3),1)}
-.arch figcaption{position:absolute;left:12px;bottom:12px;background:#fff;border:2px solid var(--ink);padding:4px 10px;font:700 12px/1.2 var(--type);text-transform:uppercase}
+/* call: the drawer wall is the calendar (columns = next five working days, drawers = 30-minute slots) */
+.call{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-areas:"t w" "s w";grid-template-rows:auto 1fr;gap:26px clamp(32px,4vw,56px);background:radial-gradient(circle,#8fd3ff 1.2px,#0000 1.8px) 0 0/16px 16px,linear-gradient(170deg,var(--pale),#fff 75%);padding-bottom:clamp(64px,7vw,110px)}
+.cl-t{grid-area:t}.cl-t .lead{font-size:clamp(16.5px,1.25vw,18px)}
+.cl-need-h{font:700 12px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;margin:22px 0 10px}
+.cl-need{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cl-need li{display:flex;gap:10px;align-items:center;padding:7px 9px;background:#fdfbf3;border:2px solid var(--ink);font:600 14.5px/1.15 "Sofia Sans",sans-serif}.cl-need li::before{content:"";flex:none;width:12px;height:12px;border:2px solid var(--ink)}
+.sumt{grid-area:s;align-self:start;position:relative;padding:16px 18px 14px;background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.sumt-h{display:block;padding-right:96px;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#c42c10}
+.sumt b{display:block;font:900 clamp(26px,2.3vw,32px)/1 var(--now);margin:8px 0 14px}
+.sumt .cta{width:100%;justify-content:center;text-align:center;background:var(--red);color:var(--ink)}.sumt .cta:hover{background:var(--ink);color:#fff}
+.cl-cal{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:4px;font:700 14px/1.3 var(--type)}
+.sumt .rub{position:absolute;right:-14px;top:-24px;font-size:24px;rotate:-8deg}.sumt .rub[hidden]{display:none}.sumt .rub.go{animation:thump .45s cubic-bezier(.2,1.2,.4,1) both}
+.cl-wall{grid-area:w;align-self:start;min-width:0}
+.cw5{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px;background:var(--ink);border:3px solid var(--ink);box-shadow:12px 12px 0 #10243a55}
+.dh{display:grid;place-items:center;padding:8px 0 6px;color:#fff;background:#0b1d31;border:1px solid #8fd3ff44;font:900 clamp(17px,1.6vw,22px)/1 var(--now);text-align:center}.dh small{font:700 10.5px/1 var(--type);letter-spacing:.12em;color:var(--sky);text-transform:uppercase;margin-bottom:3px}
+.sl{position:relative;padding:0;aspect-ratio:283/189;border:1px solid #000;background:url(cab-wall.webp) calc(var(--c)*20%) calc(var(--r)*20%)/600% auto;container-type:inline-size;color:var(--ink);cursor:pointer;transition:translate .25s var(--out),box-shadow .25s var(--out)}
+.sl span{position:absolute;left:9%;right:9%;top:13%;height:28%;display:grid;place-items:center;background:#fdfbf3;box-shadow:0 0 0 2px #b9c9d6,0 0 0 3.5px var(--ink);font:700 min(16px,12cqw)/1 var(--type);letter-spacing:.04em;transition:background .2s}
+.sl:hover{translate:-2px -3px;box-shadow:4px 5px 0 #000a}.sl:focus-visible{outline:3px solid var(--red);outline-offset:2px;z-index:3}
+.sl[aria-pressed=true]{translate:-6px -8px;box-shadow:8px 10px 0 #000c;z-index:2}.sl[aria-pressed=true] span{background:var(--red)}
+.sl[aria-pressed=true]::after{content:"выбрано";position:absolute;right:-6px;bottom:-12px;padding:3px 6px;font:700 10px/1 var(--type);letter-spacing:.08em;text-transform:uppercase;background:#fff;border:2px solid var(--ink)}
+.cl-cap{margin-top:20px;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.08em}
+html:not(.js) .cl-wall{display:none}
+@media(min-width:1101px){html:not(.js) .call{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"t s";align-items:end}}
+@media(max-width:1100px){.call{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "w" "s";grid-template-rows:none}.cl-t,.sumt{max-width:620px}.cl-wall{max-width:760px}}
+@media(max-width:600px){.cw5{gap:5px;padding:6px;box-shadow:8px 8px 0 #10243a55}.dh{padding:6px 0 5px;font-size:16px}.dh small{font-size:9px}.sl{min-height:48px}.sl span{top:9%;height:40%;font-size:min(15px,22cqw);letter-spacing:0}.sl[aria-pressed=true]{translate:-3px -4px;box-shadow:4px 5px 0 #000c}.sl[aria-pressed=true]::after{display:none}.cl-need li{gap:8px;padding:6px 8px;font-size:13.5px}.sumt-h{padding-right:0;margin-top:14px}}
 
-/* footer: Offrys layout, airmail colours, halftone wordmark that scatters under the pointer */
-footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--paper) 0 36px,var(--sky) 0 54px,var(--paper) 0 72px) border-box}
-.ft{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:26px 4vw;padding:clamp(34px,3.6vw,54px) var(--pad) 0}
-.ft .wordmark{font-size:34px;color:var(--sky)}.ft p{font-size:15.5px;color:#ffffffcc;max-width:36ch;margin:12px 0 18px}.ft .cta{background:var(--red);color:var(--ink)}.ft .cta:hover{background:#fff}
-.ft nav{display:grid;align-content:start}.ft b,.fb{font:700 12px/1.75 var(--type);text-transform:uppercase;letter-spacing:.14em}.ft b{color:var(--sky);opacity:.8;margin-bottom:6px}
-.ft nav a{font:700 13px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;min-height:34px;display:flex;align-items:center;width:fit-content;opacity:.86;background:linear-gradient(currentColor,currentColor) 0 78%/0 1px no-repeat;transition:opacity .25s,background-size .35s var(--out)}.ft nav a:hover{opacity:1;background-size:100% 1px}
-.fb{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin:clamp(22px,2.6vw,34px) var(--pad) 0;padding-top:10px;border-top:1px solid #8fd3ff33;color:#ffffffa8}.fb a{min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:none}
-.hwf{position:relative;height:clamp(150px,22vw,330px);overflow:hidden;isolation:isolate;background:var(--ink)}.hwf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* footer: engraved village band, then the back of the airmail envelope (flap, wax seal, address lines, stamp) */
+footer{color:#fff;background:var(--ink)}
+.f-pan{position:relative;height:clamp(150px,21vw,310px);overflow:hidden;background:var(--sky);border-bottom:3px solid var(--ink);container-type:inline-size;isolation:isolate}
+.f-vil{position:absolute;right:0;bottom:-3px;width:max(76%,560px);height:auto;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,#0000,#000 16%);mask:linear-gradient(90deg,#0000,#000 16%)}
+.f-pan .cloud{mix-blend-mode:multiply;opacity:.9}
+.f-pig{left:clamp(24px,13%,220px);top:16%;width:clamp(64px,8vw,124px);z-index:2;rotate:-6deg;mix-blend-mode:multiply}
+.f-tag{position:absolute;left:var(--pad);bottom:clamp(14px,2vw,28px);z-index:2;padding:5px 10px;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:700 12px/1.2 var(--type);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);rotate:-2deg}
+.f-env{position:relative;border-top:12px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--paper) 0 36px,var(--sky) 0 54px,var(--paper) 0 72px) border-box;--fh:clamp(150px,12vw,176px);--sz:150px}
+.f-flap{position:absolute;left:0;top:0;width:100%;height:var(--fh);pointer-events:none}.f-flap path{fill:#0c1e31;stroke:#8fd3ff;stroke-opacity:.24;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.f-seal{position:absolute;left:50%;top:var(--fh);z-index:1;width:var(--sz);aspect-ratio:1;translate:-50% -50%;display:grid;place-content:center;justify-items:center;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ff7a5e,var(--red) 45%,#c42c10);box-shadow:0 0 0 6px #c42c10,0 0 0 8px var(--ink),6px 8px 0 8px #0006;color:var(--ink);text-align:center}
+.f-seal .symbol{width:calc(var(--sz)*.37);height:calc(var(--sz)*.37)}.f-seal b{font:900 calc(var(--sz)*.15)/1 var(--now)}.f-seal small{margin-top:3px;font:700 9.5px/1.2 var(--type);letter-spacing:.14em;text-transform:uppercase}
+.ft{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 190px repeat(2,minmax(0,1fr));gap:26px 36px;padding:clamp(34px,3vw,44px) var(--pad) 0}
+.ft .wordmark{font-size:34px;color:var(--sky)}.ft p{font-size:15.5px;color:#ffffffcc;max-width:36ch;margin:12px 0 18px}.ft .cta{background:var(--red);color:var(--ink);white-space:nowrap}.ft .cta:hover{background:#fff}
+.ft nav{display:grid;align-content:start}.ft nav:nth-of-type(2){grid-column:4}
+.ft b,.fb{font:700 12px/1.75 var(--type);text-transform:uppercase;letter-spacing:.14em}.ft b{color:var(--sky);margin-bottom:6px}
+.ft nav a{display:flex;align-items:center;min-height:34px;border-bottom:1px dashed #8fd3ff44;font:700 12.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:#ffffffe0;transition:color .2s,border-color .2s}.ft nav a:hover{color:var(--sky);border-bottom-color:var(--sky)}
+.f-low{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);align-items:end;gap:0 24px;padding:6px var(--pad) 0}
+.f-ret{justify-self:start;margin-bottom:22px;font:400 clamp(21px,1.9vw,27px)/1.2 var(--hand);color:#ffffffb8;rotate:-3deg;text-decoration:none}.f-ret:hover{color:#fff}
+.f-st{position:relative;justify-self:end;display:flex;align-items:center;margin-bottom:14px}
+.f-pm{width:clamp(110px,10vw,150px);margin-right:-26px;color:var(--sky);opacity:.6;rotate:-10deg;z-index:1}
+.f-stamp{width:clamp(84px,7.6vw,108px);padding:7px 7px 6px;background:var(--sky);rotate:6deg;--t:radial-gradient(circle,#0000 3px,#000 3.6px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat}.f-stamp img{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}.f-stamp b{display:block;margin-top:3px;font:900 13px/1 var(--now);color:var(--ink);text-align:center;white-space:nowrap}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;margin:0 var(--pad);padding-top:4px;border-top:1px solid #8fd3ff33;color:#ffffffa8}.fb a{min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:none}
+.hwf{position:relative;height:clamp(110px,11vw,170px);overflow:hidden;isolation:isolate;background:var(--ink)}.hwf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:1279px){.f-env{--fh:118px;--sz:104px}.f-seal small{display:none}
+.ft{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}.ft nav:nth-of-type(2){grid-column:auto}.f-brand{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:start}.f-brand>*{grid-column:1}.f-brand .cta{grid-column:3;grid-row:1/3;justify-self:end;margin-top:6px}.f-brand p{margin-bottom:6px}
+.f-low{grid-template-columns:minmax(0,1fr) auto;padding-top:14px}.hwf{grid-column:1;grid-row:1}.f-ret{grid-column:1;grid-row:2;margin-bottom:16px}.f-st{grid-column:2;grid-row:1/3}}
+@media(max-width:600px){.f-env{--fh:88px;--sz:84px}.f-seal b{font-size:13px}.f-brand{display:block;padding-top:52px}.f-brand .cta{margin-top:0}.ft{grid-template-columns:1fr 1fr;gap:22px 18px}.ft nav:nth-of-type(2){grid-column:1/-1;grid-row:3}.ft nav a{font-size:12px;letter-spacing:.04em}
+.f-tag{font-size:10.5px}.hwf{grid-column:1/-1}.f-ret{grid-row:2}.f-st{grid-row:2}.f-ret{font-size:20px}.f-pm{width:92px}.f-stamp{width:76px}.fb{flex-direction:column;align-items:flex-start;gap:0}}
+@media(prefers-reduced-motion:reduce){.f-pan .cloud{left:4%!important}.f-pan .cloud+.cloud{left:18%!important}.sl,.sl span{transition:none}}
 
 /* use case: a case file */
 .usecase{background:var(--paper)}
@@ -179,41 +246,56 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .pilot{position:absolute;right:clamp(14px,2vw,30px);top:-30px;font:900 clamp(24px,2.2vw,34px)/1 var(--now);color:#c42c10;padding:6px 16px 8px;border:6px double;rotate:-7deg;background:#ffffffd9}
 .js .pilot{opacity:0}.wp.in .pilot{animation:thump .42s 3.4s cubic-bezier(.2,1.2,.4,1) both}
 
-/* reviews: engraved stamps on glass cards (Offrys pattern, site colours) */
-.rvs{color:#fff;background:radial-gradient(circle at 15% 20%,#ff4a2b66 0,#ff4a2b00 30%),radial-gradient(circle at 85% 75%,#8fd3ff80 0,#8fd3ff00 38%),linear-gradient(#10243ae6,#10243ae6),url(cab-wall.webp) center/cover,var(--ink)}
-.rvs .kick{background:var(--sky)}
-.rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-top:58px;margin-top:10px}
-.rv{position:relative;margin:0;padding:70px 26px 26px;background:linear-gradient(170deg,#8fd3ff33,#ffffff0d 50%,#ffffff14);border:1px solid #ffffff30;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 #ffffff40,0 30px 60px -36px #8fd3ff}
-.rv::before{content:"";position:absolute;inset:0 20% auto;height:2px;background:linear-gradient(90deg,#0000,var(--red),#0000)}
-.rv-st{position:absolute;top:-50px;left:24px;width:104px;padding:7px;background:#fff;rotate:-5deg;--t:radial-gradient(circle,#0000 3px,#000 3.5px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat;filter:drop-shadow(0 10px 14px #0008)}
-.rv-st img{aspect-ratio:1;object-fit:cover;background:var(--pale);mix-blend-mode:multiply;outline:1.5px solid var(--ink);outline-offset:-1px}
-.rv:nth-child(2) .rv-st{rotate:4deg}.rv:nth-child(3) .rv-st{rotate:-2deg}
-.rv-ph{position:absolute;top:16px;right:16px;padding:4px 12px;border:1px solid #ffb3a3;background:#ff4a2b2e;color:#ffd9cf;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em}
-.rv figcaption b{display:block;font:900 22px/1.05 var(--now);letter-spacing:.01em}.rv figcaption small{display:block;margin-top:3px;font-size:14px;color:var(--sky)}
-.rv blockquote{margin:16px 0 0}.rv blockquote p{font-size:18px;line-height:1.45;font-weight:600;text-wrap:pretty}.rv blockquote p::before{content:"«";color:var(--red);font:900 30px/0 var(--now);margin-right:2px}.rv blockquote p::after{content:"»";color:var(--red);font:900 30px/0 var(--now);margin-left:2px}
-.rv-note{margin-top:26px;font-size:15px;color:var(--sky)}.rv-note a{font-weight:700;color:#fff}
-@media(min-width:901px){.rv:nth-child(2){translate:0 30px}.rv-grid+.rv-note{margin-top:52px}}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s var(--out);transition-delay:calc(var(--k)*.12s)}.js .rv-grid.in .rv{opacity:1;transform:none}
-@media(max-width:900px){.uc-head{grid-template-columns:1fr}
-.rv-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,340px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:58px var(--pad) 8px;scrollbar-width:none}.rv-grid::-webkit-scrollbar{display:none}.rv{scroll-snap-align:center}}
-@media(max-width:600px){.pilot{top:-24px}.board{padding:8px}.rv blockquote p{font-size:16.5px}}
+@media(max-width:900px){.uc-head{grid-template-columns:1fr}}
+@media(max-width:600px){.pilot{top:-24px}}
 
 /* agency framing */
 .for{margin:0 0 8px!important;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.14em;color:#c42c10}
 .only{margin:10px 0 4px!important;font-size:14px;max-width:44ch;opacity:.8}
-.trust{background:var(--pale)}
-.tr{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(24px,2.8vw,40px)}
-.tr li{position:relative;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px var(--ink);padding:clamp(16px,1.6vw,24px)}
-.tr-n{display:block;font:900 clamp(40px,3.6vw,56px)/.9 var(--now);color:var(--red);margin-bottom:10px}
-.tr h3{font:900 clamp(22px,1.9vw,28px)/1.05 var(--now);margin-bottom:8px}.tr p{font-size:16px}
-.js .tr li{opacity:0;transform:translateY(20px);transition:opacity .45s calc(var(--k)*.1s),transform .6s calc(var(--k)*.1s) var(--out)}.js .tr.in li{opacity:1;transform:none}
-@media(min-width:1101px){.price{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);column-gap:4vw;align-content:start}.price>*{grid-column:1}.price>.rates{grid-column:2;grid-row:1/span 6;margin-top:0;align-self:center}.price .more{grid-template-columns:1fr!important}}
-.rates{grid-template-columns:repeat(3,minmax(0,1fr))}
-.more{margin-top:22px;display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 28px;align-items:start;padding-top:16px;border-top:2px dashed #10243a55}
-.more b{font:700 12px/1.6 var(--type);text-transform:uppercase;letter-spacing:.14em}.more p{font-size:15.5px}.more span{display:block;font:900 22px/1.1 var(--now);margin-bottom:2px}
-@media(max-width:1100px){.tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.tr{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
 
+/* terms: four tear-off receipts — stub says whose side, round postmark sums it up */
+.trust{background:var(--paper)}
+.tm{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.tm-ill{position:relative;width:min(260px,100%);margin-top:28px}.tm-ill img{mix-blend-mode:multiply}.tm-ill .rub{position:absolute;left:46%;bottom:12%;font-size:24px;rotate:-6deg}
+.tks{list-style:none;display:grid;gap:14px}
+.tk{display:grid;grid-template-columns:150px minmax(0,1fr) 124px;min-height:128px;background:var(--pale);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}.tk:nth-child(even){background:#fff}
+.stub{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--ink);color:#fff;border-right:3px dashed #fff}
+.tk-n{font:900 56px/.85 var(--now);color:var(--red)}.stub small{font:700 11px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em;color:var(--sky)}
+.stub::after{content:"✂";position:absolute;right:-12px;top:-13px;padding:1px 2px;background:#fff;color:var(--ink);font-size:17px;line-height:1}
+.bd{padding:16px 22px 18px}.bd h3{margin-bottom:6px;font:900 clamp(24px,2vw,28px)/1.02 var(--now)}.bd p{font-size:15.5px}
+.tk .who{display:grid;place-items:center;padding:10px;border-left:2px solid var(--ink);background:repeating-linear-gradient(-45deg,#0000 0 10px,#8fd3ff33 10px 20px),#fff}
+.rpm{position:relative;display:grid;place-items:center;width:92px;aspect-ratio:1;border:4px double;border-radius:50%;background:#fff;color:var(--ink);text-align:center;font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em;rotate:-14deg}.rpm::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}.rpm.r{color:#c42c10}
+.js .tk{opacity:0;translate:28px 0}.tks.in .tk{opacity:1;translate:none;transition:opacity .45s calc(var(--k)*.12s),translate .7s calc(var(--k)*.12s) var(--out)}
+.js .rpm{opacity:0}.tks.in .rpm{animation:thump .45s calc(.7s + var(--k)*.18s) cubic-bezier(.2,1.2,.4,1) both}
+@media(max-width:1100px){.tm{grid-template-columns:1fr}.tm-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}.tm-ill{width:220px;margin:0 12px 0 0}}
+@media(max-width:700px){.tk{grid-template-columns:minmax(0,1fr) 92px}.stub{grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:10px 14px;border-right:0;border-bottom:3px dashed #fff}.tk-n{font-size:40px}.stub small{padding-top:6px}.stub small br{display:none}.stub::after{right:auto;left:12px;top:auto;bottom:-12px}.bd{padding:14px 14px 16px}.tk .who{padding:8px}.rpm{width:74px;font-size:9px}.rpm::before{inset:5px}}
+@media(max-width:600px){.tm-side{grid-template-columns:1fr}.tm-ill{display:none}}
+@media(prefers-reduced-motion:reduce){.js .tk{opacity:1;translate:none}.js .rpm{opacity:1}}
+/* faq: a cardboard folder, questions are its bookmark tabs; a Telegram postcard is clipped to it */
+.faq{background:var(--paper)}
+.fq-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:16px 40px;align-items:end;margin-bottom:clamp(24px,2.6vw,34px)}.fq-top .lead{margin:0 0 6px}
+.fq-tabs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 clamp(8px,1.8vw,24px)}
+.fq-tabs button{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 14px 14px;text-align:left;color:var(--ink);background:var(--pale);border:2px solid var(--ink);border-bottom:0;cursor:pointer;transition:background .2s,margin .25s var(--out),padding .25s var(--out)}
+.fq-tabs button:hover{background:var(--sky)}.fq-tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fq-tabs b{flex:none;font:900 32px/.8 var(--now);color:#c42c10}.fq-tabs span{font:900 clamp(17px,1.45vw,20px)/1.02 var(--now)}.fq-tabs .fq-s{display:none}
+.fq-tabs [aria-selected=true]{margin:0 0 -2px;padding-bottom:24px;background:#fff;box-shadow:inset 0 6px 0 var(--red)}
+.fq-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px 34px;padding:clamp(18px,2.2vw,30px);background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.fq-p{grid-column:1;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px 30px;align-items:center}.fq-p:focus-visible{outline:3px solid var(--red);outline-offset:6px}.js .fq-p[hidden]{display:none}.js .fq-p{animation:fqin .4s var(--out)}@keyframes fqin{from{opacity:0;translate:0 8px}}
+.fq-p img{mix-blend-mode:multiply}.fq-p h3{font:900 clamp(32px,3vw,46px)/.98 var(--now);text-wrap:balance}.fq-p p{max-width:52ch;margin-top:14px;font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.fq-st{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center;margin-top:20px}
+.fq-st span{padding:4px 12px 6px;border:4px double var(--ink);font:900 clamp(19px,1.6vw,23px)/1 var(--now);rotate:-3deg;background:#fff}.fq-st span:nth-child(even){rotate:2deg}.fq-st .ok{color:#c42c10}.fq-st small{display:block;font:700 10px/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em}
+.js .fq-p:not([hidden]) .fq-st span{animation:thump .42s calc(.15s + var(--i,0)*.12s) cubic-bezier(.2,1.2,.4,1) both}.fq-st span:nth-child(2){--i:1}.fq-st span:nth-child(3){--i:2}.fq-st span:nth-child(4){--i:3}
+.fq-pc{position:relative;grid-column:2;grid-row:1/span 4;align-self:start;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:30px 20px 20px;background:var(--pale);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);rotate:2deg;text-decoration:none;transition:rotate .3s var(--out),translate .3s var(--out)}.fq-pc:hover{rotate:0deg;translate:0 -3px}.js .fq-pc{grid-row:1}
+.fq-pc::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,#fff 0 18px,var(--sky) 0 27px,#fff 0 36px);border-bottom:2px solid var(--ink)}
+.fq-pc::after{content:"";position:absolute;top:-18px;left:30px;width:20px;height:54px;border:3px solid #6d7f90;border-radius:10px}
+.fq-pc small{padding-left:34px;font:700 11px/1.3 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#c42c10}.fq-pc b{max-width:8ch;font:900 clamp(30px,2.4vw,36px)/1 var(--now)}.fq-pc .cta{justify-content:center;margin-top:12px;background:var(--red);color:var(--ink)}.fq-pc:hover .cta{background:var(--ink);color:#fff}
+.fq-ps{position:absolute;right:16px;top:22px;width:82px;rotate:6deg;background:var(--sky);padding:6px;--t:radial-gradient(circle,#0000 3px,#000 3.6px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat}.fq-ps img{aspect-ratio:1;object-fit:cover;background:#fff;mix-blend-mode:multiply;border:1.5px solid var(--ink)}
+.fq-pm{position:absolute;right:58px;top:96px;width:96px;color:var(--ink);opacity:.55;rotate:-12deg;pointer-events:none}
+.fq-foot{margin-top:18px;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em}html:not(.js) .fq-tabs,html:not(.js) .fq-foot{display:none}html:not(.js) .fq-p+.fq-p{padding-top:24px;border-top:2px dashed #10243a55}
+@media(max-width:1100px){.fq-top{grid-template-columns:1fr}.fq-f{grid-template-columns:1fr}.fq-pc,.js .fq-pc{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:10px 6px 4px;padding:28px 116px 20px 20px;rotate:1deg}.fq-pc small{flex-basis:100%}.fq-pc b{max-width:none}.fq-pc .cta{margin:4px 0 0}.fq-pm{display:none}.fq-p{grid-template-columns:minmax(0,170px) minmax(0,1fr)}}
+@media(max-width:760px){.fq-tabs{padding:0 6px;gap:5px}.fq-tabs button{flex-direction:column;gap:4px;padding:10px 8px 12px}.fq-tabs .fq-l{display:none}.fq-tabs .fq-s{display:block}.fq-tabs b{font-size:26px}}
+@media(max-width:600px){.fq-p{grid-template-columns:1fr}.fq-p img{width:130px}.fq-pc,.js .fq-pc{flex-direction:column;padding-right:20px;margin-inline:0}.fq-ps{width:66px;right:12px}.fq-pm{display:none}.fq-pc b{max-width:none;padding-right:70px}.fq-tabs span{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.js .fq-p:not([hidden]) .fq-st span{opacity:1}}
 /* offer framing: price on the envelope, order tag on the picture, pains, who does what, FAQ */
 .address p.deal{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:0 0 16px;padding:8px 0 10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);max-width:none}.deal b{font:900 clamp(30px,2.6vw,40px)/1 var(--now);color:#c42c10;white-space:nowrap}.deal span{font:700 13px/1.3 var(--type);text-transform:uppercase;letter-spacing:.04em;max-width:26ch}
 .stamp b{white-space:nowrap;font-size:12px}
@@ -224,65 +306,78 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .letter li.you{background:var(--ink);color:#fff}.letter li.you img{mix-blend-mode:normal;background:#fff}.letter li.you .who{color:var(--sky)}
 .yours{margin-top:clamp(30px,3vw,46px);display:grid;grid-template-columns:auto 1fr;gap:12px 28px;align-items:center;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px var(--ink);padding:16px clamp(16px,2vw,28px)}.yours b{font:900 clamp(24px,2.2vw,32px)/1 var(--now)}
 .yours ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px 36px}.yours li{display:flex;gap:10px;align-items:baseline;font-size:16px}.yours li::before{content:"";flex:none;width:10px;height:10px;background:var(--ink);rotate:45deg}
-.hands .kick{margin-bottom:12px}.proof>.lead{margin-top:12px}
-.faq{background:var(--paper)}.qa{border-top:2px solid var(--ink);margin-top:clamp(22px,2.6vw,36px)}
-.qa details{border-bottom:2px solid var(--ink)}.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font:900 clamp(22px,1.9vw,28px)/1.1 var(--now)}.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";flex:none;width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);font:400 30px/1 "Sofia Sans",sans-serif;transition:background .2s,scale .2s var(--out)}.qa details[open] summary::after{content:"−";background:var(--red)}.qa summary:active::after{scale:.9}.qa summary:hover::after{background:var(--sky)}.qa summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.qa details p{max-width:62ch;padding:0 0 18px}.qa details[open] p{animation:qa .35s var(--out)}@keyframes qa{from{opacity:0;translate:0 -6px}}
-@media(min-width:1101px){.faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);column-gap:4vw;align-items:start}.faq .qa{margin-top:0}}
+.proof>.lead{margin-top:12px}
 @media(max-width:900px){.yours{grid-template-columns:1fr}.yours ul{grid-template-columns:1fr}}
 @media(max-width:600px){.order{left:auto;right:var(--pad);font-size:10.5px}.address p.deal{margin-bottom:14px}.stamp b{font-size:10.5px}}
-@media(max-width:1100px){.rates{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}.src-grid{grid-template-columns:1fr}.board{max-width:760px}}
+
 @media(max-width:900px){.bar nav{display:none}.scene{grid-template-columns:1fr;min-height:0}.address{margin:4px var(--pad) 20px}.pic{margin-top:-4%}.village{-webkit-mask:none;mask:none}
 .letter{grid-template-columns:1fr;filter:none;gap:0}.letter li,.letter li:nth-child(even){display:grid;grid-template-columns:min(30%,150px) 1fr;grid-template-rows:auto 1fr;column-gap:16px;transform:none;border:0;border-bottom:1px solid #10243a40;transform-origin:top}.letter li>*,.letter li:nth-child(even)>*{transform:none}.letter img{grid-row:span 2}.letter h3{min-height:0;margin:10px 0 4px}.js .letter li,.js .letter li:nth-child(even){rotate:x -80deg}.js .letter.in li,.js .letter.in li:nth-child(even){rotate:x 0deg}
-.hands,.album,.last{grid-template-columns:1fr}.hands>div:first-child{position:static}.lens{width:240px;margin:18px 0 6px}.lens span{font-size:28px}.lens .f3{font-size:17px}.lens .f1{font-size:31px}.record{grid-template-columns:1fr;padding:12px 0}.record small b{display:inline;margin-right:8px;font-size:22px}.record .f0{font-size:min(8.4vw,44px)}.record .f1{font-size:min(9.6vw,50px)}.record .f2{font-size:min(8.8vw,46px)}.record .f3{font-size:min(6.4vw,30px)}.record .f4{font-size:min(9.6vw,50px)}
+.album{grid-template-columns:1fr}
 .tree{margin-top:10px}}
 @media(max-width:600px){body{font-size:16px}.bar .wordmark{font-size:26px}.bar .cta{font-size:14px;padding:6px 12px}.address{border-width:10px;padding:14px}.address h1{font-size:clamp(40px,13vw,58px)}.years{justify-content:space-between}.years button{min-width:44px;padding:0 2px}
-.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.record .f3{filter:none}.rates{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.tiles{--n:5;--o:1}.tl.edge{display:none}.tl{font-size:9.5px;padding:9px;letter-spacing:-.01em}.tl.hub{font-size:15px}.postm{display:none}.booked{top:auto;bottom:70px}.fb{flex-direction:column}}
-/* system: the CRM drawn as an airmail window */
-.proof .kick{margin-bottom:12px}
-.crm{--s:12px;border-width:10px;margin-top:clamp(24px,2.8vw,40px);box-shadow:8px 8px 0 var(--ink);background:linear-gradient(var(--pale),var(--pale)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 0 24px,var(--sky) 0 36px,var(--paper) 0 48px) border-box;min-width:0}
-.cr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(12px,1.6vw,20px);background:var(--ink);color:#fff}.cr-top .wordmark{font-size:clamp(18px,1.6vw,22px);color:var(--sky)}
-.cr-ex{font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#ffffffb0;border:1px dashed #8fd3ff88;padding:4px 8px;white-space:nowrap}
-.cr-bar{position:relative;padding:12px clamp(12px,1.6vw,20px);border-bottom:2px solid var(--ink)}
-.cr-q{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 12px;font-size:16px;color:#10243aa8;max-width:620px}.cr-q svg{flex:none;width:20px;height:20px;color:var(--ink)}.cr-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cr-q span::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--ink);animation:caret 1s step-end infinite}@keyframes caret{50%{opacity:0}}
-.cr-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px)}
-.cr-board{position:relative;min-width:0;padding:14px clamp(10px,1.2vw,16px) 16px;border-right:2px solid var(--ink)}
-.cr-cols{display:grid;grid-template-columns:repeat(5,minmax(148px,1fr));gap:10px}
-.cr-col{display:grid;align-content:start;gap:10px;min-width:0}
-.cr-h{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:6px;border-bottom:2px solid var(--ink);font:700 12px/1.2 var(--type);text-transform:uppercase;letter-spacing:.06em}.cr-h i{font-style:normal;min-width:22px;padding:2px 5px;text-align:center;background:var(--ink);color:#fff;font-size:11px}
-.cc{position:relative;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 10px 10px;display:grid;gap:5px}.cc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sky)}
-.cc>b{font:900 21px/1 var(--now);margin-top:3px}.cc small{font:700 11.5px/1.25 var(--type);color:#10243acc}.cc .cm{border-top:1px dashed #10243a55;padding-top:5px;text-transform:uppercase;font-size:10px;letter-spacing:.04em}
-.cc .yr{white-space:nowrap}.cc.on{background:#fff;outline:3px solid var(--red);outline-offset:2px}.cc.on::before{background:var(--red)}
-.chs{display:flex;flex-wrap:wrap;gap:4px}.ch{font:900 13px/1 var(--now);font-style:normal;letter-spacing:.02em;padding:3px 6px 4px;border:2px solid var(--ink)}.ch.ok{color:#c42c10;border:3px double #c42c10}.ch.may{border-style:dashed}.ch.told{border-radius:8px 8px 8px 0}.ch.guess{border-style:dotted;border-radius:999px;padding-inline:8px}
-.cr-chat{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--ink);color:#fff}.cr-chat .cr-h{border-color:#8fd3ff66;color:var(--sky)}.cr-chat .cr-h i{background:var(--red);color:var(--ink)}
-.msg{position:relative;max-width:92%;padding:8px 11px 9px;font-size:15px;line-height:1.35;border:2px solid var(--ink)}.msg small{display:block;margin-bottom:2px;font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;opacity:.75}
-.msg.me{align-self:flex-end;background:#fff;color:var(--ink);box-shadow:-3px 3px 0 #8fd3ff}.msg.bot{align-self:flex-start;background:var(--sky);color:var(--ink);box-shadow:3px 3px 0 #ffffff55}
-.typ{position:absolute;inset:0;display:none;align-items:center;gap:5px;padding-left:14px;background:var(--sky)}.typ i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:dot .9s ease-in-out infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}@keyframes dot{50%{translate:0 -4px;opacity:.4}}
-.js .typ{display:flex;opacity:1}.crm.in .typ{animation:typd .25s 2s forwards}@keyframes typd{to{opacity:0;visibility:hidden}}
-.cr-drop{position:relative;margin-top:auto;padding:12px;text-align:center;border:2px dashed #8fd3ff;color:var(--sky);font:700 12px/1.35 var(--type);text-transform:uppercase;letter-spacing:.04em}
-.cr-in{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#10243a99;padding:6px 6px 6px 12px;font-size:15px;border:2px solid var(--ink)}.cr-in b{display:grid;place-items:center;width:30px;height:30px;background:var(--red);color:var(--ink)}
-.pin{position:absolute;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font:900 19px/1 var(--now);font-style:normal}
-.cr-bar .pin{right:clamp(10px,1.4vw,18px);top:50%;margin-top:-15px}.cr-board>.pin{right:8px;bottom:8px}.cr-chat>.pin{right:10px;top:10px}.cr-drop .pin{left:-12px;top:-14px}.cr-chat>.pin+.cr-h{padding-right:36px}
-.cr-sw{display:none;margin:-4px 0 10px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#c42c10}.cr-legend{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(22px,2.4vw,32px)}
-.cr-legend li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.35}.cr-legend b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);border:2px solid var(--ink);font:900 21px/1 var(--now)}.cr-legend strong{display:block;font:900 clamp(20px,1.6vw,24px)/1.05 var(--now);margin-bottom:4px}
-.js .crm .cc{opacity:0;translate:0 12px}.crm.in .cc{opacity:1;translate:0 0;transition:opacity .4s calc(.2s + var(--k)*.12s),translate .6s calc(.2s + var(--k)*.12s) var(--out)}
-.js .crm .pin{opacity:0}.crm.in .pin{animation:thump .45s calc(1.4s + var(--k)*.2s) cubic-bezier(.2,1.2,.4,1) both}
-@media(max-width:1100px){.cr-sw{display:block;position:sticky;left:0}.cr-body{grid-template-columns:1fr}.cr-board{border-right:0;border-bottom:2px solid var(--ink);overflow-x:auto;scrollbar-width:thin}.cr-cols{grid-template-columns:repeat(5,minmax(160px,1fr));min-width:max-content}.cr-chat{display:grid;grid-template-columns:1fr 1fr;align-items:start}.cr-chat .cr-h,.cr-in{grid-column:1/-1}.msg{max-width:none}.cr-drop{margin-top:0;grid-column:1/-1}.cr-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.crm{border-width:8px}.cr-top .wordmark{font-size:17px}.cr-ex{font-size:9.5px;letter-spacing:.06em;padding:3px 5px}.cr-q{font-size:14px;padding:8px 10px;margin-right:36px}.cr-q span{white-space:normal}.cr-cols{grid-template-columns:repeat(5,170px)}.cr-chat{display:flex;align-items:stretch}.msg{max-width:94%}.cr-legend{grid-template-columns:1fr}}
+.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.postm{display:none}}
+/* system: the CRM as the desktop view, the team agent in Telegram on the phone, luggage tags tied by strings */
+.proof .kick{margin-bottom:12px}.sys{--p:0}
+.sys-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:16px 40px;align-items:end}.sys-top .lead{margin:0}
+.sys{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr) 280px 190px;gap:20px;margin-top:clamp(26px,3vw,40px);align-items:start}
+.sys>.cw{grid-column:2;grid-row:1}.sys>.ph{grid-column:3;grid-row:1}.lts.l{grid-column:1;grid-row:1}.lts.r{grid-column:4;grid-row:1}
+.lts{list-style:none;display:flex;flex-direction:column;justify-content:space-around;gap:20px;align-self:stretch;position:relative;z-index:1}
+.lt{filter:drop-shadow(5px 5px 0 var(--ink))}
+.lt>div{--c:16px;position:relative;padding:14px 34px 15px 16px;background:var(--ink);font-size:14.5px;line-height:1.35;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.lt>div::before{content:"";position:absolute;inset:2px;background:#fdfbf3;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}
+.lts.r .lt>div{padding:14px 16px 15px 34px;clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}.lts.r .lt>div::before{clip-path:polygon(15px 0,100% 0,100% 100%,15px 100%,0 calc(100% - 15px),0 15px)}
+.lt>div>*{position:relative}.lt b{display:block;margin:8px 0 4px;font:900 22px/1 var(--now)}
+.lt .eye{position:absolute;top:50%;right:9px;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;border:2px solid var(--ink);background:var(--sky)}.lts.r .lt .eye{right:auto;left:9px}
+.pin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font:900 19px/1 var(--now);font-style:normal}
+.cw .pin,.ph .pin{position:absolute;z-index:3}
+.ties{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.cw{--s:12px;position:relative;min-width:0;border-width:10px;box-shadow:8px 8px 0 var(--ink);background:linear-gradient(var(--pale),var(--pale)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 0 24px,var(--sky) 0 36px,var(--paper) 0 48px) border-box}
+.cw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:var(--ink);color:#fff}.cw-top .wordmark{font-size:clamp(17px,1.5vw,21px);color:var(--sky)}
+.cw-ex{padding:4px 8px;border:1px dashed #8fd3ff88;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#ffffffc0;white-space:nowrap}
+.cw-q{position:relative;display:flex;align-items:center;gap:10px;margin:12px 14px 4px;padding:8px 12px;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:15px;color:#10243aa8}.cw-q svg{flex:none;width:19px;height:19px;color:var(--ink)}.cw-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-q span::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--ink);animation:caret 1s step-end infinite}@keyframes caret{50%{opacity:0}}
+.cw-q .pin{left:-26px;top:50%;margin-top:-15px}
+.cw-b{position:relative;padding:10px 44px 14px 14px}.cw-b>.pin{left:-26px;top:96px}
+.cw-sw{display:none;margin:0 0 8px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#c42c10}
+.cw-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cw-col{display:grid;align-content:start;gap:8px;min-width:0}
+.cw-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding-bottom:6px;border-bottom:2px solid var(--ink);font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em}.cw-h i{font-style:normal;padding:2px 5px;background:var(--ink);color:#fff}
+.cc{position:relative;display:grid;gap:5px;padding:8px 8px 9px;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.cc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sky)}
+.cc>b{margin-top:3px;font:900 19px/1 var(--now)}.cc small{font:700 10.5px/1.25 var(--type);color:#10243acc}.cc .cm{padding-top:5px;border-top:1px dashed #10243a55;font-size:9.5px;text-transform:uppercase;letter-spacing:.03em}
+.cc.on{outline:3px solid var(--red);outline-offset:2px}.cc.on::before{background:var(--red)}
+.chs{display:flex;flex-wrap:wrap;gap:4px}.ch{padding:3px 6px 4px;border:2px solid var(--ink);font:900 13px/1 var(--now);font-style:normal;letter-spacing:.02em}.ch.ok{color:#c42c10;border:3px double #c42c10}.ch.may{border-style:dashed}.ch.told{border-radius:8px 8px 8px 0}.ch.guess{border-style:dotted;border-radius:999px;padding-inline:8px}
+.cw-sts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding:8px 10px;background:#fff;border:2px dashed var(--ink);font:900 14px/1 var(--now)}.cw-sts>span{margin-right:4px;font:700 10.5px/1 var(--type);text-transform:uppercase;letter-spacing:.06em}
+/* the phone: Telegram chat with the team bot */
+.ph{position:relative;z-index:2;width:100%;max-width:290px;margin:46px 0 0 -46px;padding:9px;background:var(--ink);border-radius:38px;box-shadow:10px 10px 0 #10243a59}
+.ph-s{display:flex;flex-direction:column;min-height:530px;border-radius:30px;overflow:hidden;background:#fff}
+.ph-st{position:relative;display:flex;justify-content:space-between;align-items:center;padding:9px 20px 5px;font:700 12.5px/1 "Sofia Sans",sans-serif}.ph-st::after{content:"";position:absolute;left:50%;top:7px;width:74px;height:17px;margin-left:-37px;border-radius:9px;background:var(--ink)}.ph-st i{width:34px;height:9px;background:linear-gradient(90deg,var(--ink) 0 46%,#0000 0 54%,var(--ink) 0 72%,#0000 0 78%,var(--ink) 0) ;border-radius:2px}
+.ph-hd{display:flex;align-items:center;gap:10px;padding:6px 12px 8px;border-bottom:1px solid #10243a26}.ph-hd>span{font:400 28px/1 "Sofia Sans",sans-serif;color:#3b8ed0;margin-right:-2px}
+.ph-av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink);background:var(--pale)}
+.ph-hd p{min-width:0;flex:1}.ph-hd b{display:block;font:700 15.5px/1.15 "Sofia Sans",sans-serif}.ph-hd small{display:block;font-size:12px;line-height:1.2;color:#56718a}
+.ph-c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px 10px 12px;background:radial-gradient(circle,#8fd3ff99 1px,#0000 1.6px) 0 0/14px 14px,linear-gradient(170deg,#d6effc,#c4e6f7)}
+.ph-day{align-self:center;padding:3px 10px;border-radius:10px;background:#10243a33;color:#fff;font:700 11.5px/1.2 "Sofia Sans",sans-serif}
+.bb{position:relative;max-width:88%;padding:7px 10px 5px;border-radius:15px;font-size:13.5px;line-height:1.33;box-shadow:0 1px 1px #10243a33}
+.bb>i{display:block;margin-top:2px;text-align:right;font:400 10.5px/1 "Sofia Sans",sans-serif;color:#6a8aa3}
+.bb.in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}.bb.out{align-self:flex-end;background:#effdde;border-bottom-right-radius:4px}.bb.out>i{color:#4f9a4a}
+.bb.fl{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:center}.bb.fl>i{grid-column:1/-1}.fi{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#5cb85c;color:#fff;font:700 10.5px/1 var(--type)}.bb.fl b{display:block;font-size:13px;line-height:1.2;overflow-wrap:anywhere}.bb.fl small{display:block;font-size:11.5px;color:#4f7a4c}
+.bb .pin{right:-24px;top:50%;margin-top:-15px}
+.ph-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px 12px 16px;font-size:14px;color:#7d95a8}.ph-in b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3b8ed0;color:#fff;font-size:17px}
+.ph figcaption{margin-top:10px;text-align:center;color:#fff;font:700 11px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em}
+.js .sys .cc{opacity:0;translate:0 12px}.sys.in .cc{opacity:1;translate:none;transition:opacity .4s calc(.2s + var(--k)*.1s),translate .6s calc(.2s + var(--k)*.1s) var(--out)}
+.js .sys .bb,.js .sys .ph-day{opacity:0}.sys.in .bb,.sys.in .ph-day{opacity:1;transition:opacity .35s calc(.9s + var(--k)*.45s)}
+.js .sys .pin{opacity:0}.sys.in .pin{animation:thump .45s calc(2.6s + var(--p)*.2s) cubic-bezier(.2,1.2,.4,1) both}
+.js .ties{opacity:0}.sys.in .ties{opacity:1;transition:opacity .6s 3.4s}
+@media(max-width:1279px){.sys{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:30px}.sys>.cw{grid-column:1/4}.sys>.ph{grid-column:4;margin-left:-40px;width:calc(100% + 40px)}.lts{display:contents}.lt{grid-row:auto;order:var(--n)}
+.lts.r .lt>div{padding:14px 34px 15px 16px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}.lts.r .lt>div::before{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}.lts.r .lt .eye{left:auto;right:9px}
+.ties{display:none}.cw-q .pin{left:auto;right:10px}.cw-b>.pin{left:auto;right:8px;top:6px}.bb .pin{right:-10px;top:-13px;margin:0}}
+@media(max-width:1100px){.sys-top{grid-template-columns:1fr}}
+@media(max-width:900px){.sys{grid-template-columns:auto minmax(0,1fr);row-gap:16px;column-gap:24px}.sys>.cw{grid-column:1/-1;margin-bottom:14px}.sys>.ph{grid-column:1;grid-row:2/span 4;width:270px;margin:0}.lt{grid-column:2;align-self:center}.cw-b{overflow-x:auto;padding-right:14px;scrollbar-width:thin}.cw-sw{display:block;position:sticky;left:0}.cw-cols{grid-template-columns:repeat(5,150px)}}
+@media(max-width:600px){.sys{grid-template-columns:1fr}.sys>.ph{grid-column:1;grid-row:auto;justify-self:center;width:min(300px,100%);margin-bottom:14px}.lt{grid-column:1}.cw{border-width:8px}.cw-top .wordmark{font-size:16px}.cw-ex{font-size:9.5px;letter-spacing:.04em;padding:3px 5px}.cw-q{font-size:14px;margin-right:48px}.cw-q .pin{right:-40px}.cw-cols{grid-template-columns:repeat(5,148px)}}
+@media(prefers-reduced-motion:reduce){.js .sys .cc,.js .sys .bb,.js .sys .ph-day,.js .sys .pin,.js .ties{opacity:1;translate:none}}
+
 /* faq: a postcard to Telegram fills the left column */
-.faq-side .kick{margin-bottom:12px}.uc-head .cta{justify-self:start}.price .kick{justify-self:start;margin-bottom:12px}
-.ask{position:relative;display:grid;gap:4px;margin-top:clamp(22px,2.6vw,36px);max-width:400px;padding:22px 128px 22px 22px;background:var(--pale);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);text-decoration:none;transition:transform .25s var(--out),box-shadow .25s var(--out)}
-.ask::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,#fff 0 18px,var(--sky) 0 27px,#fff 0 36px);border-bottom:2px solid var(--ink)}
-.ask:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
-.ask small{margin-top:6px;font:700 11px/1.3 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#c42c10}.ask b{font:900 clamp(28px,2.4vw,36px)/1 var(--now)}.ask span:not(.ask-st){font-size:17px}.ask em{font:700 15px/1.3 var(--type);font-style:normal;margin-top:6px;text-decoration:underline;text-underline-offset:.2em}
-.ask-st{position:absolute;top:22px;right:18px;width:94px;rotate:5deg;background:var(--sky);padding:6px;--t:radial-gradient(circle,#0000 3px,#000 3.6px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat;transition:rotate .4s var(--out)}.ask-st img{aspect-ratio:1;object-fit:cover;background:#fff;mix-blend-mode:multiply;border:1.5px solid var(--ink)}.ask:hover .ask-st{rotate:-3deg}
-.ask-pm{position:absolute;right:52px;bottom:12px;width:96px;color:var(--ink);opacity:.6;rotate:-12deg;pointer-events:none}
-.js .ask-pm{opacity:0}.faq-side.in .ask-pm{animation:thumpm .45s .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes thumpm{0%{opacity:0;transform:scale(2.6)}55%{opacity:.6;transform:scale(.93)}100%{opacity:.6;transform:none}}
-.rv-lead{color:#ffffffd0}
-@media(max-width:600px){.ask{padding:20px 106px 20px 18px}.ask-st{width:78px;right:14px}.ask-pm{right:20px;width:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .tr li{opacity:1;transform:none}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .record>span{clip-path:none}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+.uc-head .cta{justify-self:start}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .pilot,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li{opacity:1;rotate:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+.stw{position:relative;min-width:0}@media(max-width:360px){.sl{aspect-ratio:auto}.sl span{font-size:clamp(10px,19cqw,14px)}}.bb.out .pin{right:-6px;top:-14px;margin-top:0}@media(min-width:1101px){.fq-pc small{padding-right:84px}.fq-pc small+b+span{padding-right:56px}}
 </style>
 </head>
 <body>
@@ -363,23 +458,25 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 </section>
 
 <section class="src" id="sources">
-<div class="src-grid">
-<div class="src-card"><span class="kick">30+ баз</span><h2>Где ищем</h2><p class="lead">Сразу по 30+ архивам и базам — с дореволюционной орфографией и вариантами фамилии. Где сканов онлайн нет, находим шифр дела, звоним в архив и готовим запрос.</p>
-<ul class="src-pts"><li>Метрические книги, исповедные росписи, брачные обыски и ревизии</li><li>РГИА, РГАДА, ЦГИА СПб, ЦГА Москвы, госархивы регионов и ЗАГС</li><li>Архивы соседних стран: НИАБ, Raduraksti, Epaveldas, Saaga, Szukaj w Archiwach</li><li>Международные базы (FamilySearch, MyHeritage, Ancestry, Geni, JewishGen)</li></ul></div>
-<div><div class="board"><div class="tiles" data-in aria-label="Источники, где ищет GEN.AI">
-<span class="tl e edge" style="--x:0;--y:0"></span><span class="tl" style="--x:1;--y:0;--d:6">Клировые ведо&shy;мости</span><span class="tl" style="--x:2;--y:0;--d:6">Губерн&shy;ские ведо&shy;мости</span><span class="tl" style="--x:3;--y:0;--d:5">Памят&shy;ные книжки</span><span class="tl" style="--x:4;--y:0;--d:6">Szukaj w&nbsp;Archi&shy;wach</span><span class="tl" style="--x:5;--y:0;--d:6">Брачные обыски</span><span class="tl e edge" style="--x:6;--y:0"></span>
-<span class="tl edge" style="--x:0;--y:1;--d:7">РГИА</span><span class="tl" style="--x:1;--y:1;--d:7">Гос&shy;архивы регионов</span><span class="tl" style="--x:2;--y:1;--d:4">Исповед&shy;ные росписи</span><span class="tl" style="--x:3;--y:1;--d:3">Family&shy;Search</span><span class="tl" style="--x:4;--y:1;--d:4">MyHeri&shy;tage</span><span class="tl" style="--x:5;--y:1;--d:7">НИАБ</span><span class="tl edge" style="--x:6;--y:1;--d:7">РГАДА</span>
-<span class="tl edge" style="--x:0;--y:2;--d:6">Raduraksti</span><span class="tl" style="--x:1;--y:2;--d:5">Geni</span><span class="tl" style="--x:2;--y:2;--d:2">Яндекс, поиск по архивам</span><span class="tl hub" style="--x:3;--y:2;--d:0"><svg aria-hidden="true"><use href="#g"/></svg>GEN.AI</span><span class="tl" style="--x:4;--y:2;--d:2">Метри&shy;ческие книги</span><span class="tl" style="--x:5;--y:2;--d:5">ЗАГС</span><span class="tl edge" style="--x:6;--y:2;--d:6">Epaveldas</span>
-<span class="tl edge" style="--x:0;--y:3;--d:7">Saaga</span><span class="tl" style="--x:1;--y:3;--d:7">Jewish&shy;Gen</span><span class="tl" style="--x:2;--y:3;--d:4">Посемей&shy;ные списки</span><span class="tl" style="--x:3;--y:3;--d:3">Ревиз&shy;ские сказки</span><span class="tl" style="--x:4;--y:3;--d:4">Рассказы родни</span><span class="tl" style="--x:5;--y:3;--d:7">Родовод</span><span class="tl edge" style="--x:6;--y:3;--d:7">Ancestry</span>
-<span class="tl e edge" style="--x:0;--y:4"></span><span class="tl" style="--x:1;--y:4;--d:6">ЦГА Москвы</span><span class="tl" style="--x:2;--y:4;--d:6">Перепись 1897</span><span class="tl" style="--x:3;--y:4;--d:5">ЦГИА СПб</span><span class="tl" style="--x:4;--y:4;--d:6">Адрес-кален&shy;дари</span><span class="tl" style="--x:5;--y:4;--d:6">Некро&shy;поли</span><span class="tl e edge" style="--x:6;--y:4"></span>
-</div></div><p class="src-flow">30+ источников → запись → статус → досье + gedcom</p></div>
+<div class="klr-grid">
+<div class="klr-side"><div class="klr-t"><span class="kick">30+ баз</span><h2>Где ищем</h2><p class="lead">Сразу по 30+ архивам и базам — с дореволюционной орфографией и вариантами фамилии.</p></div>
+<ol class="how"><li><b>1</b>Ищем по всем базам сразу, с вариантами фамилии</li><li><b>2</b>Где сканов онлайн нет — находим шифр дела</li><li><b>3</b>Звоним в архив и готовим запрос</li><li><b>4</b>Записи → статусы → досье и GEDCOM</li></ol>
+<div class="klr-big" aria-hidden="true"><div><img src="bird.webp" width="1560" height="1060" alt=""><b>GEN.AI</b><small>ищет по 30+ базам сразу</small></div></div></div>
+<div class="klr" data-in role="group" aria-label="Кляссер: источники, где ищет GEN.AI">
+<p class="klr-h" aria-hidden="true">Кляссер · источники поиска GEN.AI</p>
+<div class="strip s1"><h3>Книги и ревизии<small>7 шт.</small></h3><ul class="stamps"><li class="stp" style="--k:0"><i aria-hidden="true"><span>№ 01</span><span>30+</span></i><b>Метри&shy;ческие книги</b></li><li class="stp" style="--k:1"><i aria-hidden="true"><span>№ 02</span><span>30+</span></i><b>Испо&shy;ведные росписи</b></li><li class="stp" style="--k:2"><i aria-hidden="true"><span>№ 03</span><span>30+</span></i><b>Брачные обыски</b></li><li class="stp" style="--k:3"><i aria-hidden="true"><span>№ 04</span><span>30+</span></i><b>Ревиз&shy;ские сказки</b></li><li class="stp" style="--k:4"><i aria-hidden="true"><span>№ 05</span><span>30+</span></i><b>Клировые ведо&shy;мости</b></li><li class="stp" style="--k:5"><i aria-hidden="true"><span>№ 06</span><span>30+</span></i><b>Посе&shy;мейные списки</b></li><li class="stp" style="--k:6"><i aria-hidden="true"><span>№ 07</span><span>30+</span></i><b>Перепись 1897</b></li></ul></div>
+<div class="strip s2"><h3>Справочники и зацепки<small>6 шт.</small></h3><ul class="stamps"><li class="stp" style="--k:7"><i aria-hidden="true"><span>№ 08</span><span>30+</span></i><b>Губерн&shy;ские ведо&shy;мости</b></li><li class="stp" style="--k:8"><i aria-hidden="true"><span>№ 09</span><span>30+</span></i><b>Памят&shy;ные книжки</b></li><li class="stp" style="--k:9"><i aria-hidden="true"><span>№ 10</span><span>30+</span></i><b>Адрес-кален&shy;дари</b></li><li class="stp" style="--k:10"><i aria-hidden="true"><span>№ 11</span><span>30+</span></i><b>Некро&shy;поли</b></li><li class="stp" style="--k:11"><i aria-hidden="true"><span>№ 12</span><span>30+</span></i><b>Рассказы родни</b></li><li class="stp" style="--k:12"><i aria-hidden="true"><span>№ 13</span><span>30+</span></i><b>Яндекс, поиск по архивам</b></li></ul></div>
+<div class="strip s3"><h3>Архивы России<small>6 шт.</small></h3><ul class="stamps"><li class="stp" style="--k:13"><i aria-hidden="true"><span>№ 14</span><span>30+</span></i><b>РГИА</b></li><li class="stp" style="--k:14"><i aria-hidden="true"><span>№ 15</span><span>30+</span></i><b>РГАДА</b></li><li class="stp" style="--k:15"><i aria-hidden="true"><span>№ 16</span><span>30+</span></i><b>ЦГИА СПб</b></li><li class="stp" style="--k:16"><i aria-hidden="true"><span>№ 17</span><span>30+</span></i><b>ЦГА Москвы</b></li><li class="stp" style="--k:17"><i aria-hidden="true"><span>№ 18</span><span>30+</span></i><b>Гос&shy;архивы регионов</b></li><li class="stp" style="--k:18"><i aria-hidden="true"><span>№ 19</span><span>30+</span></i><b>ЗАГС</b></li></ul></div>
+<div class="strip s4"><h3>Соседние страны<small>5 шт.</small></h3><div class="stw"><ul class="stamps"><li class="stp" style="--k:19"><i aria-hidden="true"><span>№ 20</span><span>30+</span></i><b>НИАБ</b></li><li class="stp" style="--k:20"><i aria-hidden="true"><span>№ 21</span><span>30+</span></i><b>Radu&shy;raksti</b></li><li class="stp" style="--k:21"><i aria-hidden="true"><span>№ 22</span><span>30+</span></i><b>Epavel&shy;das</b></li><li class="stp" style="--k:22"><i aria-hidden="true"><span>№ 23</span><span>30+</span></i><b>Saaga</b></li><li class="stp" style="--k:23"><i aria-hidden="true"><span>№ 24</span><span>30+</span></i><b>Szukaj w&nbsp;Archi&shy;wach</b></li></ul><svg class="cancel" viewBox="0 0 230 90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="45" cy="45" r="38"/><circle cx="45" cy="45" r="28" stroke-dasharray="2 3" stroke-width="2"/><path d="M90 25q12-8 24 0t24 0 24 0 24 0 24 0M90 45q12-8 24 0t24 0 24 0 24 0 24 0M90 65q12-8 24 0t24 0 24 0 24 0 24 0"/></g><text x="45" y="43" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="12" fill="currentColor">GEN.AI</text><text x="45" y="57" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="10" fill="currentColor">30+</text></svg></div></div>
+<div class="strip s5"><h3>Онлайн-базы<small>6 шт.</small></h3><ul class="stamps"><li class="stp" style="--k:24"><i aria-hidden="true"><span>№ 25</span><span>30+</span></i><b>Family&shy;Search</b></li><li class="stp" style="--k:25"><i aria-hidden="true"><span>№ 26</span><span>30+</span></i><b>MyHeri&shy;tage</b></li><li class="stp" style="--k:26"><i aria-hidden="true"><span>№ 27</span><span>30+</span></i><b>Ancestry</b></li><li class="stp" style="--k:27"><i aria-hidden="true"><span>№ 28</span><span>30+</span></i><b>Geni</b></li><li class="stp" style="--k:28"><i aria-hidden="true"><span>№ 29</span><span>30+</span></i><b>Jewish&shy;Gen</b></li><li class="stp" style="--k:29"><i aria-hidden="true"><span>№ 30</span><span>30+</span></i><b>Родовод</b></li></ul></div>
+</div>
 </div>
 </section>
 
 <div class="ribbon" aria-hidden="true"><div id="ribbon"><span class="f0">Воронинъ</span><span class="f3">Воронина М. И.</span><span class="f2">Заречье</span><span class="now">1884</span><span class="f4">ф. 160 · оп. 7</span><span class="f1">Воронины</span><span class="now">Заречье</span><span class="f3">д. 2231</span></div></div>
 
-<section class="hands" id="case">
-<div><span class="kick">Пример · Воронины из Заречья</span><h2>Как читаем старые записи</h2><p class="lead">Одна фамилия, пять эпох: в каждом веке её писали по-своему. GEN.AI читает каждую запись и сопоставляет с остальными, ваш специалист проверяет вывод.</p><div class="lens" aria-hidden="true"><svg viewBox="0 0 320 320" aria-hidden="true"><defs>
+<section class="cs" id="case">
+<div class="cs-side"><div><span class="kick">Пример · Воронины из Заречья</span><h2>Как читаем старые записи</h2><p class="lead">Одна фамилия, пять эпох: в каждом веке её писали по-своему. GEN.AI читает каждую запись и сопоставляет с остальными, ваш специалист проверяет вывод.</p></div><div class="lens" aria-hidden="true"><svg viewBox="0 0 320 320" aria-hidden="true"><defs>
 <pattern id="mgH" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#8fd3ff"/><path d="M0 0V4" stroke="#10243a" stroke-width="1.1"/></pattern>
 <pattern id="mgX" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0V5M0 0H5" stroke="#10243a" stroke-width=".8"/></pattern>
 <pattern id="mgG" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e8f7ff"/><path d="M0 0V6" stroke="#8fd3ff" stroke-width="1.4"/></pattern>
@@ -403,112 +500,133 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M66 90A78 78 0 0 1 104 58" stroke-width="7"/><path d="M58 112a80 80 0 0 1 2-9" stroke-width="5"/></g>
 <circle cx="132" cy="132" r="94" fill="none" stroke="#10243a" stroke-width="2.2"/>
 </svg><div class="lens-txt"><span id="lensw" class="f0">Воронинъ</span><small id="lensy">1684</small></div></div></div>
-<div class="records">
-<div class="record" data-in><small><b>1684</b>переписная книга, полуустав</small><span class="f0">Ивашко Воронинъ</span></div>
-<div class="record" data-in><small><b>1811</b>ревизская сказка, перо</small><span class="f1">Иван Воронин</span></div>
-<div class="record" data-in><small><b>1884</b>метрическая книга, пропись</small><span class="f2">Мария Воронина</span></div>
-<div class="record" data-in><small><b>1961</b>справка, печатная машинка</small><span class="f3">ВОРОНИНА М. И.</span></div>
-<div class="record" data-in><small><b>2026</b>досье GEN.AI, экран</small><span class="f4">Мария Воронина</span></div>
-</div>
+<table class="led" data-in>
+<caption class="sr">Ведомость сверки, пример с вымышленной семьёй: год записи, фрагмент скана, что прочитал GEN.AI и к какой фамилии отнёс запись</caption>
+<thead><tr><th scope="col">Год</th><th scope="col">Скан</th><th scope="col">Прочитано GEN.AI</th><th scope="col">Фамилия</th></tr></thead>
+<tbody>
+<tr style="--k:0"><th scope="row" class="y">1684</th><td><div class="scan" style="--rt:-1deg"><small>переписная книга · полуустав</small><span class="f0">Ивашко Воронинъ</span></div></td><td class="rd"><b>Ивашко Воронин</b><small>форма имени Иван</small></td><td><span class="sur">Воронин</span></td></tr>
+<tr style="--k:1"><th scope="row" class="y">1811</th><td><div class="scan" style="--rt:0.8deg"><small>ревизская сказка · перо</small><span class="f1">Иван Воронин</span></div></td><td class="rd"><b>Иван Воронин</b><small>ревизия</small></td><td><span class="sur">Воронин</span></td></tr>
+<tr style="--k:2"><th scope="row" class="y">1884</th><td><div class="scan" style="--rt:-0.5deg"><small>метрическая книга · пропись</small><span class="f2">Мария Воронина</span></div></td><td class="rd"><b>Мария Воронина</b><small>запись в метрике</small></td><td><span class="sur f">Воронина</span></td></tr>
+<tr style="--k:3"><th scope="row" class="y">1961</th><td><div class="scan" style="--rt:1deg"><small>справка · печатная машинка</small><span class="f3">ВОРОНИНА М. И.</span></div></td><td class="rd"><b>Воронина М. И.</b><small>машинопись</small></td><td><span class="sur f">Воронина</span></td></tr>
+<tr style="--k:4"><th scope="row" class="y">2026</th><td><div class="scan" style="--rt:-0.7deg"><small>досье GEN.AI · экран</small><span class="f4">Мария Воронина</span></div></td><td class="rd"><b>Мария Воронина</b><small>сведено в досье</small></td><td><span class="sur f">Воронина</span></td></tr>
+</tbody>
+<tfoot><tr><td colspan="4"><div class="tot"><b>5 записей → одна фамилия, Воронин / Воронина</b><span class="rub">Проверяет специалист</span></div></td></tr></tfoot>
+</table>
 </section>
 
 <section class="proof" id="system">
-<span class="kick">Для команды агентства</span><h2>CRM и агент для вашей команды</h2>
-<p class="lead">Заказы, заметки, сканы и данные клиентов — в одной системе с поиском, а агент подсказывает исследователям следующий шаг.</p>
-<div class="crm stripe" data-in role="img" aria-label="Пример интерфейса: доска заказов по этапам, поиск по фамилии, приходу и шифру дела, чат исследователя с агентом команды">
-<div class="cr-top"><span class="wordmark"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI · CRM агентства</span><span class="cr-ex">пример интерфейса</span></div>
-<div class="cr-bar"><p class="cr-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Поиск по фамилии, приходу, шифру дела</span></p><em class="pin" style="--k:2">3</em></div>
-<div class="cr-body">
-<div class="cr-board"><em class="pin" style="--k:3">4</em><p class="cr-sw" aria-hidden="true">листайте доску →</p><div class="cr-cols"><div class="cr-col"><p class="cr-h">Новый заказ<i>2</i></p><div class="cc" style="--k:0"><b>Голубевы</b><small>с. Липовка · <span class="yr">1850–1917</span></small><span class="chs"><em class="ch told">Рассказ</em></span><small class="cm">анкета + интервью семьи</small></div><div class="cc" style="--k:1"><b>Сорокины</b><small>д. Ключи · <span class="yr">XIX век</span></small><span class="chs"><em class="ch told">Рассказ</em><em class="ch guess">Гипотеза</em></span><small class="cm">зацепки агентства</small></div></div><div class="cr-col"><p class="cr-h">Поиск<i>1</i></p><div class="cc on" style="--k:2"><b>Воронины</b><small>Заречье · <span class="yr">1684–1884</span></small><span class="chs"><em class="ch may">Вероятно</em><em class="ch told">Рассказ</em></span><small class="cm">30+ баз · варианты фамилии</small></div></div><div class="cr-col"><p class="cr-h">Запрос в архив<i>2</i></p><div class="cc" style="--k:3"><b>Журавлёвы</b><small>с. Озёрки · <span class="yr">1897</span></small><span class="chs"><em class="ch guess">Гипотеза</em></span><small class="cm">запрос готов · ждёт подписи</small></div><div class="cc" style="--k:4"><b>Чижовы</b><small>д. Бор · <span class="yr">1811–1858</span></small><span class="chs"><em class="ch may">Вероятно</em></span><small class="cm">звонок в архив · запись</small></div></div><div class="cr-col"><p class="cr-h">Сверка<i>1</i></p><div class="cc" style="--k:5"><b>Белкины</b><small>с. Ольховка · <span class="yr">1811–1961</span></small><span class="chs"><em class="ch ok">Доказано</em><em class="ch may">Вероятно</em></span><small class="cm">проверяет ведущий генеалог</small></div></div><div class="cr-col"><p class="cr-h">Сдано<i>1</i></p><div class="cc" style="--k:6"><b>Скворцовы</b><small>д. Березняки · <span class="yr">1763–1926</span></small><span class="chs"><em class="ch ok">Доказано</em></span><small class="cm">досье + GEDCOM</small></div></div></div></div>
-<div class="cr-chat"><em class="pin" style="--k:0">1</em>
-<p class="cr-h">Агент команды<i>Воронины</i></p>
-<p class="msg me"><small>Исследователь</small>Где искать Ворониных после 1884?</p>
-<p class="msg bot"><small>Агент</small>Проверьте метрические книги соседнего прихода, ф. 160, оп. 7<span class="typ"><i></i><i></i><i></i></span></p>
-<p class="cr-drop"><em class="pin" style="--k:1">2</em>Перетащите заметки, сканы, данные клиента</p>
-<p class="cr-in">Спросить агента…<b>↑</b></p>
+<div class="sys-top"><div><span class="kick">Для команды агентства</span><h2>CRM и агент для вашей команды</h2></div><p class="lead">Заказы, заметки, сканы и данные клиентов — в одной системе с поиском, а агент подсказывает исследователям следующий шаг. На компьютере — CRM, в телефоне — агент в Telegram.</p></div>
+<div class="sys" id="sys" data-in>
+<ul class="lts l">
+<li class="lt" style="--n:3" data-tie="pn3"><div><i class="eye"></i><em class="pin" aria-hidden="true">3</em><b>Поиск по именам и документам</b><span>Фамилии, годы, приходы, шифры дел и клиенты</span></div></li>
+<li class="lt" style="--n:4" data-tie="pn4"><div><i class="eye"></i><em class="pin" aria-hidden="true">4</em><b>CRM по этапам заказа</b><span>Очередь дел, статусы фактов, архивные запросы и передача ветки внутри команды</span></div></li>
+</ul>
+<div class="cw stripe" role="img" aria-label="Пример интерфейса CRM на компьютере: поиск по фамилии, приходу и шифру дела, доска заказов по этапам от нового заказа до сдачи, статусы фактов. Имена вымышлены.">
+<div class="cw-top"><span class="wordmark"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI · CRM агентства</span><span class="cw-ex">пример интерфейса</span></div>
+<p class="cw-q"><em class="pin" id="pn3" style="--p:0">3</em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Поиск по фамилии, приходу, шифру дела</span></p>
+<div class="cw-b"><em class="pin" id="pn4" style="--p:1">4</em><p class="cw-sw">листайте доску →</p><div class="cw-cols">
+<div class="cw-col"><p class="cw-h">Новый<i>2</i></p><div class="cc" style="--k:0"><b>Голубевы</b><small>с. Липовка · 1850–1917</small><span class="chs"><em class="ch told">Рассказ</em></span><small class="cm">анкета семьи</small></div><div class="cc" style="--k:1"><b>Сорокины</b><small>д. Ключи · XIX век</small><span class="chs"><em class="ch guess">Гипотеза</em></span></div></div>
+<div class="cw-col"><p class="cw-h">Поиск<i>1</i></p><div class="cc on" style="--k:2"><b>Воронины</b><small>Заречье · 1684–1884</small><span class="chs"><em class="ch may">Вероятно</em></span><small class="cm">30+ баз</small></div></div>
+<div class="cw-col"><p class="cw-h">Запрос<i>2</i></p><div class="cc" style="--k:3"><b>Журавлёвы</b><small>с. Озёрки · 1897</small><span class="chs"><em class="ch guess">Гипотеза</em></span><small class="cm">ждёт подписи</small></div><div class="cc" style="--k:4"><b>Чижовы</b><small>д. Бор · 1811–1858</small><span class="chs"><em class="ch may">Вероятно</em></span><small class="cm">звонок в архив</small></div></div>
+<div class="cw-col"><p class="cw-h">Сверка<i>1</i></p><div class="cc" style="--k:5"><b>Белкины</b><small>с. Ольховка · 1811–1961</small><span class="chs"><em class="ch ok">Доказано</em></span><small class="cm">ведущий генеалог</small></div></div>
+<div class="cw-col"><p class="cw-h">Сдано<i>1</i></p><div class="cc" style="--k:6"><b>Скворцовы</b><small>д. Березняки · 1763–1926</small><span class="chs"><em class="ch ok">Доказано</em></span><small class="cm">досье + GEDCOM</small></div></div>
 </div>
+<p class="cw-sts"><span>Статусы фактов:</span><em class="ch told">Рассказ</em>→<em class="ch guess">Гипотеза</em>→<em class="ch may">Вероятно</em>→<em class="ch ok">Доказано</em></p></div>
 </div>
+<figure class="ph" role="img" aria-label="Пример интерфейса в Telegram: исследователь пишет боту «Агент GEN.AI», где искать Ворониных после 1884 года, бот советует метрические книги соседнего прихода, ф. 160, оп. 7; исследователь присылает скан, бот отмечает совпадение прихода и лет статусом «Вероятно». Имена вымышлены.">
+<div class="ph-s">
+<p class="ph-st"><b>9:41</b><i></i></p>
+<div class="ph-hd"><span>‹</span><img class="ph-av" src="p4.webp" width="420" height="420" alt=""><p><b>Агент GEN.AI</b><small>бот · команда агентства</small></p></div>
+<div class="ph-c">
+<p class="ph-day">Воронины · сегодня</p>
+<p class="bb out" style="--k:0">Где искать Ворониных после 1884?<i>10:42 ✓✓</i></p>
+<p class="bb in" style="--k:1"><em class="pin" id="pn1" style="--p:2">1</em>Проверьте метрические книги соседнего прихода, ф. 160, оп. 7<i>10:42</i></p>
+<p class="bb out fl" style="--k:2"><span class="fi">JPG</span><span><b>скан_1884.jpg</b><small>заметка к заказу</small></span><i>10:44 ✓✓</i><em class="pin" id="pn2" style="--p:3">2</em></p>
+<p class="bb in" style="--k:3">«Воронинъ» и «Воронина М. И.»: приход и годы совпадают — ставлю «Вероятно» и добавляю в заказ.<i>10:44</i></p>
 </div>
-<ol class="cr-legend">
-<li><b>1</b><span><strong>Агент в диалоге с командой</strong>Отвечает по ходу заказа, сопоставляет версии и подсказывает следующие фонды</span></li>
-<li><b>2</b><span><strong>Заметки, сканы и данные клиентов</strong>Команда скидывает материалы в любом виде — ничего не теряется в чатах</span></li>
-<li><b>3</b><span><strong>Поиск по именам и документам</strong>Фамилии, годы, приходы, шифры дел и клиенты</span></li>
-<li><b>4</b><span><strong>CRM по этапам заказа</strong>Очередь дел, статусы фактов, архивные запросы и передача ветки внутри команды</span></li>
-</ol>
+<p class="ph-in"><span>Сообщение</span><b>↑</b></p>
+</div>
+<figcaption>Telegram · пример интерфейса</figcaption>
+</figure>
+<ul class="lts r">
+<li class="lt" style="--n:1" data-tie="pn1"><div><i class="eye"></i><em class="pin" aria-hidden="true">1</em><b>Агент в Telegram</b><span>Пишите агенту с телефона: отвечает по ходу заказа, сопоставляет версии и подсказывает следующие фонды</span></div></li>
+<li class="lt" style="--n:2" data-tie="pn2"><div><i class="eye"></i><em class="pin" aria-hidden="true">2</em><b>Заметки, сканы и данные клиентов</b><span>Команда скидывает материалы в любом виде — ничего не теряется в чатах</span></div></li>
+</ul>
+<svg class="ties" id="ties" aria-hidden="true"></svg>
+</div>
 <p class="note">Разворачиваем под ваше агентство как отдельный рабочий инструмент. Имена и данные на макете вымышлены.</p>
 </section>
 
 <section class="trust" id="terms">
-<span class="kick">Без сюрпризов</span><h2>Кто за что отвечает</h2><p class="lead">Клиент остаётся вашим, подпись и выводы — за людьми, материалы заказа — только для работы по нему.</p>
-<ul class="tr" data-in>
-<li style="--k:0"><b class="tr-n">01</b><h3>Клиенты остаются вашими</h3><p>Работаем строго B2B как внешний ИИ-отдел. С семьями не контактируем — все материалы готовятся под бренд вашего агентства.</p></li>
-<li style="--k:1"><b class="tr-n">02</b><h3>ИИ представляется архиву</h3><p>Голосовой агент сразу говорит, что звонит ИИ и идёт запись. Вы получаете аудиофайл и полную расшифровку разговора.</p></li>
-<li style="--k:2"><b class="tr-n">03</b><h3>Подпись и вывод за людьми</h3><p>Официальный запрос подписывает клиент или представитель по доверенности. Итоговое заключение всегда утверждает ваш специалист.</p></li>
-<li style="--k:3"><b class="tr-n">04</b><h3>Данные — только для заказа</h3><p>Материалы заказа используются только для работы по нему. Режим хранения и конфиденциальность фиксируем в договоре до старта пилота.</p></li>
-</ul>
+<div class="tm">
+<div class="tm-side"><div><span class="kick">Без сюрпризов</span><h2>Кто за что отвечает</h2><p class="lead">Клиент остаётся вашим, подпись и выводы — за людьми, материалы заказа — только для работы по нему.</p></div>
+<figure class="tm-ill" aria-hidden="true"><img src="cut-4.webp" width="504" height="504" alt=""><span class="rub">Только B2B</span></figure></div>
+<ol class="tks" data-in>
+<li class="tk" style="--k:0"><div class="stub"><b class="tk-n">01</b><small>за <br>агентством</small></div><div class="bd"><h3>Клиенты остаются вашими</h3><p>Работаем строго B2B как внешний ИИ-отдел. С семьями не контактируем — все материалы готовятся под бренд вашего агентства.</p></div><div class="who" aria-hidden="true"><span class="rpm r">ваш<br>бренд</span></div></li>
+<li class="tk" style="--k:1"><div class="stub"><b class="tk-n">02</b><small>за <br>GEN.AI</small></div><div class="bd"><h3>ИИ представляется архиву</h3><p>Голосовой агент сразу говорит, что звонит ИИ и идёт запись. Вы получаете аудиофайл и полную расшифровку разговора.</p></div><div class="who" aria-hidden="true"><span class="rpm">идёт<br>запись</span></div></li>
+<li class="tk" style="--k:2"><div class="stub"><b class="tk-n">03</b><small>за <br>людьми</small></div><div class="bd"><h3>Подпись и вывод за людьми</h3><p>Официальный запрос подписывает клиент или представитель по доверенности. Итоговое заключение всегда утверждает ваш специалист.</p></div><div class="who" aria-hidden="true"><span class="rpm r">подпись<br>людей</span></div></li>
+<li class="tk" style="--k:3"><div class="stub"><b class="tk-n">04</b><small>в <br>договоре</small></div><div class="bd"><h3>Данные — только для заказа</h3><p>Материалы заказа используются только для работы по нему. Режим хранения и конфиденциальность фиксируем в договоре до старта пилота.</p></div><div class="who" aria-hidden="true"><span class="rpm">только<br>заказ</span></div></li>
+</ol>
+</div>
 </section>
 
 <section class="price" id="price">
-<span class="kick">Только B2B</span><h2>Тарифы</h2>
-<p class="lead">Начинаем с бесплатного пилота на 7 дней. После него выбираете формат под вашу нагрузку и бюджет.</p>
-<ul class="rates" data-in>
-<li class="rate" style="--k:0"><div><p class="den"><b>0 ₽</b><small>7 дней</small></p><h3 class="f2">Пилот</h3><ul><li>Аудит: как команда работает с данными</li><li>ИИ-агент для команды на 7 дней</li><li>Черновики писем клиентам и запросов в архивы</li><li>База заказов, имён и документов + методика</li></ul></div><i class="postmark" aria-hidden="true">начать<br>здесь<br>GEN.AI</i></li>
-<li class="rate" style="--k:1"><div><p class="den"><b>25 000 ₽</b><small>за заказ</small></p><h3 class="f0">Первый заказ</h3><ul><li>Один заказ или тупиковая ветка из вашей очереди</li><li>Поиск по 30+ базам с вариантами фамилии и чтением сканов</li><li>Запросы с шифром дела + звонки в архив с записью</li><li>Досье со статусами, таблица без дублей и GEDCOM</li></ul></div></li>
-<li class="rate" style="--k:2"><div><p class="den"><b><i>от</i>75 000 ₽</b><small>за заказ</small></p><h3 class="f0">Под ключ</h3><ul><li>Работаем как внешний ИИ-отдел под брендом агентства</li><li>Глубокий разбор фондов, переписка и звонки по всему кейсу</li><li>Единая сводка находок с шифрами дел и статусами фактов</li><li>Ваш старший генеалог проверяет выводы и ведёт клиента</li></ul></div></li>
+<i class="cloud" style="width:300px;top:180px;animation-duration:110s;animation-delay:-40s" aria-hidden="true"></i><i class="cloud" style="width:220px;top:62%;animation-duration:140s;animation-delay:-100s" aria-hidden="true"></i>
+<div class="pr-head"><div><span class="kick">Только B2B</span><h2>Тарифы</h2></div><p class="lead">Начинаем с бесплатного пилота на 7 дней. После него выбираете формат под вашу нагрузку и бюджет.</p><img class="pr-bird" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"></div>
+<div class="pr-rail">
+<svg class="pr-tw" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 84 1000 4" vector-effect="non-scaling-stroke"/><path d="M0 4Q500 84 1000 4" vector-effect="non-scaling-stroke"/></svg>
+<ul class="pr-tags">
+<li class="tg hot" data-in style="--k:0"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 1</span><span>7 дней</span></p><p class="tg-band"><b>0 ₽</b></p><h3>Пилот</h3><ul class="dia"><li>Аудит: как команда работает с данными</li><li>ИИ-агент для команды на 7 дней</li><li>Черновики писем клиентам и запросов в архивы</li><li>База заказов, имён и документов + методика</li></ul><span class="rub">начать здесь</span></div></div></li>
+<li class="tg" data-in style="--k:1"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 2</span><span>за заказ</span></p><p class="tg-band"><b>25 000 ₽</b></p><h3>Первый заказ</h3><ul class="dia"><li>Один заказ или тупиковая ветка из вашей очереди</li><li>Поиск по 30+ базам с вариантами фамилии и чтением сканов</li><li>Запросы с шифром дела + звонки в архив с записью</li><li>Досье со статусами, таблица без дублей и GEDCOM</li></ul></div></div></li>
+<li class="tg" data-in style="--k:2"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 3</span><span>за заказ</span></p><p class="tg-band"><b><i>от </i>75 000 ₽</b></p><h3>Под ключ</h3><ul class="dia"><li>Работаем как внешний ИИ-отдел под брендом агентства</li><li>Глубокий разбор фондов, переписка и звонки по всему кейсу</li><li>Единая сводка находок с шифрами дел и статусами фактов</li><li>Ваш старший генеалог проверяет выводы и ведёт клиента</li></ul></div></div></li>
+<li class="tg" data-in style="--k:3"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 4</span><span>в месяц</span></p><p class="tg-band"><b><i>от </i>45 000 ₽</b></p><h3>Инструменты и агент</h3><p class="tg-d">Агент помогает команде в поиске: 30+ баз, разбор рукописей, GEDCOM и звонки в архивы.</p><img class="tg-e" src="cut-3.webp" width="504" height="504" alt="" aria-hidden="true"></div></div></li>
+<li class="tg" data-in style="--k:4"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 5</span><span>за внедрение</span></p><p class="tg-band"><b><i>от </i>120 000 ₽</b></p><h3>CRM и система знаний</h3><p class="tg-d">CRM под ваше агентство с поиском по именам, документам и заметкам команды. Обучаем исследователей.</p><img class="tg-e" src="cut-2.webp" width="504" height="504" alt="" aria-hidden="true"></div></div></li>
+<li class="pr-note"><img class="pr-nb" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"><p>Архивные сборы и пошлины оплачиваются отдельно. Объём ветки и формат договора согласуем на созвоне.</p><a class="cta" href="#call">Записаться на созвон</a></li>
 </ul>
-<div class="more"><b>Другие форматы B2B</b><p><span>Инструменты и агент · от 45 000 ₽ в месяц</span>Агент помогает команде в поиске: 30+ баз, разбор рукописей, GEDCOM и звонки в архивы.</p><p><span>CRM и система знаний · от 120 000 ₽ за внедрение</span>CRM под ваше агентство с поиском по именам, документам и заметкам команды. Обучаем исследователей.</p></div>
-<p class="note">Архивные сборы и пошлины оплачиваются отдельно. Объём ветки и формат договора согласуем на созвоне.</p>
-</section>
-
-<section class="rvs" id="reviews">
-<span class="kick">Примеры</span><h2>Что это меняет для агентства</h2><p class="lead rv-lead">Три типовых сценария, написаны командой GEN.AI. Настоящие отзывы агентств появятся после пилотов.</p>
-<div class="rv-grid" data-in>
-<figure class="rv" style="--k:0"><span class="rv-st"><img src="cut-3.webp" alt=""></span><span class="rv-ph">пример · под ключ</span><figcaption><b>Руководитель агентства</b><small>очередь заказов на несколько месяцев</small></figcaption><blockquote><p>Запросы с шифрами дел, звонки в архивы и первичную сводку забрал GEN.AI. Старшие генеалоги теперь проверяют находки и ведут клиентов, а не тратят дни на переписку — очередь заказов перестала расти.</p></blockquote></figure>
-<figure class="rv" style="--k:1"><span class="rv-st"><img src="cut-1.webp" alt=""></span><span class="rv-ph">пример · первый заказ</span><figcaption><b>Генеалог-основатель</b><small>частная практика, один специалист</small></figcaption><blockquote><p>Работаю одна, и раньше застревала на разночтениях фамилий в старой орфографии. GEN.AI прогнал ветку по оцифрованным фондам, разобрал рукописные метрики и отдал таблицу без дублей и GEDCOM.</p></blockquote></figure>
-<figure class="rv" style="--k:2"><span class="rv-st"><img src="cut-2.webp" alt=""></span><span class="rv-ph">пример · инструменты</span><figcaption><b>Архивный исследователь</b><small>корни в Беларуси и Латвии</small></figcaption><blockquote><p>Самое ценное для нас — прозрачность: у каждого факта сразу видно статус и шифр дела, а по звонку в архив приходят аудио и расшифровка. Источники из НИАБ, Raduraksti и госархивов лежат в одном досье.</p></blockquote></figure>
 </div>
-<p class="rv-note">Хотите проверить на своём заказе? <a href="#call">Запишитесь на 30-минутный разбор кейса →</a></p>
 </section>
 
 <section class="faq" id="faq">
-<div class="faq-side" data-in><span class="kick">Вопросы</span><h2>Частые вопросы</h2><p class="lead">Коротко о главном. Остальное обсудим на созвоне.</p>
-<a class="ask" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer"><span class="ask-st" aria-hidden="true"><img src="cut-4.webp" alt=""></span><svg class="ask-pm" viewBox="0 0 130 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="9" fill="currentColor">GEN.AI</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">ВОПРОС</text></svg><small>Открытка в Telegram</small><b>Не нашли ответ?</b><span>Напишите в Telegram</span><em>@PiraJoke →</em></a></div>
-<div class="qa">
-<details open><summary>Работаете ли вы с частными клиентами напрямую?</summary><p>Нет, только с генеалогическими агентствами. Мы не конкурируем за ваших заказчиков: клиента ведёте вы и сдаёте исследование под своим брендом.</p></details>
-<details><summary>У нас уже есть свои генеалоги — зачем нам ИИ?</summary><p>Мы не заменяем старшего исследователя, а снимаем с него операционную рутину: перебор 30+ баз, учёт вариантов фамилии, сведение дублей в GEDCOM и дозвоны в архивы. Специалист занимается экспертизой и клиентами.</p></details>
-<details><summary>А если ИИ ошибётся или «додумает» родство?</summary><p>Каждый факт в досье получает статус: «доказано» (есть шифр или скан), «вероятно», «рассказ» или «гипотеза». ИИ не выдаёт догадку за факт, а итоговое заключение всегда проверяет ваш человек.</p></details>
-<details><summary>Что нужно для старта пилота и что с данными клиентов?</summary><p>Созвон на 30 минут, примеры заказов и заметок и пара человек из команды, которые попробуют агента. Режим хранения и конфиденциальность фиксируем в договоре до старта.</p></details>
+<div class="fq-top"><div><span class="kick">Вопросы</span><h2>Частые вопросы</h2></div><p class="lead">Коротко о главном. Выберите закладку — остальное обсудим на созвоне.</p></div>
+<div class="fq">
+<div class="fq-tabs" role="tablist" aria-label="Частые вопросы"><button type="button" role="tab" id="fqt1" aria-controls="fqp1" aria-selected="true" tabindex="0"><b>1</b><span class="fq-l">Работаете ли вы с частными клиентами напрямую?</span><span class="fq-s">Частные клиенты</span></button><button type="button" role="tab" id="fqt2" aria-controls="fqp2" aria-selected="false" tabindex="-1"><b>2</b><span class="fq-l">У нас уже есть свои генеалоги — зачем нам ИИ?</span><span class="fq-s">Свои генеалоги</span></button><button type="button" role="tab" id="fqt3" aria-controls="fqp3" aria-selected="false" tabindex="-1"><b>3</b><span class="fq-l">А если ИИ ошибётся или «додумает» родство?</span><span class="fq-s">Ошибки ИИ</span></button><button type="button" role="tab" id="fqt4" aria-controls="fqp4" aria-selected="false" tabindex="-1"><b>4</b><span class="fq-l">Что нужно для старта пилота и что с данными клиентов?</span><span class="fq-s">Старт и данные</span></button></div>
+<div class="fq-f">
+<div class="fq-p" role="tabpanel" id="fqp1" aria-labelledby="fqt1" tabindex="0"><img src="cut-1.webp" width="504" height="504" alt=""><div><h3>Работаете ли вы с частными клиентами напрямую?</h3><p>Нет, только с генеалогическими агентствами. Мы не конкурируем за ваших заказчиков: клиента ведёте вы и сдаёте исследование под своим брендом.</p><div class="fq-st"><span class="ok">Только B2B<small>только агентства</small></span><span>Ваш клиент</span><span>Ваш бренд</span></div></div></div>
+<div class="fq-p" role="tabpanel" id="fqp2" aria-labelledby="fqt2" tabindex="0"><img src="cut-5.webp" width="504" height="504" alt=""><div><h3>У нас уже есть свои генеалоги — зачем нам ИИ?</h3><p>Мы не заменяем старшего исследователя, а снимаем с него операционную рутину: перебор 30+ баз, учёт вариантов фамилии, сведение дублей в GEDCOM и дозвоны в архивы. Специалист занимается экспертизой и клиентами.</p><div class="fq-st"><span class="ok">Экспертиза — ваша<small>специалист и клиенты</small></span><span>30+ баз</span><span>GEDCOM</span><span>Звонки в архив</span></div></div></div>
+<div class="fq-p" role="tabpanel" id="fqp3" aria-labelledby="fqt3" tabindex="0"><img src="cut-3.webp" width="504" height="504" alt=""><div><h3>А если ИИ ошибётся или «додумает» родство?</h3><p>Каждый факт в досье получает статус: «доказано» (есть шифр или скан), «вероятно», «рассказ» или «гипотеза». ИИ не выдаёт догадку за факт, а итоговое заключение всегда проверяет ваш человек.</p><div class="fq-st"><span class="ok">Доказано<small>есть шифр или скан</small></span><span>Вероятно</span><span>Рассказ</span><span>Гипотеза</span></div></div></div>
+<div class="fq-p" role="tabpanel" id="fqp4" aria-labelledby="fqt4" tabindex="0"><img src="cut-2.webp" width="504" height="504" alt=""><div><h3>Что нужно для старта пилота и что с данными клиентов?</h3><p>Созвон на 30 минут, примеры заказов и заметок, а также пара человек из команды, которые попробуют агента. Режим хранения и конфиденциальность фиксируем в договоре до старта.</p><div class="fq-st"><span class="ok">Договор до старта<small>хранение и конфиденциальность</small></span><span>30 минут</span><span>Примеры заказов</span><span>Пара человек</span></div></div></div>
+<a class="fq-pc" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer"><span class="fq-ps" aria-hidden="true"><img src="cut-4.webp" width="504" height="504" alt=""></span><svg class="fq-pm" viewBox="0 0 130 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="9" fill="currentColor">GEN.AI</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">ВОПРОС</text></svg><small>Открытка в Telegram</small><b>Не нашли ответ?</b><span>Напишите в Telegram</span><span class="cta">@PiraJoke →</span></a>
+</div>
+<p class="fq-foot" aria-hidden="true">Лист <span id="fqn">1</span> из 4 · ← → листать закладки</p>
 </div>
 </section>
 
-<section class="last works" id="call">
-<div><h2>Разберём один заказ из вашей очереди</h2><p class="lead">Созвон на 30 минут. Расскажете, как команда ведёт заказы и данные, — договоримся о бесплатном пилоте на 7 дней или сразу разберём заказ из очереди. Пригодятся имя, населённый пункт, примерный год и копия записи, если она есть.</p>
-<form class="book stripe" id="book">
-<p class="bk-h"><b>Созвон с GEN.AI</b><small>30 минут · видео или телефон</small></p>
-<fieldset><legend>День</legend><div class="days" id="days"></div></fieldset>
-<fieldset><legend>Время, Москва</legend><div class="slots" id="slots"></div></fieldset>
-<button class="cta" id="bookbtn" type="submit">Забронировать созвон</button>
-<p class="booked" id="booked" hidden>Записано</p>
-<div class="bk-go" id="bk-go" hidden><a class="cta" id="bk-tg" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Отправить слот в Telegram (@PiraJoke)</a><a href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">или выбрать время в Calendly →</a></div>
-<p class="bk-note">Или сразу: <a href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Telegram @PiraJoke</a> · <a href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">Calendly (30 мин)</a></p>
-</form></div>
-<figure class="arch" id="arch" role="img" aria-label="Стена архивной картотеки, из неё выдвигается ящик с карточками вашего заказа">
-<img class="wall" src="cab-wall.webp" width="1700" height="1133" alt="">
-<div class="drw" aria-hidden="true"><img src="cab-drawer.webp" width="1000" height="1030" alt=""><b class="lbl">ВАШ ЗАКАЗ</b></div>
-<figcaption>ф. GEN.AI · ящик открыт</figcaption>
-</figure>
+<section class="call" id="call">
+<div class="cl-t"><span class="kick">Созвон · 30 минут</span><h2>Начнём с бесплатного пилота</h2><p class="lead">Созвон на 30 минут: расскажете, как команда ведёт заказы и данные, — договоримся о бесплатном пилоте на 7 дней.</p>
+<p class="cl-need-h">Пригодятся на созвоне</p><ul class="cl-need"><li>Как ведёте заказы</li><li>Где лежат данные</li><li>Пара примеров заказов</li><li>Кто попробует агента</li></ul></div>
+<div class="cl-wall"><div class="cw5" id="cw5" role="group" aria-label="Выберите день и время созвона, время московское"></div><p class="cl-cap">Время московское · один ящик — один слот на 30 минут</p></div>
+<div class="sumt"><span class="sumt-h">Ваш ящик · видео или телефон</span><b id="cl-pick" aria-live="polite">Удобное время — в Telegram</b><a class="cta" id="bk-tg" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Отправить слот в Telegram (@PiraJoke)</a><a class="cl-cal" href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">или выбрать время в Calendly →</a><span class="rub" id="booked" hidden>Выбрано</span></div>
 </section>
 </main>
 
 <footer>
+<div class="f-pan" aria-hidden="true"><i class="cloud" style="width:15cqw;top:6%;left:0;animation-duration:90s;animation-delay:-25s"></i><i class="cloud" style="width:10cqw;top:34%;left:0;animation-duration:120s;animation-delay:-80s"></i><img class="f-vil" src="village.webp" width="2488" height="850" alt="" loading="lazy"><div class="pigeon f-pig"></div><span class="f-tag">заказ доставлен · Заречье, 1884</span></div>
+<div class="f-env">
+<svg class="f-flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 100 100 0"/></svg>
+<div class="f-seal" aria-hidden="true"><svg class="symbol"><use href="#g"/></svg><b>GEN.AI</b><small>ф. 2026</small></div>
 <div class="ft">
-<div><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI</a><p>ИИ-генеалог для генеалогических агентств. Берёт поиск по базам, запросы и звонки в архивы. Ваш специалист проверяет и вручает клиенту.</p><a class="cta" href="#call">Записаться на созвон</a></div>
+<div class="f-brand"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI</a><p>ИИ-генеалог для генеалогических агентств. Берёт поиск по базам, запросы и звонки в архивы. Ваш специалист проверяет и вручает клиенту.</p><a class="cta" href="#call">Записаться на созвон</a></div>
 <nav aria-label="Страница"><b>Страница</b><a href="#pain">Для кого</a><a href="#split">Что берём</a><a href="#pilot">Пилот</a><a href="#case">Кейс</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
-<nav aria-label="Форматы"><b>Форматы</b><a href="#price">Пилот · бесплатно</a><a href="#price">Первый заказ · 25 000 ₽</a><a href="#price">Под ключ · от 75 000 ₽</a><a href="#price">Инструменты · от 45 000 ₽</a><a href="#price">CRM и система · от 120 000 ₽</a></nav>
+<nav aria-label="Форматы"><b>Форматы</b><a href="#price">Пилот · бесплатно</a><a href="#price">Первый заказ · 25&nbsp;000&nbsp;₽</a><a href="#price">Под ключ · от 75&nbsp;000&nbsp;₽</a><a href="#price">Инструменты · от 45&nbsp;000&nbsp;₽&#8288;/&#8288;мес</a><a href="#price">CRM · от 120&nbsp;000&nbsp;₽</a></nav>
 <nav aria-label="Источники"><b>Источники</b><a href="#sources">Метрические книги</a><a href="#sources">Ревизские сказки</a><a href="#sources">Госархивы</a><a href="#sources">Переписи</a></nav>
 </div>
+<div class="f-low">
+<a class="f-ret" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">обратный адрес: t.me/PiraJoke</a>
+<div class="hwf" data-hwf data-wordmark="GEN.AI" data-bg="#10243a" data-ink="#8fd3ff" data-warm="#ff4a2b" data-font="&quot;Sofia Sans Extra Condensed&quot;,sans-serif" data-weight="900" data-gap="6" data-radius="90" data-crop="-.16" data-fit=".94" data-max-h=".9" data-intro aria-hidden="true"></div>
+<div class="f-st" aria-hidden="true"><svg class="f-pm" viewBox="0 0 130 64"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="9" fill="currentColor">GEN.AI</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">2026</text></svg><span class="f-stamp"><img src="p2.webp" width="420" height="420" alt="" loading="lazy"><b>7 дней</b></span></div>
+</div>
 <div class="fb"><span>© 2026 GEN.AI</span><span>Имена и документы на этой странице вымышлены</span><a href="#top">К началу ↑</a></div>
-<div class="hwf" data-hwf data-wordmark="GEN.AI" data-bg="#10243a" data-ink="#8fd3ff" data-warm="#ff4a2b" data-font="&quot;Sofia Sans Extra Condensed&quot;,sans-serif" data-weight="900" data-gap="6" data-radius="90" data-crop="-.16" data-fit=".9" data-max-h=".8" data-intro aria-hidden="true"></div>
+</div>
 </footer>
 
 <script>
@@ -532,20 +650,26 @@ const r=$("ribbon");r.innerHTML+=r.innerHTML;r.innerHTML+=r.innerHTML;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.28});
 document.querySelectorAll("[data-in]").forEach(e=>io.observe(e));
 // lens reads the five spellings in turn and lights the matching record
-const LW=[["Воронинъ","f0","1684"],["Воронин","f1","1811"],["Воронина","f2","1884"],["ВОРОНИНА","f3","1961"],["Воронина","f4","2026"]],rec=[...document.querySelectorAll(".record")];let li=0;
+const LW=[["Воронинъ","f0","1684"],["Воронин","f1","1811"],["Воронина","f2","1884"],["ВОРОНИНА","f3","1961"],["Воронина","f4","2026"]],rec=[...document.querySelectorAll(".led tbody tr")];let li=0;
 function lens(){const [w,f,y]=LW[li],s=$("lensw");s.textContent=w;s.className=f+(calm?"":" write");s.style.setProperty("--n",w.length);$("lensy").textContent=y;rec.forEach((r,k)=>r.classList.toggle("on",k===li));li=(li+1)%LW.length}
 lens();if(!calm)setInterval(()=>!document.hidden&&lens(),2600);
-// booking ticket: next five working days, fixed slots
-const days=$("days"),slots=$("slots"),btn=$("bookbtn"),D=["вс","пн","вт","ср","чт","пт","сб"],M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];let pick={};
-const chips=(box,items,key)=>items.forEach((it,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=it.h;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick[key]=it.v;sync()};box.append(b);if(!i)pick[key]=it.v});
-const dl=[];for(let d=new Date(),n=0;n<5;){d.setDate(d.getDate()+1);if(d.getDay()%6)dl.push({h:"<small>"+D[d.getDay()]+"</small>"+d.getDate(),v:D[d.getDay()]+", "+d.getDate()+" "+M[d.getMonth()]}),n++}
-chips(days,dl,"d");chips(slots,["10:00","11:30","14:00","15:30","17:00"].map(t=>({h:t,v:t})),"t");
-function sync(){btn.textContent="Забронировать: "+pick.d+", "+pick.t;$("booked").hidden=true;$("bk-go").hidden=true;$("bk-tg").href="https://t.me/PiraJoke?text="+encodeURIComponent("Здравствуйте! Хотим бесплатный пилот GEN.AI на 7 дней. Удобно: "+pick.d+", "+pick.t+" МСК.")}sync();
-$("book").addEventListener("submit",e=>{e.preventDefault();$("booked").hidden=false;$("bk-go").hidden=false});
+// system: luggage tags tied by strings to their part of the screen (side layout only)
+const sys=$("sys"),ties=$("ties"),wide=matchMedia("(min-width:1280px)");
+function tie(){if(!wide.matches){ties.replaceChildren();return}const o=sys.getBoundingClientRect();ties.setAttribute("viewBox","0 0 "+o.width+" "+o.height);ties.innerHTML=[...sys.querySelectorAll("[data-tie]")].map(t=>{const e=t.querySelector(".eye").getBoundingClientRect(),p=$(t.dataset.tie).getBoundingClientRect(),x1=e.left+e.width/2-o.left,y1=e.top+e.height/2-o.top,x2=p.left+p.width/2-o.left,y2=p.top+p.height/2-o.top;return '<path d="M'+x1.toFixed(1)+" "+y1.toFixed(1)+"Q"+((x1+x2)/2).toFixed(1)+" "+(Math.max(y1,y2)+26).toFixed(1)+" "+x2.toFixed(1)+" "+y2.toFixed(1)+'"/>'}).join("")}
+new ResizeObserver(tie).observe(sys);document.fonts.ready.then(tie);
+// faq: folder tabs (arrows, Home/End); without JS every sheet stays open
+const tabs=[...document.querySelectorAll(".fq-tabs [role=tab]")];
+function fq(i,focus){tabs.forEach((b,k)=>{const on=k===i;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(b.getAttribute("aria-controls")).hidden=!on});$("fqn").textContent=i+1;if(focus)tabs[i].focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>fq(i);b.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k==null)return;e.preventDefault();fq((k+n)%n,true)}});fq(0);
+// call: the drawer wall is the calendar; picking a drawer fills the summary and the Telegram prefill
+const cw=$("cw5"),pk=$("cl-pick"),bk=$("booked"),D=["вс","пн","вт","ср","чт","пт","сб"],M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],T=["10:00","11:30","14:00","15:30","17:00"],dl=[];
+for(const d=new Date();dl.length<5;){d.setDate(d.getDate()+1);if(d.getDay()%6)dl.push({w:D[d.getDay()],n:d.getDate(),m:M[d.getMonth()],ym:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),iso:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})}
+dl.forEach(x=>cw.insertAdjacentHTML("beforeend",'<span class="dh" aria-hidden="true"><small>'+x.w+"</small>"+x.n+" "+x.m.slice(0,3)+"</span>"));
+const sl=[];T.forEach((t,r)=>dl.forEach((x,c)=>{const b=document.createElement("button");b.type="button";b.className="sl";b.style.cssText="--c:"+c+";--r:"+r;b.dataset.d=x.w+", "+x.n+" "+x.m;b.dataset.t=t;b.dataset.ym=x.ym;b.dataset.iso=x.iso;b.setAttribute("aria-label",b.dataset.d+", "+t);b.innerHTML="<span>"+t+"</span>";b.onclick=()=>pick(sl.indexOf(b),true);cw.append(b);sl.push(b)}));
+function pick(i,user){sl.forEach((b,k)=>{b.setAttribute("aria-pressed",k===i);b.tabIndex=k===i?0:-1});const b=sl[i];pk.textContent=b.dataset.d+" · "+b.dataset.t+" МСК";$("bk-tg").href="https://t.me/PiraJoke?text="+encodeURIComponent("Здравствуйте! Хотим бесплатный пилот GEN.AI на 7 дней. Удобно: "+b.dataset.d+", "+b.dataset.t+" МСК.");document.querySelector(".cl-cal").href="https://calendly.com/thegreatgatsby456/30min?month="+b.dataset.ym+"&date="+b.dataset.iso;if(user){bk.hidden=false;bk.classList.remove("go");void bk.offsetWidth;bk.classList.add("go")}}
+cw.onkeydown=e=>{const i=sl.indexOf(document.activeElement),k={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5,Home:-i,End:sl.length-1-i}[e.key];if(i<0||k==null)return;e.preventDefault();const j=i+k;if(j<0||j>=sl.length)return;sl[i].tabIndex=-1;sl[j].tabIndex=0;sl[j].focus()};
+sl.forEach((b,k)=>{b.setAttribute("aria-pressed","false");b.tabIndex=k?-1:0});
 if(calm)return;
-// the drawer slides out of the wall as the section scrolls in
-const arch=$("arch");let qa=false;const pull=()=>{qa=false;const r=arch.getBoundingClientRect(),v=innerHeight,t=Math.min(1,Math.max(0,(v-r.top)/(v*.7)));arch.style.setProperty("--p",(1-Math.pow(1-t,3)).toFixed(3))};
-addEventListener("scroll",()=>{if(!qa){qa=true;requestAnimationFrame(pull)}},{passive:true});pull();
 $("scene").addEventListener("pointermove",e=>{const s=$("scene").style;s.setProperty("--mx",(e.clientX/innerWidth*2-1).toFixed(2));s.setProperty("--my",(e.clientY/innerHeight*2-1).toFixed(2))});
 })();
 </script>
