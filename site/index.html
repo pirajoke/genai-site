@@ -456,6 +456,7 @@ footer{color:#fff;background:var(--ink)}
 @keyframes h-in{from{opacity:0;translate:0 -14px}to{opacity:1;translate:none}}
 @keyframes env-in{from{opacity:0;translate:0 64px;rotate:-1.2deg}to{opacity:1;translate:none;rotate:none}}
 @keyframes pic-in{from{opacity:0}to{opacity:1}}
+.address .for{padding-right:clamp(64px,7.4vw,112px)}
 </style>
 </head>
 <body>
@@ -475,7 +476,7 @@ footer{color:#fff;background:var(--ink)}
 <p>Снимаем рутину по 30+ архивным базам: поиск с вариантами фамилии, чтение рукописей, обзвон архивов и запросы с шифром дела. А для команды собираем CRM и рабочего агента под заметки, клиентов и поиск по документам.</p>
 <p class="deal"><b>Бесплатно</b><span>пилот на 7 дней: аудит данных, ИИ-агент и база для команды</span></p>
 <div class="actions"><a class="cta" href="#call">Записаться на созвон</a><a href="#pilot">Как идёт пилот ↓</a></div>
-<p class="only">Помогаем агентствам наладить операционную работу. С частными клиентами тоже работаем.</p>
+<p class="only">Помогаем агентствам наладить операционную работу. С частными клиентами тоже сотрудничаем.</p>
 <div class="years" id="years" role="group" aria-label="Запись какого года показать"></div>
 </div>
 <div class="pic">
@@ -487,7 +488,7 @@ footer{color:#fff;background:var(--ink)}
 </div>
 </div>
 </header>
-<script>(()=>{const h=document.getElementById("top"),v=h.querySelector(".village"),go=()=>h.classList.add("go");Promise.race([Promise.all([document.fonts.load('900 40px "Sofia Sans Extra Condensed"',"Архивы"),document.fonts.load('400 17px "Sofia Sans"',"Снимаем"),v.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,1600))]).then(()=>requestAnimationFrame(go),go)})()</script>
+<script>(()=>{const h=document.getElementById("top"),v=h.querySelector(".village"),go=()=>h.classList.add("go");Promise.race([Promise.all([document.fonts.load('900 40px "Sofia Sans Extra Condensed"',"Архивы"),document.fonts.load('400 17px "Sofia Sans"',"Снимаем"),v.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,1600))]).then(()=>new Promise(r=>requestAnimationFrame(r)),()=>{}).then(go);window.heroIn=new Promise(r=>{const t=()=>h.classList.contains("go")?r():setTimeout(t,50);t()})})()</script>
 
 <main>
 <section class="album" id="pain">
@@ -690,7 +691,7 @@ footer{color:#fff;background:var(--ink)}
 <div class="fq">
 <div class="fq-tabs" role="tablist" aria-label="Частые вопросы"><button type="button" role="tab" id="fqt1" aria-controls="fqp1" aria-selected="true" tabindex="0"><b>1</b><span class="fq-l">Работаете ли вы с частными клиентами напрямую?</span><span class="fq-s">Частные клиенты</span></button><button type="button" role="tab" id="fqt2" aria-controls="fqp2" aria-selected="false" tabindex="-1"><b>2</b><span class="fq-l">У нас уже есть свои генеалоги — зачем нам ИИ?</span><span class="fq-s">Свои генеалоги</span></button><button type="button" role="tab" id="fqt3" aria-controls="fqp3" aria-selected="false" tabindex="-1"><b>3</b><span class="fq-l">А если ИИ ошибётся или «додумает» родство?</span><span class="fq-s">Ошибки ИИ</span></button><button type="button" role="tab" id="fqt4" aria-controls="fqp4" aria-selected="false" tabindex="-1"><b>4</b><span class="fq-l">Что нужно для старта пилота и что с данными клиентов?</span><span class="fq-s">Старт и данные</span></button></div>
 <div class="fq-f">
-<div class="fq-p" role="tabpanel" id="fqp1" aria-labelledby="fqt1" tabindex="0"><img src="cut-1.webp" width="504" height="504" alt=""><div><h3>Работаете ли вы с частными клиентами напрямую?</h3><p>Да, можем. Но основная работа — с агентствами: помогаем им наладить операционную работу, от поиска и архивов до базы заказов и команды.</p><div class="fq-st"><span class="ok">Агентства<small>основной фокус</small></span><span>Частные клиенты</span><span>Операционка</span></div></div></div>
+<div class="fq-p" role="tabpanel" id="fqp1" aria-labelledby="fqt1" tabindex="0"><img src="cut-1.webp" width="504" height="504" alt=""><div><h3>Работаете ли вы с частными клиентами напрямую?</h3><p>Да, можем. Но главный фокус — агентства: помогаем им наладить операционную работу, от поиска и архивов до базы заказов и команды.</p><div class="fq-st"><span class="ok">Агентства<small>основной фокус</small></span><span>Частные клиенты</span><span>Процессы</span></div></div></div>
 <div class="fq-p" role="tabpanel" id="fqp2" aria-labelledby="fqt2" tabindex="0"><img src="cut-5.webp" width="504" height="504" alt=""><div><h3>У нас уже есть свои генеалоги — зачем нам ИИ?</h3><p>Мы не заменяем старшего исследователя, а снимаем с него операционную рутину: перебор 30+ баз, учёт вариантов фамилии, сведение дублей в GEDCOM и дозвоны в архивы. Специалист занимается экспертизой и клиентами.</p><div class="fq-st"><span class="ok">Экспертиза — ваша<small>специалист и клиенты</small></span><span>30+ баз</span><span>GEDCOM</span><span>Звонки в архив</span></div></div></div>
 <div class="fq-p" role="tabpanel" id="fqp3" aria-labelledby="fqt3" tabindex="0"><img src="cut-3.webp" width="504" height="504" alt=""><div><h3>А если ИИ ошибётся или «додумает» родство?</h3><p>Каждый факт в досье получает статус: «доказано» (есть шифр или скан), «вероятно», «рассказ» или «гипотеза». ИИ не выдаёт догадку за факт, а итоговое заключение всегда проверяет ваш человек.</p><div class="fq-st"><span class="ok">Доказано<small>есть шифр или скан</small></span><span>Вероятно</span><span>Рассказ</span><span>Гипотеза</span></div></div></div>
 <div class="fq-p" role="tabpanel" id="fqp4" aria-labelledby="fqt4" tabindex="0"><img src="cut-2.webp" width="504" height="504" alt=""><div><h3>Что нужно для старта пилота и что с данными клиентов?</h3><p>Созвон на 30 минут, примеры заказов и заметок, а также пара человек из команды, которые попробуют агента. Режим хранения и конфиденциальность фиксируем в договоре до старта.</p><div class="fq-st"><span class="ok">Договор до старта<small>хранение и конфиденциальность</small></span><span>30 минут</span><span>Примеры заказов</span><span>Пара человек</span></div></div></div>
@@ -741,7 +742,7 @@ function fit(b){b.style.fontSize="";const room=from.clientWidth;if(b.offsetWidth
 function show(i){cur=i;mark();const o=from.firstElementChild;if(calm||!o)return put(i);o.className=o.className.replace("write","")+" erase";setTimeout(()=>put(i),340)}
 function next(){stop();if(seen&&!document.hidden)show((cur+1)%E.length);timer=setTimeout(next,3400)}
 mark();const boot=()=>{put(cur);if(!calm)timer=setTimeout(next,3600)};
-Promise.race([Promise.all(["Ponomar","Great Vibes","Marck Script","Handjet"].map(f=>document.fonts.load('40px "'+f+'"',"Архивы"))),new Promise(r=>setTimeout(r,2500))]).then(boot,boot);
+Promise.race([Promise.all(["Ponomar","Great Vibes","Marck Script","Handjet"].map(f=>document.fonts.load('40px "'+f+'"',"Архивы"))),new Promise(r=>setTimeout(r,2500))]).then(()=>(window.heroIn||Promise.resolve()).then(()=>new Promise(r=>setTimeout(r,calm?0:650)))).then(boot,boot);
 addEventListener("resize",()=>from.firstElementChild&&fit(from.firstElementChild));
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($("scene"));
 const r=$("ribbon");r.innerHTML+=r.innerHTML;r.innerHTML+=r.innerHTML;
