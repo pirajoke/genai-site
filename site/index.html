@@ -733,13 +733,12 @@ footer{color:#fff;background:var(--ink)}
 <div class="fb"><span>© 2026 GEN.AI</span><span>Имена и документы на этой странице вымышлены</span><a href="privacy.html">Политика конфиденциальности</a><a href="#top">К началу ↑</a></div>
 </div>
 </footer>
-<div class="ck" id="cookie" role="dialog" aria-label="Cookie и статистика" hidden><p>Считаем посещения через Яндекс Метрику и Google Analytics, если вы разрешите. <a href="privacy.html">Подробнее</a></p><div><button type="button" class="cta" data-c="yes">Разрешить</button><button type="button" class="no" data-c="no">Отказаться</button></div></div>
+<div class="ck" id="cookie" role="dialog" aria-label="Cookie и статистика" hidden><p>Считаем посещения через Яндекс Метрику, если вы разрешите. <a href="privacy.html">Подробнее</a></p><div><button type="button" class="cta" data-c="yes">Разрешить</button><button type="button" class="no" data-c="no">Отказаться</button></div></div>
 <script>
-// statistics: put counter ids here; with both empty nothing loads and no banner is shown
-(()=>{const YM=0,GA="",K="genai-consent",box=document.getElementById("cookie");if(!YM&&!GA)return;
+// statistics: Yandex Metrica only (data stays in Russia); put the counter id here, 0 = off, no banner
+(()=>{const YM=0,K="genai-consent",box=document.getElementById("cookie");if(!YM)return;
 let v=null;try{v=localStorage.getItem(K)}catch(e){}
-function load(){if(YM){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(YM,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
-if(GA){const g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}}
+function load(){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(YM,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
 box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const y=b.dataset.c==="yes";try{localStorage.setItem(K,y?"yes":"no")}catch(e){}box.hidden=true;if(location.hash==="#cookie")history.replaceState(null,"",location.pathname+location.search);if(y)load();else if(v==="yes")location.reload()});
 if(v==="yes")load();if(v===null||location.hash==="#cookie")box.hidden=false})();
 </script>
