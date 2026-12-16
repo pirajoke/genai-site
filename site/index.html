@@ -261,38 +261,64 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .tree{margin-top:10px}}
 @media(max-width:600px){body{font-size:16px}.bar .wordmark{font-size:26px}.bar .cta{font-size:14px;padding:6px 12px}.address{border-width:10px;padding:14px}.address h1{font-size:clamp(40px,13vw,58px)}.years{justify-content:space-between}.years button{min-width:44px;padding:0 2px}
 .facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.rates{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.tiles{--n:5;--o:1}.tl.edge{display:none}.tl{font-size:9.5px;padding:9px;letter-spacing:-.01em}.tl.hub{font-size:15px}.postm{display:none}.booked{top:auto;bottom:70px}.fb{flex-direction:column}}
-/* system: the CRM drawn as an airmail window */
-.proof .kick{margin-bottom:12px}
-.crm{--s:12px;border-width:10px;margin-top:clamp(24px,2.8vw,40px);box-shadow:8px 8px 0 var(--ink);background:linear-gradient(var(--pale),var(--pale)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 0 24px,var(--sky) 0 36px,var(--paper) 0 48px) border-box;min-width:0}
-.cr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(12px,1.6vw,20px);background:var(--ink);color:#fff}.cr-top .wordmark{font-size:clamp(18px,1.6vw,22px);color:var(--sky)}
-.cr-ex{font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#ffffffb0;border:1px dashed #8fd3ff88;padding:4px 8px;white-space:nowrap}
-.cr-bar{position:relative;padding:12px clamp(12px,1.6vw,20px);border-bottom:2px solid var(--ink)}
-.cr-q{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 12px;font-size:16px;color:#10243aa8;max-width:620px}.cr-q svg{flex:none;width:20px;height:20px;color:var(--ink)}.cr-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cr-q span::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--ink);animation:caret 1s step-end infinite}@keyframes caret{50%{opacity:0}}
-.cr-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px)}
-.cr-board{position:relative;min-width:0;padding:14px clamp(10px,1.2vw,16px) 16px;border-right:2px solid var(--ink)}
-.cr-cols{display:grid;grid-template-columns:repeat(5,minmax(148px,1fr));gap:10px}
-.cr-col{display:grid;align-content:start;gap:10px;min-width:0}
-.cr-h{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:6px;border-bottom:2px solid var(--ink);font:700 12px/1.2 var(--type);text-transform:uppercase;letter-spacing:.06em}.cr-h i{font-style:normal;min-width:22px;padding:2px 5px;text-align:center;background:var(--ink);color:#fff;font-size:11px}
-.cc{position:relative;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 10px 10px;display:grid;gap:5px}.cc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sky)}
-.cc>b{font:900 21px/1 var(--now);margin-top:3px}.cc small{font:700 11.5px/1.25 var(--type);color:#10243acc}.cc .cm{border-top:1px dashed #10243a55;padding-top:5px;text-transform:uppercase;font-size:10px;letter-spacing:.04em}
-.cc .yr{white-space:nowrap}.cc.on{background:#fff;outline:3px solid var(--red);outline-offset:2px}.cc.on::before{background:var(--red)}
-.chs{display:flex;flex-wrap:wrap;gap:4px}.ch{font:900 13px/1 var(--now);font-style:normal;letter-spacing:.02em;padding:3px 6px 4px;border:2px solid var(--ink)}.ch.ok{color:#c42c10;border:3px double #c42c10}.ch.may{border-style:dashed}.ch.told{border-radius:8px 8px 8px 0}.ch.guess{border-style:dotted;border-radius:999px;padding-inline:8px}
-.cr-chat{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--ink);color:#fff}.cr-chat .cr-h{border-color:#8fd3ff66;color:var(--sky)}.cr-chat .cr-h i{background:var(--red);color:var(--ink)}
-.msg{position:relative;max-width:92%;padding:8px 11px 9px;font-size:15px;line-height:1.35;border:2px solid var(--ink)}.msg small{display:block;margin-bottom:2px;font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;opacity:.75}
-.msg.me{align-self:flex-end;background:#fff;color:var(--ink);box-shadow:-3px 3px 0 #8fd3ff}.msg.bot{align-self:flex-start;background:var(--sky);color:var(--ink);box-shadow:3px 3px 0 #ffffff55}
-.typ{position:absolute;inset:0;display:none;align-items:center;gap:5px;padding-left:14px;background:var(--sky)}.typ i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:dot .9s ease-in-out infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}@keyframes dot{50%{translate:0 -4px;opacity:.4}}
-.js .typ{display:flex;opacity:1}.crm.in .typ{animation:typd .25s 2s forwards}@keyframes typd{to{opacity:0;visibility:hidden}}
-.cr-drop{position:relative;margin-top:auto;padding:12px;text-align:center;border:2px dashed #8fd3ff;color:var(--sky);font:700 12px/1.35 var(--type);text-transform:uppercase;letter-spacing:.04em}
-.cr-in{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#10243a99;padding:6px 6px 6px 12px;font-size:15px;border:2px solid var(--ink)}.cr-in b{display:grid;place-items:center;width:30px;height:30px;background:var(--red);color:var(--ink)}
-.pin{position:absolute;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font:900 19px/1 var(--now);font-style:normal}
-.cr-bar .pin{right:clamp(10px,1.4vw,18px);top:50%;margin-top:-15px}.cr-board>.pin{right:8px;bottom:8px}.cr-chat>.pin{right:10px;top:10px}.cr-drop .pin{left:-12px;top:-14px}.cr-chat>.pin+.cr-h{padding-right:36px}
-.cr-sw{display:none;margin:-4px 0 10px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#c42c10}.cr-legend{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(22px,2.4vw,32px)}
-.cr-legend li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.35}.cr-legend b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);border:2px solid var(--ink);font:900 21px/1 var(--now)}.cr-legend strong{display:block;font:900 clamp(20px,1.6vw,24px)/1.05 var(--now);margin-bottom:4px}
-.js .crm .cc{opacity:0;translate:0 12px}.crm.in .cc{opacity:1;translate:0 0;transition:opacity .4s calc(.2s + var(--k)*.12s),translate .6s calc(.2s + var(--k)*.12s) var(--out)}
-.js .crm .pin{opacity:0}.crm.in .pin{animation:thump .45s calc(1.4s + var(--k)*.2s) cubic-bezier(.2,1.2,.4,1) both}
-@media(max-width:1100px){.cr-sw{display:block;position:sticky;left:0}.cr-body{grid-template-columns:1fr}.cr-board{border-right:0;border-bottom:2px solid var(--ink);overflow-x:auto;scrollbar-width:thin}.cr-cols{grid-template-columns:repeat(5,minmax(160px,1fr));min-width:max-content}.cr-chat{display:grid;grid-template-columns:1fr 1fr;align-items:start}.cr-chat .cr-h,.cr-in{grid-column:1/-1}.msg{max-width:none}.cr-drop{margin-top:0;grid-column:1/-1}.cr-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.crm{border-width:8px}.cr-top .wordmark{font-size:17px}.cr-ex{font-size:9.5px;letter-spacing:.06em;padding:3px 5px}.cr-q{font-size:14px;padding:8px 10px;margin-right:36px}.cr-q span{white-space:normal}.cr-cols{grid-template-columns:repeat(5,170px)}.cr-chat{display:flex;align-items:stretch}.msg{max-width:94%}.cr-legend{grid-template-columns:1fr}}
+/* system: the CRM as the desktop view, the team agent in Telegram on the phone, luggage tags tied by strings */
+.proof .kick{margin-bottom:12px}.sys{--p:0}
+.sys-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:16px 40px;align-items:end}.sys-top .lead{margin:0}
+.sys{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr) 280px 190px;gap:20px;margin-top:clamp(26px,3vw,40px);align-items:start}
+.sys>.cw{grid-column:2;grid-row:1}.sys>.ph{grid-column:3;grid-row:1}.lts.l{grid-column:1;grid-row:1}.lts.r{grid-column:4;grid-row:1}
+.lts{list-style:none;display:flex;flex-direction:column;justify-content:space-around;gap:20px;align-self:stretch;position:relative;z-index:1}
+.lt{filter:drop-shadow(5px 5px 0 var(--ink))}
+.lt>div{--c:16px;position:relative;padding:14px 34px 15px 16px;background:var(--ink);font-size:14.5px;line-height:1.35;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.lt>div::before{content:"";position:absolute;inset:2px;background:#fdfbf3;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}
+.lts.r .lt>div{padding:14px 16px 15px 34px;clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}.lts.r .lt>div::before{clip-path:polygon(15px 0,100% 0,100% 100%,15px 100%,0 calc(100% - 15px),0 15px)}
+.lt>div>*{position:relative}.lt b{display:block;margin:8px 0 4px;font:900 22px/1 var(--now)}
+.lt .eye{position:absolute;top:50%;right:9px;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;border:2px solid var(--ink);background:var(--sky)}.lts.r .lt .eye{right:auto;left:9px}
+.pin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font:900 19px/1 var(--now);font-style:normal}
+.cw .pin,.ph .pin{position:absolute;z-index:3}
+.ties{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.cw{--s:12px;position:relative;min-width:0;border-width:10px;box-shadow:8px 8px 0 var(--ink);background:linear-gradient(var(--pale),var(--pale)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 0 24px,var(--sky) 0 36px,var(--paper) 0 48px) border-box}
+.cw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:var(--ink);color:#fff}.cw-top .wordmark{font-size:clamp(17px,1.5vw,21px);color:var(--sky)}
+.cw-ex{padding:4px 8px;border:1px dashed #8fd3ff88;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#ffffffc0;white-space:nowrap}
+.cw-q{position:relative;display:flex;align-items:center;gap:10px;margin:12px 14px 4px;padding:8px 12px;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:15px;color:#10243aa8}.cw-q svg{flex:none;width:19px;height:19px;color:var(--ink)}.cw-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-q span::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--ink);animation:caret 1s step-end infinite}@keyframes caret{50%{opacity:0}}
+.cw-q .pin{left:-26px;top:50%;margin-top:-15px}
+.cw-b{position:relative;padding:10px 44px 14px 14px}.cw-b>.pin{left:-26px;top:96px}
+.cw-sw{display:none;margin:0 0 8px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#c42c10}
+.cw-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cw-col{display:grid;align-content:start;gap:8px;min-width:0}
+.cw-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding-bottom:6px;border-bottom:2px solid var(--ink);font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em}.cw-h i{font-style:normal;padding:2px 5px;background:var(--ink);color:#fff}
+.cc{position:relative;display:grid;gap:5px;padding:8px 8px 9px;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.cc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sky)}
+.cc>b{margin-top:3px;font:900 19px/1 var(--now)}.cc small{font:700 10.5px/1.25 var(--type);color:#10243acc}.cc .cm{padding-top:5px;border-top:1px dashed #10243a55;font-size:9.5px;text-transform:uppercase;letter-spacing:.03em}
+.cc.on{outline:3px solid var(--red);outline-offset:2px}.cc.on::before{background:var(--red)}
+.chs{display:flex;flex-wrap:wrap;gap:4px}.ch{padding:3px 6px 4px;border:2px solid var(--ink);font:900 13px/1 var(--now);font-style:normal;letter-spacing:.02em}.ch.ok{color:#c42c10;border:3px double #c42c10}.ch.may{border-style:dashed}.ch.told{border-radius:8px 8px 8px 0}.ch.guess{border-style:dotted;border-radius:999px;padding-inline:8px}
+.cw-sts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding:8px 10px;background:#fff;border:2px dashed var(--ink);font:900 14px/1 var(--now)}.cw-sts>span{margin-right:4px;font:700 10.5px/1 var(--type);text-transform:uppercase;letter-spacing:.06em}
+/* the phone: Telegram chat with the team bot */
+.ph{position:relative;z-index:2;width:100%;max-width:290px;margin:46px 0 0 -46px;padding:9px;background:var(--ink);border-radius:38px;box-shadow:10px 10px 0 #10243a59}
+.ph-s{display:flex;flex-direction:column;min-height:530px;border-radius:30px;overflow:hidden;background:#fff}
+.ph-st{position:relative;display:flex;justify-content:space-between;align-items:center;padding:9px 20px 5px;font:700 12.5px/1 "Sofia Sans",sans-serif}.ph-st::after{content:"";position:absolute;left:50%;top:7px;width:74px;height:17px;margin-left:-37px;border-radius:9px;background:var(--ink)}.ph-st i{width:34px;height:9px;background:linear-gradient(90deg,var(--ink) 0 46%,#0000 0 54%,var(--ink) 0 72%,#0000 0 78%,var(--ink) 0) ;border-radius:2px}
+.ph-hd{display:flex;align-items:center;gap:10px;padding:6px 12px 8px;border-bottom:1px solid #10243a26}.ph-hd>span{font:400 28px/1 "Sofia Sans",sans-serif;color:#3b8ed0;margin-right:-2px}
+.ph-av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink);background:var(--pale)}
+.ph-hd p{min-width:0;flex:1}.ph-hd b{display:block;font:700 15.5px/1.15 "Sofia Sans",sans-serif}.ph-hd small{display:block;font-size:12px;line-height:1.2;color:#56718a}
+.ph-c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px 10px 12px;background:radial-gradient(circle,#8fd3ff99 1px,#0000 1.6px) 0 0/14px 14px,linear-gradient(170deg,#d6effc,#c4e6f7)}
+.ph-day{align-self:center;padding:3px 10px;border-radius:10px;background:#10243a33;color:#fff;font:700 11.5px/1.2 "Sofia Sans",sans-serif}
+.bb{position:relative;max-width:88%;padding:7px 10px 5px;border-radius:15px;font-size:13.5px;line-height:1.33;box-shadow:0 1px 1px #10243a33}
+.bb>i{display:block;margin-top:2px;text-align:right;font:400 10.5px/1 "Sofia Sans",sans-serif;color:#6a8aa3}
+.bb.in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}.bb.out{align-self:flex-end;background:#effdde;border-bottom-right-radius:4px}.bb.out>i{color:#4f9a4a}
+.bb.fl{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:center}.bb.fl>i{grid-column:1/-1}.fi{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#5cb85c;color:#fff;font:700 10.5px/1 var(--type)}.bb.fl b{display:block;font-size:13px;line-height:1.2;overflow-wrap:anywhere}.bb.fl small{display:block;font-size:11.5px;color:#4f7a4c}
+.bb .pin{right:-24px;top:50%;margin-top:-15px}
+.ph-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px 12px 16px;font-size:14px;color:#7d95a8}.ph-in b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3b8ed0;color:#fff;font-size:17px}
+.ph figcaption{margin-top:10px;text-align:center;color:#fff;font:700 11px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em}
+.js .sys .cc{opacity:0;translate:0 12px}.sys.in .cc{opacity:1;translate:none;transition:opacity .4s calc(.2s + var(--k)*.1s),translate .6s calc(.2s + var(--k)*.1s) var(--out)}
+.js .sys .bb,.js .sys .ph-day{opacity:0}.sys.in .bb,.sys.in .ph-day{opacity:1;transition:opacity .35s calc(.9s + var(--k)*.45s)}
+.js .sys .pin{opacity:0}.sys.in .pin{animation:thump .45s calc(2.6s + var(--p)*.2s) cubic-bezier(.2,1.2,.4,1) both}
+.js .ties{opacity:0}.sys.in .ties{opacity:1;transition:opacity .6s 3.4s}
+@media(max-width:1279px){.sys{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:30px}.sys>.cw{grid-column:1/4}.sys>.ph{grid-column:4;margin-left:-40px;width:calc(100% + 40px)}.lts{display:contents}.lt{grid-row:auto;order:var(--n)}
+.lts.r .lt>div{padding:14px 34px 15px 16px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}.lts.r .lt>div::before{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}.lts.r .lt .eye{left:auto;right:9px}
+.ties{display:none}.cw-q .pin{left:auto;right:10px}.cw-b>.pin{left:auto;right:8px;top:6px}.bb .pin{right:-10px;top:-13px;margin:0}}
+@media(max-width:1100px){.sys-top{grid-template-columns:1fr}}
+@media(max-width:900px){.sys{grid-template-columns:auto minmax(0,1fr);row-gap:16px;column-gap:24px}.sys>.cw{grid-column:1/-1;margin-bottom:14px}.sys>.ph{grid-column:1;grid-row:2/span 4;width:270px;margin:0}.lt{grid-column:2;align-self:center}.cw-b{overflow-x:auto;padding-right:14px;scrollbar-width:thin}.cw-sw{display:block;position:sticky;left:0}.cw-cols{grid-template-columns:repeat(5,150px)}}
+@media(max-width:600px){.sys{grid-template-columns:1fr}.sys>.ph{grid-column:1;grid-row:auto;justify-self:center;width:min(300px,100%);margin-bottom:14px}.lt{grid-column:1}.cw{border-width:8px}.cw-top .wordmark{font-size:16px}.cw-ex{font-size:9.5px;letter-spacing:.04em;padding:3px 5px}.cw-q{font-size:14px;margin-right:48px}.cw-q .pin{right:-40px}.cw-cols{grid-template-columns:repeat(5,148px)}}
+@media(prefers-reduced-motion:reduce){.js .sys .cc,.js .sys .bb,.js .sys .ph-day,.js .sys .pin,.js .ties{opacity:1;translate:none}}
+
 /* faq: a postcard to Telegram fills the left column */
 .faq-side .kick{margin-bottom:12px}.uc-head .cta{justify-self:start}.price .kick{justify-self:start;margin-bottom:12px}
 .ask{position:relative;display:grid;gap:4px;margin-top:clamp(22px,2.6vw,36px);max-width:400px;padding:22px 128px 22px 22px;background:var(--pale);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);text-decoration:none;transition:transform .25s var(--out),box-shadow .25s var(--out)}
@@ -442,28 +468,45 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 </section>
 
 <section class="proof" id="system">
-<span class="kick">Для команды агентства</span><h2>CRM и агент для вашей команды</h2>
-<p class="lead">Заказы, заметки, сканы и данные клиентов — в одной системе с поиском, а агент подсказывает исследователям следующий шаг.</p>
-<div class="crm stripe" data-in role="img" aria-label="Пример интерфейса: доска заказов по этапам, поиск по фамилии, приходу и шифру дела, чат исследователя с агентом команды">
-<div class="cr-top"><span class="wordmark"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI · CRM агентства</span><span class="cr-ex">пример интерфейса</span></div>
-<div class="cr-bar"><p class="cr-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Поиск по фамилии, приходу, шифру дела</span></p><em class="pin" style="--k:2">3</em></div>
-<div class="cr-body">
-<div class="cr-board"><em class="pin" style="--k:3">4</em><p class="cr-sw" aria-hidden="true">листайте доску →</p><div class="cr-cols"><div class="cr-col"><p class="cr-h">Новый заказ<i>2</i></p><div class="cc" style="--k:0"><b>Голубевы</b><small>с. Липовка · <span class="yr">1850–1917</span></small><span class="chs"><em class="ch told">Рассказ</em></span><small class="cm">анкета + интервью семьи</small></div><div class="cc" style="--k:1"><b>Сорокины</b><small>д. Ключи · <span class="yr">XIX век</span></small><span class="chs"><em class="ch told">Рассказ</em><em class="ch guess">Гипотеза</em></span><small class="cm">зацепки агентства</small></div></div><div class="cr-col"><p class="cr-h">Поиск<i>1</i></p><div class="cc on" style="--k:2"><b>Воронины</b><small>Заречье · <span class="yr">1684–1884</span></small><span class="chs"><em class="ch may">Вероятно</em><em class="ch told">Рассказ</em></span><small class="cm">30+ баз · варианты фамилии</small></div></div><div class="cr-col"><p class="cr-h">Запрос в архив<i>2</i></p><div class="cc" style="--k:3"><b>Журавлёвы</b><small>с. Озёрки · <span class="yr">1897</span></small><span class="chs"><em class="ch guess">Гипотеза</em></span><small class="cm">запрос готов · ждёт подписи</small></div><div class="cc" style="--k:4"><b>Чижовы</b><small>д. Бор · <span class="yr">1811–1858</span></small><span class="chs"><em class="ch may">Вероятно</em></span><small class="cm">звонок в архив · запись</small></div></div><div class="cr-col"><p class="cr-h">Сверка<i>1</i></p><div class="cc" style="--k:5"><b>Белкины</b><small>с. Ольховка · <span class="yr">1811–1961</span></small><span class="chs"><em class="ch ok">Доказано</em><em class="ch may">Вероятно</em></span><small class="cm">проверяет ведущий генеалог</small></div></div><div class="cr-col"><p class="cr-h">Сдано<i>1</i></p><div class="cc" style="--k:6"><b>Скворцовы</b><small>д. Березняки · <span class="yr">1763–1926</span></small><span class="chs"><em class="ch ok">Доказано</em></span><small class="cm">досье + GEDCOM</small></div></div></div></div>
-<div class="cr-chat"><em class="pin" style="--k:0">1</em>
-<p class="cr-h">Агент команды<i>Воронины</i></p>
-<p class="msg me"><small>Исследователь</small>Где искать Ворониных после 1884?</p>
-<p class="msg bot"><small>Агент</small>Проверьте метрические книги соседнего прихода, ф. 160, оп. 7<span class="typ"><i></i><i></i><i></i></span></p>
-<p class="cr-drop"><em class="pin" style="--k:1">2</em>Перетащите заметки, сканы, данные клиента</p>
-<p class="cr-in">Спросить агента…<b>↑</b></p>
+<div class="sys-top"><div><span class="kick">Для команды агентства</span><h2>CRM и агент для вашей команды</h2></div><p class="lead">Заказы, заметки, сканы и данные клиентов — в одной системе с поиском, а агент подсказывает исследователям следующий шаг. На компьютере — CRM, в телефоне — агент в Telegram.</p></div>
+<div class="sys" id="sys" data-in>
+<ul class="lts l">
+<li class="lt" style="--n:3" data-tie="pn3"><div><i class="eye"></i><em class="pin" aria-hidden="true">3</em><b>Поиск по именам и документам</b><span>Фамилии, годы, приходы, шифры дел и клиенты</span></div></li>
+<li class="lt" style="--n:4" data-tie="pn4"><div><i class="eye"></i><em class="pin" aria-hidden="true">4</em><b>CRM по этапам заказа</b><span>Очередь дел, статусы фактов, архивные запросы и передача ветки внутри команды</span></div></li>
+</ul>
+<div class="cw stripe" role="img" aria-label="Пример интерфейса CRM на компьютере: поиск по фамилии, приходу и шифру дела, доска заказов по этапам от нового заказа до сдачи, статусы фактов. Имена вымышлены.">
+<div class="cw-top"><span class="wordmark"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI · CRM агентства</span><span class="cw-ex">пример интерфейса</span></div>
+<p class="cw-q"><em class="pin" id="pn3" style="--p:0">3</em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Поиск по фамилии, приходу, шифру дела</span></p>
+<div class="cw-b"><em class="pin" id="pn4" style="--p:1">4</em><p class="cw-sw">листайте доску →</p><div class="cw-cols">
+<div class="cw-col"><p class="cw-h">Новый<i>2</i></p><div class="cc" style="--k:0"><b>Голубевы</b><small>с. Липовка · 1850–1917</small><span class="chs"><em class="ch told">Рассказ</em></span><small class="cm">анкета семьи</small></div><div class="cc" style="--k:1"><b>Сорокины</b><small>д. Ключи · XIX век</small><span class="chs"><em class="ch guess">Гипотеза</em></span></div></div>
+<div class="cw-col"><p class="cw-h">Поиск<i>1</i></p><div class="cc on" style="--k:2"><b>Воронины</b><small>Заречье · 1684–1884</small><span class="chs"><em class="ch may">Вероятно</em></span><small class="cm">30+ баз</small></div></div>
+<div class="cw-col"><p class="cw-h">Запрос<i>2</i></p><div class="cc" style="--k:3"><b>Журавлёвы</b><small>с. Озёрки · 1897</small><span class="chs"><em class="ch guess">Гипотеза</em></span><small class="cm">ждёт подписи</small></div><div class="cc" style="--k:4"><b>Чижовы</b><small>д. Бор · 1811–1858</small><span class="chs"><em class="ch may">Вероятно</em></span><small class="cm">звонок в архив</small></div></div>
+<div class="cw-col"><p class="cw-h">Сверка<i>1</i></p><div class="cc" style="--k:5"><b>Белкины</b><small>с. Ольховка · 1811–1961</small><span class="chs"><em class="ch ok">Доказано</em></span><small class="cm">ведущий генеалог</small></div></div>
+<div class="cw-col"><p class="cw-h">Сдано<i>1</i></p><div class="cc" style="--k:6"><b>Скворцовы</b><small>д. Березняки · 1763–1926</small><span class="chs"><em class="ch ok">Доказано</em></span><small class="cm">досье + GEDCOM</small></div></div>
 </div>
+<p class="cw-sts"><span>Статусы фактов:</span><em class="ch told">Рассказ</em>→<em class="ch guess">Гипотеза</em>→<em class="ch may">Вероятно</em>→<em class="ch ok">Доказано</em></p></div>
 </div>
+<figure class="ph" role="img" aria-label="Пример интерфейса в Telegram: исследователь пишет боту «Агент GEN.AI», где искать Ворониных после 1884 года, бот советует метрические книги соседнего прихода, ф. 160, оп. 7; исследователь присылает скан, бот отмечает совпадение прихода и лет статусом «Вероятно». Имена вымышлены.">
+<div class="ph-s">
+<p class="ph-st"><b>9:41</b><i></i></p>
+<div class="ph-hd"><span>‹</span><img class="ph-av" src="p4.webp" width="420" height="420" alt=""><p><b>Агент GEN.AI</b><small>бот · команда агентства</small></p></div>
+<div class="ph-c">
+<p class="ph-day">Воронины · сегодня</p>
+<p class="bb out" style="--k:0">Где искать Ворониных после 1884?<i>10:42 ✓✓</i></p>
+<p class="bb in" style="--k:1"><em class="pin" id="pn1" style="--p:2">1</em>Проверьте метрические книги соседнего прихода, ф. 160, оп. 7<i>10:42</i></p>
+<p class="bb out fl" style="--k:2"><span class="fi">JPG</span><span><b>скан_1884.jpg</b><small>заметка к заказу</small></span><i>10:44 ✓✓</i><em class="pin" id="pn2" style="--p:3">2</em></p>
+<p class="bb in" style="--k:3">«Воронинъ» и «Воронина М. И.»: приход и годы совпадают — ставлю «Вероятно» и добавляю в заказ.<i>10:44</i></p>
 </div>
-<ol class="cr-legend">
-<li><b>1</b><span><strong>Агент в диалоге с командой</strong>Отвечает по ходу заказа, сопоставляет версии и подсказывает следующие фонды</span></li>
-<li><b>2</b><span><strong>Заметки, сканы и данные клиентов</strong>Команда скидывает материалы в любом виде — ничего не теряется в чатах</span></li>
-<li><b>3</b><span><strong>Поиск по именам и документам</strong>Фамилии, годы, приходы, шифры дел и клиенты</span></li>
-<li><b>4</b><span><strong>CRM по этапам заказа</strong>Очередь дел, статусы фактов, архивные запросы и передача ветки внутри команды</span></li>
-</ol>
+<p class="ph-in"><span>Сообщение</span><b>↑</b></p>
+</div>
+<figcaption>Telegram · пример интерфейса</figcaption>
+</figure>
+<ul class="lts r">
+<li class="lt" style="--n:1" data-tie="pn1"><div><i class="eye"></i><em class="pin" aria-hidden="true">1</em><b>Агент в Telegram</b><span>Пишите агенту с телефона: отвечает по ходу заказа, сопоставляет версии и подсказывает следующие фонды</span></div></li>
+<li class="lt" style="--n:2" data-tie="pn2"><div><i class="eye"></i><em class="pin" aria-hidden="true">2</em><b>Заметки, сканы и данные клиентов</b><span>Команда скидывает материалы в любом виде — ничего не теряется в чатах</span></div></li>
+</ul>
+<svg class="ties" id="ties" aria-hidden="true"></svg>
+</div>
 <p class="note">Разворачиваем под ваше агентство как отдельный рабочий инструмент. Имена и данные на макете вымышлены.</p>
 </section>
 
@@ -564,6 +607,10 @@ document.querySelectorAll("[data-in]").forEach(e=>io.observe(e));
 const LW=[["Воронинъ","f0","1684"],["Воронин","f1","1811"],["Воронина","f2","1884"],["ВОРОНИНА","f3","1961"],["Воронина","f4","2026"]],rec=[...document.querySelectorAll(".led tbody tr")];let li=0;
 function lens(){const [w,f,y]=LW[li],s=$("lensw");s.textContent=w;s.className=f+(calm?"":" write");s.style.setProperty("--n",w.length);$("lensy").textContent=y;rec.forEach((r,k)=>r.classList.toggle("on",k===li));li=(li+1)%LW.length}
 lens();if(!calm)setInterval(()=>!document.hidden&&lens(),2600);
+// system: luggage tags tied by strings to their part of the screen (side layout only)
+const sys=$("sys"),ties=$("ties"),wide=matchMedia("(min-width:1280px)");
+function tie(){if(!wide.matches){ties.replaceChildren();return}const o=sys.getBoundingClientRect();ties.setAttribute("viewBox","0 0 "+o.width+" "+o.height);ties.innerHTML=[...sys.querySelectorAll("[data-tie]")].map(t=>{const e=t.querySelector(".eye").getBoundingClientRect(),p=$(t.dataset.tie).getBoundingClientRect(),x1=e.left+e.width/2-o.left,y1=e.top+e.height/2-o.top,x2=p.left+p.width/2-o.left,y2=p.top+p.height/2-o.top;return '<path d="M'+x1.toFixed(1)+" "+y1.toFixed(1)+"Q"+((x1+x2)/2).toFixed(1)+" "+(Math.max(y1,y2)+26).toFixed(1)+" "+x2.toFixed(1)+" "+y2.toFixed(1)+'"/>'}).join("")}
+new ResizeObserver(tie).observe(sys);document.fonts.ready.then(tie);
 // booking ticket: next five working days, fixed slots
 const days=$("days"),slots=$("slots"),btn=$("bookbtn"),D=["вс","пн","вт","ср","чт","пт","сб"],M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];let pick={};
 const chips=(box,items,key)=>items.forEach((it,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=it.h;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick[key]=it.v;sync()};box.append(b);if(!i)pick[key]=it.v});
