@@ -223,19 +223,30 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 /* agency framing */
 .for{margin:0 0 8px!important;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.14em;color:#c42c10}
 .only{margin:10px 0 4px!important;font-size:14px;max-width:44ch;opacity:.8}
-.trust{background:var(--pale)}
-.tr{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(24px,2.8vw,40px)}
-.tr li{position:relative;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px var(--ink);padding:clamp(16px,1.6vw,24px)}
-.tr-n{display:block;font:900 clamp(40px,3.6vw,56px)/.9 var(--now);color:var(--red);margin-bottom:10px}
-.tr h3{font:900 clamp(22px,1.9vw,28px)/1.05 var(--now);margin-bottom:8px}.tr p{font-size:16px}
-.js .tr li{opacity:0;transform:translateY(20px);transition:opacity .45s calc(var(--k)*.1s),transform .6s calc(var(--k)*.1s) var(--out)}.js .tr.in li{opacity:1;transform:none}
 @media(min-width:1101px){.price{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);column-gap:4vw;align-content:start}.price>*{grid-column:1}.price>.rates{grid-column:2;grid-row:1/span 6;margin-top:0;align-self:center}.price .more{grid-template-columns:1fr!important}}
 .rates{grid-template-columns:repeat(3,minmax(0,1fr))}
 .more{margin-top:22px;display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 28px;align-items:start;padding-top:16px;border-top:2px dashed #10243a55}
 .more b{font:700 12px/1.6 var(--type);text-transform:uppercase;letter-spacing:.14em}.more p{font-size:15.5px}.more span{display:block;font:900 22px/1.1 var(--now);margin-bottom:2px}
-@media(max-width:1100px){.tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.tr{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
+@media(max-width:700px){.more{grid-template-columns:1fr}}
 
+/* terms: four tear-off receipts — stub says whose side, round postmark sums it up */
+.trust{background:var(--paper)}
+.tm{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.tm-ill{position:relative;width:min(260px,100%);margin-top:28px}.tm-ill img{mix-blend-mode:multiply}.tm-ill .rub{position:absolute;left:46%;bottom:12%;font-size:24px;rotate:-6deg}
+.tks{list-style:none;display:grid;gap:14px}
+.tk{display:grid;grid-template-columns:150px minmax(0,1fr) 124px;min-height:128px;background:var(--pale);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}.tk:nth-child(even){background:#fff}
+.stub{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--ink);color:#fff;border-right:3px dashed #fff}
+.tk-n{font:900 56px/.85 var(--now);color:var(--red)}.stub small{font:700 11px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em;color:var(--sky)}
+.stub::after{content:"✂";position:absolute;right:-12px;top:-13px;padding:1px 2px;background:#fff;color:var(--ink);font-size:17px;line-height:1}
+.bd{padding:16px 22px 18px}.bd h3{margin-bottom:6px;font:900 clamp(24px,2vw,28px)/1.02 var(--now)}.bd p{font-size:15.5px}
+.who{display:grid;place-items:center;padding:10px;border-left:2px solid var(--ink);background:repeating-linear-gradient(-45deg,#0000 0 10px,#8fd3ff33 10px 20px),#fff}
+.rpm{position:relative;display:grid;place-items:center;width:92px;aspect-ratio:1;border:4px double;border-radius:50%;background:#fff;color:var(--ink);text-align:center;font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em;rotate:-14deg}.rpm::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}.rpm.r{color:#c42c10}
+.js .tk{opacity:0;translate:28px 0}.tks.in .tk{opacity:1;translate:none;transition:opacity .45s calc(var(--k)*.12s),translate .7s calc(var(--k)*.12s) var(--out)}
+.js .rpm{opacity:0}.tks.in .rpm{animation:thump .45s calc(.7s + var(--k)*.18s) cubic-bezier(.2,1.2,.4,1) both}
+@media(max-width:1100px){.tm{grid-template-columns:1fr}.tm-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}.tm-ill{width:220px;margin:0 12px 0 0}}
+@media(max-width:700px){.tk{grid-template-columns:minmax(0,1fr) 92px}.stub{grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:10px 14px;border-right:0;border-bottom:3px dashed #fff}.tk-n{font-size:40px}.stub small{padding-top:6px}.stub small br{display:none}.stub::after{right:auto;left:12px;top:auto;bottom:-12px}.bd{padding:14px 14px 16px}.who{padding:8px}.rpm{width:74px;font-size:9px}.rpm::before{inset:5px}}
+@media(max-width:600px){.tm-side{grid-template-columns:1fr}.tm-ill{display:none}}
+@media(prefers-reduced-motion:reduce){.js .tk{opacity:1;translate:none}.js .rpm{opacity:1}}
 /* offer framing: price on the envelope, order tag on the picture, pains, who does what, FAQ */
 .address p.deal{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:0 0 16px;padding:8px 0 10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);max-width:none}.deal b{font:900 clamp(30px,2.6vw,40px)/1 var(--now);color:#c42c10;white-space:nowrap}.deal span{font:700 13px/1.3 var(--type);text-transform:uppercase;letter-spacing:.04em;max-width:26ch}
 .stamp b{white-space:nowrap;font-size:12px}
@@ -330,7 +341,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .js .ask-pm{opacity:0}.faq-side.in .ask-pm{animation:thumpm .45s .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes thumpm{0%{opacity:0;transform:scale(2.6)}55%{opacity:.6;transform:scale(.93)}100%{opacity:.6;transform:none}}
 .rv-lead{color:#ffffffd0}
 @media(max-width:600px){.ask{padding:20px 106px 20px 18px}.ask-st{width:78px;right:14px}.ask-pm{right:20px;width:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .tr li{opacity:1;transform:none}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
 </style>
 </head>
 <body>
@@ -511,13 +522,16 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 </section>
 
 <section class="trust" id="terms">
-<span class="kick">Без сюрпризов</span><h2>Кто за что отвечает</h2><p class="lead">Клиент остаётся вашим, подпись и выводы — за людьми, материалы заказа — только для работы по нему.</p>
-<ul class="tr" data-in>
-<li style="--k:0"><b class="tr-n">01</b><h3>Клиенты остаются вашими</h3><p>Работаем строго B2B как внешний ИИ-отдел. С семьями не контактируем — все материалы готовятся под бренд вашего агентства.</p></li>
-<li style="--k:1"><b class="tr-n">02</b><h3>ИИ представляется архиву</h3><p>Голосовой агент сразу говорит, что звонит ИИ и идёт запись. Вы получаете аудиофайл и полную расшифровку разговора.</p></li>
-<li style="--k:2"><b class="tr-n">03</b><h3>Подпись и вывод за людьми</h3><p>Официальный запрос подписывает клиент или представитель по доверенности. Итоговое заключение всегда утверждает ваш специалист.</p></li>
-<li style="--k:3"><b class="tr-n">04</b><h3>Данные — только для заказа</h3><p>Материалы заказа используются только для работы по нему. Режим хранения и конфиденциальность фиксируем в договоре до старта пилота.</p></li>
-</ul>
+<div class="tm">
+<div class="tm-side"><div><span class="kick">Без сюрпризов</span><h2>Кто за что отвечает</h2><p class="lead">Клиент остаётся вашим, подпись и выводы — за людьми, материалы заказа — только для работы по нему.</p></div>
+<figure class="tm-ill" aria-hidden="true"><img src="cut-4.webp" width="504" height="504" alt=""><span class="rub">Только B2B</span></figure></div>
+<ol class="tks" data-in>
+<li class="tk" style="--k:0"><div class="stub"><b class="tk-n">01</b><small>за<br>агентством</small></div><div class="bd"><h3>Клиенты остаются вашими</h3><p>Работаем строго B2B как внешний ИИ-отдел. С семьями не контактируем — все материалы готовятся под бренд вашего агентства.</p></div><div class="who" aria-hidden="true"><span class="rpm r">ваш<br>бренд</span></div></li>
+<li class="tk" style="--k:1"><div class="stub"><b class="tk-n">02</b><small>за<br>GEN.AI</small></div><div class="bd"><h3>ИИ представляется архиву</h3><p>Голосовой агент сразу говорит, что звонит ИИ и идёт запись. Вы получаете аудиофайл и полную расшифровку разговора.</p></div><div class="who" aria-hidden="true"><span class="rpm">идёт<br>запись</span></div></li>
+<li class="tk" style="--k:2"><div class="stub"><b class="tk-n">03</b><small>за<br>людьми</small></div><div class="bd"><h3>Подпись и вывод за людьми</h3><p>Официальный запрос подписывает клиент или представитель по доверенности. Итоговое заключение всегда утверждает ваш специалист.</p></div><div class="who" aria-hidden="true"><span class="rpm r">подпись<br>людей</span></div></li>
+<li class="tk" style="--k:3"><div class="stub"><b class="tk-n">04</b><small>в<br>договоре</small></div><div class="bd"><h3>Данные — только для заказа</h3><p>Материалы заказа используются только для работы по нему. Режим хранения и конфиденциальность фиксируем в договоре до старта пилота.</p></div><div class="who" aria-hidden="true"><span class="rpm">только<br>заказ</span></div></li>
+</ol>
+</div>
 </section>
 
 <section class="price" id="price">
