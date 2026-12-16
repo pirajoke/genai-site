@@ -165,22 +165,30 @@ section{position:relative;padding:clamp(48px,5.6vw,88px) var(--pad);overflow:cli
 @media(max-width:600px){.pr-tags{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;row-gap:58px}.pr-note{margin-top:4px}.tg-e{max-width:140px}.pr-nb{width:170px}}
 @media(prefers-reduced-motion:reduce){.js .tg{opacity:1;translate:none}}
 
-/* last: booking ticket + the engraved archive drawer slides out on scroll */
-.last{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 4vw;align-items:center;padding-bottom:clamp(64px,7vw,110px)}.last .lead{margin-bottom:20px;max-width:44ch}
-.book{position:relative;padding:18px 20px 20px;max-width:480px;box-shadow:8px 8px 0 var(--ink)}
-.bk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}.bk-h b{font:900 26px/1 var(--now)}.bk-h small{font:700 12px/1.2 var(--type);text-transform:uppercase}
-.book fieldset{border:0;margin:12px 0 0;padding:0}.book legend{font:700 12px/1 var(--type);text-transform:uppercase;margin-bottom:8px;padding:0}
-.days,.slots{display:flex;flex-wrap:wrap;gap:6px}.days button,.slots button{font:700 15px/1 "Sofia Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);min-height:44px;min-width:56px;padding:4px 10px;cursor:pointer;transition:background .15s,transform .15s var(--out)}.days button small{display:block;font:700 10px/1 var(--type);text-transform:uppercase;margin-bottom:3px}
-.days button:hover,.slots button:hover{transform:translateY(-2px)}.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--ink);color:#fff}
-.book .cta{margin-top:16px;width:100%;justify-content:center;border:0;font:700 16px/1.2 "Sofia Sans",sans-serif;cursor:pointer}
-.booked{position:absolute;right:18px;top:44px;padding:8px 14px 10px;border:5px double #c42c10;color:#c42c10;font:900 28px/1 var(--now);rotate:-9deg;background:#fffffff0;pointer-events:none}.booked[hidden]{display:none}.booked:not([hidden]){animation:thump .45s cubic-bezier(.2,1.2,.4,1) both}
-.bk-go{margin-top:12px;padding:12px;background:var(--pale);border:2px solid var(--ink);display:grid;gap:8px;text-align:center}.bk-go[hidden]{display:none}.bk-go .cta{margin-top:0;background:var(--red);color:var(--ink)}.bk-go .cta:hover{background:var(--ink);color:#fff}.bk-go a:not(.cta){font:700 14px/1.3 var(--type);min-height:36px;display:inline-flex;align-items:center;justify-content:center}
-.bk-note{margin-top:10px;font-size:14px}.bk-note a{font-weight:700}
-.arch{position:relative;aspect-ratio:1700/1133;overflow:hidden;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);--p:1}
-.arch .wall{position:absolute;inset:0;height:100%}
-.drw{position:absolute;left:41.18%;top:9.09%;width:58.82%;container-type:inline-size;transform-origin:44% 56%;transform:scale(calc(.24 + .76*var(--p)));opacity:min(1,calc(var(--p)*8));filter:drop-shadow(calc(-14px*var(--p)) calc(16px*var(--p)) calc(16px*var(--p)) #10243a80)}
-.drw .lbl{position:absolute;left:47.5%;top:74%;width:34.5%;height:8.7%;display:grid;place-items:center;font:700 4.6cqw/1 var(--type);letter-spacing:.06em;color:var(--ink);opacity:clamp(0,calc(var(--p)*4 - 3),1)}
-.arch figcaption{position:absolute;left:12px;bottom:12px;background:#fff;border:2px solid var(--ink);padding:4px 10px;font:700 12px/1.2 var(--type);text-transform:uppercase}
+/* call: the drawer wall is the calendar (columns = next five working days, drawers = 30-minute slots) */
+.call{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-areas:"t w" "s w";grid-template-rows:auto 1fr;gap:26px clamp(32px,4vw,56px);background:radial-gradient(circle,#8fd3ff 1.2px,#0000 1.8px) 0 0/16px 16px,linear-gradient(170deg,var(--pale),#fff 75%);padding-bottom:clamp(64px,7vw,110px)}
+.cl-t{grid-area:t}.cl-t .lead{font-size:clamp(16.5px,1.25vw,18px)}
+.cl-need-h{font:700 12px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;margin:22px 0 10px}
+.cl-need{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cl-need li{display:flex;gap:10px;align-items:center;padding:7px 9px;background:#fdfbf3;border:2px solid var(--ink);font:600 14.5px/1.15 "Sofia Sans",sans-serif}.cl-need li::before{content:"";flex:none;width:12px;height:12px;border:2px solid var(--ink)}
+.sumt{grid-area:s;align-self:start;position:relative;padding:16px 18px 14px;background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.sumt-h{display:block;padding-right:96px;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#c42c10}
+.sumt b{display:block;font:900 clamp(26px,2.3vw,32px)/1 var(--now);margin:8px 0 14px}
+.sumt .cta{width:100%;justify-content:center;text-align:center;background:var(--red);color:var(--ink)}.sumt .cta:hover{background:var(--ink);color:#fff}
+.cl-cal{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:4px;font:700 14px/1.3 var(--type)}
+.sumt .rub{position:absolute;right:-14px;top:-24px;font-size:24px;rotate:-8deg}.sumt .rub[hidden]{display:none}.sumt .rub.go{animation:thump .45s cubic-bezier(.2,1.2,.4,1) both}
+.cl-wall{grid-area:w;align-self:start;min-width:0}
+.cw5{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px;background:var(--ink);border:3px solid var(--ink);box-shadow:12px 12px 0 #10243a55}
+.dh{display:grid;place-items:center;padding:8px 0 6px;color:#fff;background:#0b1d31;border:1px solid #8fd3ff44;font:900 clamp(17px,1.6vw,22px)/1 var(--now);text-align:center}.dh small{font:700 10.5px/1 var(--type);letter-spacing:.12em;color:var(--sky);text-transform:uppercase;margin-bottom:3px}
+.sl{position:relative;padding:0;aspect-ratio:283/189;border:1px solid #000;background:url(cab-wall.webp) calc(var(--c)*20%) calc(var(--r)*20%)/600% auto;container-type:inline-size;color:var(--ink);cursor:pointer;transition:translate .25s var(--out),box-shadow .25s var(--out)}
+.sl span{position:absolute;left:9%;right:9%;top:13%;height:28%;display:grid;place-items:center;background:#fdfbf3;box-shadow:0 0 0 2px #b9c9d6,0 0 0 3.5px var(--ink);font:700 min(16px,12cqw)/1 var(--type);letter-spacing:.04em;transition:background .2s}
+.sl:hover{translate:-2px -3px;box-shadow:4px 5px 0 #000a}.sl:focus-visible{outline:3px solid var(--red);outline-offset:2px;z-index:3}
+.sl[aria-pressed=true]{translate:-6px -8px;box-shadow:8px 10px 0 #000c;z-index:2}.sl[aria-pressed=true] span{background:var(--red)}
+.sl[aria-pressed=true]::after{content:"выбрано";position:absolute;right:-6px;bottom:-12px;padding:3px 6px;font:700 10px/1 var(--type);letter-spacing:.08em;text-transform:uppercase;background:#fff;border:2px solid var(--ink)}
+.cl-cap{margin-top:20px;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.08em}
+html:not(.js) .cl-wall{display:none}
+@media(min-width:1101px){html:not(.js) .call{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"t s";align-items:end}}
+@media(max-width:1100px){.call{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "w" "s";grid-template-rows:none}.cl-t,.sumt{max-width:620px}.cl-wall{max-width:760px}}
+@media(max-width:600px){.cw5{gap:5px;padding:6px;box-shadow:8px 8px 0 #10243a55}.dh{padding:6px 0 5px;font-size:16px}.dh small{font-size:9px}.sl{min-height:48px}.sl span{top:9%;height:40%;font-size:min(15px,22cqw);letter-spacing:0}.sl[aria-pressed=true]{translate:-3px -4px;box-shadow:4px 5px 0 #000c}.sl[aria-pressed=true]::after{display:none}.cl-need li{gap:8px;padding:6px 8px;font-size:13.5px}.sumt-h{padding-right:0;margin-top:14px}}
 
 /* footer: Offrys layout, airmail colours, halftone wordmark that scatters under the pointer */
 footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--paper) 0 36px,var(--sky) 0 54px,var(--paper) 0 72px) border-box}
@@ -283,10 +291,10 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 @media(max-width:1100px){.ft{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.bar nav{display:none}.scene{grid-template-columns:1fr;min-height:0}.address{margin:4px var(--pad) 20px}.pic{margin-top:-4%}.village{-webkit-mask:none;mask:none}
 .letter{grid-template-columns:1fr;filter:none;gap:0}.letter li,.letter li:nth-child(even){display:grid;grid-template-columns:min(30%,150px) 1fr;grid-template-rows:auto 1fr;column-gap:16px;transform:none;border:0;border-bottom:1px solid #10243a40;transform-origin:top}.letter li>*,.letter li:nth-child(even)>*{transform:none}.letter img{grid-row:span 2}.letter h3{min-height:0;margin:10px 0 4px}.js .letter li,.js .letter li:nth-child(even){rotate:x -80deg}.js .letter.in li,.js .letter.in li:nth-child(even){rotate:x 0deg}
-.album,.last{grid-template-columns:1fr}
+.album{grid-template-columns:1fr}
 .tree{margin-top:10px}}
 @media(max-width:600px){body{font-size:16px}.bar .wordmark{font-size:26px}.bar .cta{font-size:14px;padding:6px 12px}.address{border-width:10px;padding:14px}.address h1{font-size:clamp(40px,13vw,58px)}.years{justify-content:space-between}.years button{min-width:44px;padding:0 2px}
-.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.postm{display:none}.booked{top:auto;bottom:70px}.fb{flex-direction:column}}
+.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.postm{display:none}.fb{flex-direction:column}}
 /* system: the CRM as the desktop view, the team agent in Telegram on the phone, luggage tags tied by strings */
 .proof .kick{margin-bottom:12px}.sys{--p:0}
 .sys-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:16px 40px;align-items:end}.sys-top .lead{margin:0}
@@ -347,7 +355,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 
 /* faq: a postcard to Telegram fills the left column */
 .uc-head .cta{justify-self:start}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .pilot,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li{opacity:1;rotate:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.arch{--p:1!important}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .pilot,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li{opacity:1;rotate:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
 </style>
 </head>
 <body>
@@ -571,22 +579,11 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 </div>
 </section>
 
-<section class="last works" id="call">
-<div><h2>Разберём один заказ из вашей очереди</h2><p class="lead">Созвон на 30 минут. Расскажете, как команда ведёт заказы и данные, — договоримся о бесплатном пилоте на 7 дней или сразу разберём заказ из очереди. Пригодятся имя, населённый пункт, примерный год и копия записи, если она есть.</p>
-<form class="book stripe" id="book">
-<p class="bk-h"><b>Созвон с GEN.AI</b><small>30 минут · видео или телефон</small></p>
-<fieldset><legend>День</legend><div class="days" id="days"></div></fieldset>
-<fieldset><legend>Время, Москва</legend><div class="slots" id="slots"></div></fieldset>
-<button class="cta" id="bookbtn" type="submit">Забронировать созвон</button>
-<p class="booked" id="booked" hidden>Записано</p>
-<div class="bk-go" id="bk-go" hidden><a class="cta" id="bk-tg" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Отправить слот в Telegram (@PiraJoke)</a><a href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">или выбрать время в Calendly →</a></div>
-<p class="bk-note">Или сразу: <a href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Telegram @PiraJoke</a> · <a href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">Calendly (30 мин)</a></p>
-</form></div>
-<figure class="arch" id="arch" role="img" aria-label="Стена архивной картотеки, из неё выдвигается ящик с карточками вашего заказа">
-<img class="wall" src="cab-wall.webp" width="1700" height="1133" alt="">
-<div class="drw" aria-hidden="true"><img src="cab-drawer.webp" width="1000" height="1030" alt=""><b class="lbl">ВАШ ЗАКАЗ</b></div>
-<figcaption>ф. GEN.AI · ящик открыт</figcaption>
-</figure>
+<section class="call" id="call">
+<div class="cl-t"><span class="kick">Созвон · 30 минут</span><h2>Начнём с бесплатного пилота</h2><p class="lead">Созвон на 30 минут: расскажете, как команда ведёт заказы и данные, — договоримся о бесплатном пилоте на 7 дней.</p>
+<p class="cl-need-h">Пригодятся на созвоне</p><ul class="cl-need"><li>Как ведёте заказы</li><li>Где лежат данные</li><li>Пара примеров заказов</li><li>Кто попробует агента</li></ul></div>
+<div class="cl-wall"><div class="cw5" id="cw5" role="group" aria-label="Выберите день и время созвона, время московское"></div><p class="cl-cap">Время московское · один ящик — один слот на 30 минут</p></div>
+<div class="sumt"><span class="sumt-h">Ваш ящик · видео или телефон</span><b id="cl-pick" aria-live="polite">Удобное время — в Telegram</b><a class="cta" id="bk-tg" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">Отправить слот в Telegram (@PiraJoke)</a><a class="cl-cal" href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">или выбрать время в Calendly →</a><span class="rub" id="booked" hidden>Записано</span></div>
 </section>
 </main>
 
@@ -633,17 +630,15 @@ new ResizeObserver(tie).observe(sys);document.fonts.ready.then(tie);
 const tabs=[...document.querySelectorAll(".fq-tabs [role=tab]")];
 function fq(i,focus){tabs.forEach((b,k)=>{const on=k===i;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(b.getAttribute("aria-controls")).hidden=!on});$("fqn").textContent=i+1;if(focus)tabs[i].focus()}
 tabs.forEach((b,i)=>{b.onclick=()=>fq(i);b.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k==null)return;e.preventDefault();fq((k+n)%n,true)}});fq(0);
-// booking ticket: next five working days, fixed slots
-const days=$("days"),slots=$("slots"),btn=$("bookbtn"),D=["вс","пн","вт","ср","чт","пт","сб"],M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];let pick={};
-const chips=(box,items,key)=>items.forEach((it,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=it.h;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick[key]=it.v;sync()};box.append(b);if(!i)pick[key]=it.v});
-const dl=[];for(let d=new Date(),n=0;n<5;){d.setDate(d.getDate()+1);if(d.getDay()%6)dl.push({h:"<small>"+D[d.getDay()]+"</small>"+d.getDate(),v:D[d.getDay()]+", "+d.getDate()+" "+M[d.getMonth()]}),n++}
-chips(days,dl,"d");chips(slots,["10:00","11:30","14:00","15:30","17:00"].map(t=>({h:t,v:t})),"t");
-function sync(){btn.textContent="Забронировать: "+pick.d+", "+pick.t;$("booked").hidden=true;$("bk-go").hidden=true;$("bk-tg").href="https://t.me/PiraJoke?text="+encodeURIComponent("Здравствуйте! Хотим бесплатный пилот GEN.AI на 7 дней. Удобно: "+pick.d+", "+pick.t+" МСК.")}sync();
-$("book").addEventListener("submit",e=>{e.preventDefault();$("booked").hidden=false;$("bk-go").hidden=false});
+// call: the drawer wall is the calendar; picking a drawer fills the summary and the Telegram prefill
+const cw=$("cw5"),pk=$("cl-pick"),bk=$("booked"),D=["вс","пн","вт","ср","чт","пт","сб"],M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],T=["10:00","11:30","14:00","15:30","17:00"],dl=[];
+for(const d=new Date();dl.length<5;){d.setDate(d.getDate()+1);if(d.getDay()%6)dl.push({w:D[d.getDay()],n:d.getDate(),m:M[d.getMonth()]})}
+dl.forEach(x=>cw.insertAdjacentHTML("beforeend",'<span class="dh" aria-hidden="true"><small>'+x.w+"</small>"+x.n+" "+x.m.slice(0,3)+"</span>"));
+const sl=[];T.forEach((t,r)=>dl.forEach((x,c)=>{const b=document.createElement("button");b.type="button";b.className="sl";b.style.cssText="--c:"+c+";--r:"+r;b.dataset.d=x.w+", "+x.n+" "+x.m;b.dataset.t=t;b.setAttribute("aria-label",b.dataset.d+", "+t);b.innerHTML="<span>"+t+"</span>";b.onclick=()=>pick(sl.indexOf(b),true);cw.append(b);sl.push(b)}));
+function pick(i,user){sl.forEach((b,k)=>{b.setAttribute("aria-pressed",k===i);b.tabIndex=k===i?0:-1});const b=sl[i];pk.textContent=b.dataset.d+" · "+b.dataset.t+" МСК";$("bk-tg").href="https://t.me/PiraJoke?text="+encodeURIComponent("Здравствуйте! Хотим бесплатный пилот GEN.AI на 7 дней. Удобно: "+b.dataset.d+", "+b.dataset.t+" МСК.");if(user){bk.hidden=false;bk.classList.remove("go");void bk.offsetWidth;bk.classList.add("go")}}
+cw.onkeydown=e=>{const i=sl.indexOf(document.activeElement),k={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5}[e.key];if(i<0||k==null)return;e.preventDefault();const j=i+k;if(j<0||j>=sl.length)return;sl[i].tabIndex=-1;sl[j].tabIndex=0;sl[j].focus()};
+pick(0,false);
 if(calm)return;
-// the drawer slides out of the wall as the section scrolls in
-const arch=$("arch");let qa=false;const pull=()=>{qa=false;const r=arch.getBoundingClientRect(),v=innerHeight,t=Math.min(1,Math.max(0,(v-r.top)/(v*.7)));arch.style.setProperty("--p",(1-Math.pow(1-t,3)).toFixed(3))};
-addEventListener("scroll",()=>{if(!qa){qa=true;requestAnimationFrame(pull)}},{passive:true});pull();
 $("scene").addEventListener("pointermove",e=>{const s=$("scene").style;s.setProperty("--mx",(e.clientX/innerWidth*2-1).toFixed(2));s.setProperty("--my",(e.clientY/innerHeight*2-1).toFixed(2))});
 })();
 </script>
