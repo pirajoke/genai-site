@@ -17,7 +17,7 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 .cta{display:inline-flex;align-items:center;min-height:46px;background:var(--ink);color:#fff;padding:8px 18px;text-decoration:none;font-weight:700;transition:background .2s,color .2s,transform .2s var(--out)}.cta:hover{background:var(--red);color:var(--ink);transform:translateY(-2px)}
 .lead{max-width:52ch;margin-top:14px;font-size:clamp(17px,1.3vw,19px)}
 /* era faces: sizes tuned so every face reads at the same height */
-.f0{font-family:var(--ustav);font-weight:400;word-spacing:-.12em}.f1{font-family:var(--quill);font-weight:400}.f2{font-family:var(--hand);font-weight:400;word-spacing:-.28em}.f3{font-family:var(--type);font-weight:700;word-spacing:-.2em}.from .f3,.record .f3{filter:url(#rough)}.f4{font-family:var(--pixel);font-weight:700}
+.f0{font-family:var(--ustav);font-weight:400;word-spacing:-.12em}.f1{font-family:var(--quill);font-weight:400}.f2{font-family:var(--hand);font-weight:400;word-spacing:-.28em}.f3{font-family:var(--type);font-weight:700;word-spacing:-.2em}.from .f3,.scan .f3{filter:url(#rough)}.f4{font-family:var(--pixel);font-weight:700}
 
 /* pigeon: four engraved frames played as a flip book */
 .pigeon{position:absolute;aspect-ratio:449/490;background:url(wings.webp) 0 0/400% 100% no-repeat;animation:flap .5s step-end infinite}
@@ -91,13 +91,31 @@ section{position:relative;padding:clamp(48px,5.6vw,88px) var(--pad);overflow:cli
 /* running line of surnames */
 .ribbon{background:var(--red);padding:8px 0;overflow:hidden;white-space:nowrap}.ribbon div{display:inline-flex;align-items:center;animation:run 46s linear infinite}.ribbon span{font-size:clamp(24px,2.4vw,36px);line-height:1.2;padding-right:.9em}.ribbon .f3{font-size:clamp(18px,1.8vw,27px)}.ribbon .now{font:900 clamp(26px,2.5vw,38px)/1.2 var(--now)}@keyframes run{to{transform:translateX(-50%)}}
 
-/* five hands */
-.hands{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:20px 5vw;align-items:start}.hands h2{color:var(--sky);max-width:12ch}.hands>div:first-child{position:sticky;top:30px}.lens{position:relative;width:clamp(250px,22vw,330px);aspect-ratio:1;margin:clamp(22px,2.6vw,40px) 0 0 -4px;filter:drop-shadow(7px 7px 0 #07121e);animation:peer 7s ease-in-out infinite}.lens svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lens-txt{position:absolute;left:11.9%;top:11.9%;width:58.75%;aspect-ratio:1;display:grid;place-items:center;align-content:center;text-align:center}.lens span{display:block;color:var(--ink);font-size:clamp(30px,2.7vw,40px);line-height:1.1;white-space:nowrap}.lens .f3{font-size:clamp(18px,1.6vw,23px)}.lens .f1{font-size:clamp(32px,2.9vw,44px)}.lens small{font:900 24px/1 var(--now);color:#c42c10;margin-top:6px}@keyframes peer{50%{transform:translate(10px,-6px) rotate(3deg)}}.record{transition:background .3s}.record.on{background:linear-gradient(90deg,#8fd3ff24,#0000 70%)}.record.on small b{color:var(--red)}.hands .lead{max-width:36ch}
-.records{border-top:1px solid #ffffff3d;align-self:center}
-.record{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:4px 24px;border-bottom:1px solid #ffffff3d;min-height:clamp(64px,7.4vw,116px);padding:6px 0}
-.record small{font-size:14px;line-height:1.3;color:#ffffffc0}.record small b{display:block;font:900 26px/1 var(--now);color:var(--sky);margin-bottom:2px}
-.record>span{font-size:clamp(30px,3.6vw,54px);line-height:1.15;white-space:nowrap;justify-self:start;padding:.06em .12em .1em 0}.record .f3{font-size:clamp(20px,2.3vw,34px);letter-spacing:-.05em}.record .f1{font-size:clamp(32px,3.5vw,54px)}.record .f4{color:var(--sky);font-size:clamp(32px,3.9vw,58px)}
-.js .record>span{clip-path:inset(-20% 100% -20% 0)}.js .record.in>span{clip-path:none;animation:write 1.2s cubic-bezier(.45,.1,.55,.9) .1s both}.js .record.in>.f3,.js .record.in>.f4{animation-timing-function:steps(14,end)}
+/* case: a reconciliation ledger — the scan in its own hand, what GEN.AI read, which surname it belongs to */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cs{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;background:var(--paper)}.cs .lead{max-width:40ch}
+.lens{position:relative;width:clamp(250px,20vw,290px);aspect-ratio:1;margin:clamp(22px,2.6vw,40px) 0 0 -4px;filter:drop-shadow(7px 7px 0 var(--ink));animation:peer 7s ease-in-out infinite}.lens svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lens-txt{position:absolute;left:11.9%;top:11.9%;width:58.75%;aspect-ratio:1;display:grid;place-items:center;align-content:center;text-align:center}.lens span{display:block;color:var(--ink);font-size:clamp(30px,2.6vw,38px);line-height:1.1;white-space:nowrap}.lens .f3{font-size:clamp(18px,1.5vw,22px)}.lens .f1{font-size:clamp(32px,2.8vw,42px)}.lens small{font:900 24px/1 var(--now);color:#c42c10;margin-top:6px}@keyframes peer{50%{transform:translate(10px,-6px) rotate(3deg)}}
+.led{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.led thead th{padding:10px 14px;background:var(--ink);color:#fff;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em;text-align:left}
+.led thead th:nth-child(1){width:88px}.led thead th:nth-child(2){width:40%}.led thead th:nth-child(4){width:132px}
+.led tbody tr{border-bottom:1px solid #10243a33;transition:background .3s}.led tbody tr.on{background:linear-gradient(90deg,#8fd3ff40,#0000 75%)}
+.led tbody th,.led td{padding:8px 14px;vertical-align:middle;text-align:left}
+.led .y{font:900 30px/1 var(--now);color:#c42c10}
+.scan{position:relative;container-type:inline-size;height:72px;margin:6px 0;display:grid;place-items:center;padding-top:8px;background:var(--pale) linear-gradient(170deg,#0000 60%,#8fd3ff55);border:1.5px dashed #10243a77;box-shadow:inset 0 0 18px #8fd3ff88;rotate:var(--rt)}
+.scan small{position:absolute;left:6px;top:3px;font:700 9px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em;opacity:.65}
+.scan span{white-space:nowrap;line-height:1.15;padding:0 .1em;font-size:min(34px,10cqw)}.scan .f1{font-size:min(36px,11cqw)}.scan .f2{font-size:min(34px,10cqw)}.scan .f3{font-size:min(22px,7cqw);letter-spacing:-.04em}.scan .f4{font-size:min(36px,11cqw);color:#1f6fb2}
+.rd{position:relative;padding-left:46px!important}.rd::before{content:"→";position:absolute;left:10px;top:50%;translate:0 -54%;font:900 28px/1 var(--now);color:var(--red)}
+.rd b{display:block;font:700 clamp(17px,1.4vw,20px)/1.15 "Sofia Sans",sans-serif}.rd small{display:block;margin-top:3px;font:700 11px/1.2 var(--type);text-transform:uppercase;opacity:.7}
+.sur{display:inline-block;padding:5px 10px 6px;font:900 20px/1 var(--now);background:var(--sky);border:2px solid var(--ink)}.sur.f{background:#ffe1d9}
+.led tfoot td{padding:14px 18px;background:var(--pale)}.tot{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}.tot b{font:900 clamp(22px,2vw,26px)/1.05 var(--now)}
+.rub{display:inline-block;padding:6px 14px 8px;font:900 22px/1 var(--now);color:#c42c10;border:6px double;rotate:-3deg;background:#ffffffd9;text-transform:uppercase;white-space:nowrap}
+.js .led tbody tr{opacity:0;translate:-12px 0}.led.in tbody tr{opacity:1;translate:none;transition:opacity .4s calc(var(--k)*.12s),translate .6s calc(var(--k)*.12s) var(--out),background .3s}
+.js .led .scan span{clip-path:inset(-20% 100% -20% 0)}.led.in .scan span{animation:write 1.1s calc(.3s + var(--k)*.22s) cubic-bezier(.45,.1,.55,.9) both}.led.in .scan .f3,.led.in .scan .f4{animation-timing-function:steps(14,end)}
+.js .led .rub{opacity:0}.led.in .rub{animation:thump .45s 1.9s cubic-bezier(.2,1.2,.4,1) both}
+@media(max-width:1100px){.cs{grid-template-columns:1fr}.cs-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}.lens{width:220px;margin:0 10px 0 0}}
+@media(max-width:760px){.led thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.led tbody tr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;padding:10px 12px 12px}.led tbody th,.led td{padding:0}.led tbody td:nth-child(2){grid-column:1/-1}.led .scan{margin:8px 0}.led td:last-child{grid-row:1;grid-column:2;justify-self:end}.led .rd{grid-column:1/-1;padding-left:36px!important}.rd::before{left:0}.led tfoot td{padding:14px 12px}}
+@media(max-width:600px){.cs-side{grid-template-columns:1fr}.lens{display:none}.rub{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.js .led tbody tr{opacity:1;translate:none}.js .led .scan span{clip-path:none}.js .led .rub{opacity:1}}
 
 /* family album */
 .album{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center}.album p{max-width:36ch;margin:16px 0 20px}
@@ -228,7 +246,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .letter li.you{background:var(--ink);color:#fff}.letter li.you img{mix-blend-mode:normal;background:#fff}.letter li.you .who{color:var(--sky)}
 .yours{margin-top:clamp(30px,3vw,46px);display:grid;grid-template-columns:auto 1fr;gap:12px 28px;align-items:center;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px var(--ink);padding:16px clamp(16px,2vw,28px)}.yours b{font:900 clamp(24px,2.2vw,32px)/1 var(--now)}
 .yours ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px 36px}.yours li{display:flex;gap:10px;align-items:baseline;font-size:16px}.yours li::before{content:"";flex:none;width:10px;height:10px;background:var(--ink);rotate:45deg}
-.hands .kick{margin-bottom:12px}.proof>.lead{margin-top:12px}
+.proof>.lead{margin-top:12px}
 .faq{background:var(--paper)}.qa{border-top:2px solid var(--ink);margin-top:clamp(22px,2.6vw,36px)}
 .qa details{border-bottom:2px solid var(--ink)}.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font:900 clamp(22px,1.9vw,28px)/1.1 var(--now)}.qa summary::-webkit-details-marker{display:none}
 .qa summary::after{content:"+";flex:none;width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);font:400 30px/1 "Sofia Sans",sans-serif;transition:background .2s,scale .2s var(--out)}.qa details[open] summary::after{content:"−";background:var(--red)}.qa summary:active::after{scale:.9}.qa summary:hover::after{background:var(--sky)}.qa summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -239,10 +257,10 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 @media(max-width:1100px){.rates{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}.src-grid{grid-template-columns:1fr}.board{max-width:760px}}
 @media(max-width:900px){.bar nav{display:none}.scene{grid-template-columns:1fr;min-height:0}.address{margin:4px var(--pad) 20px}.pic{margin-top:-4%}.village{-webkit-mask:none;mask:none}
 .letter{grid-template-columns:1fr;filter:none;gap:0}.letter li,.letter li:nth-child(even){display:grid;grid-template-columns:min(30%,150px) 1fr;grid-template-rows:auto 1fr;column-gap:16px;transform:none;border:0;border-bottom:1px solid #10243a40;transform-origin:top}.letter li>*,.letter li:nth-child(even)>*{transform:none}.letter img{grid-row:span 2}.letter h3{min-height:0;margin:10px 0 4px}.js .letter li,.js .letter li:nth-child(even){rotate:x -80deg}.js .letter.in li,.js .letter.in li:nth-child(even){rotate:x 0deg}
-.hands,.album,.last{grid-template-columns:1fr}.hands>div:first-child{position:static}.lens{width:240px;margin:18px 0 6px}.lens span{font-size:28px}.lens .f3{font-size:17px}.lens .f1{font-size:31px}.record{grid-template-columns:1fr;padding:12px 0}.record small b{display:inline;margin-right:8px;font-size:22px}.record .f0{font-size:min(8.4vw,44px)}.record .f1{font-size:min(9.6vw,50px)}.record .f2{font-size:min(8.8vw,46px)}.record .f3{font-size:min(6.4vw,30px)}.record .f4{font-size:min(9.6vw,50px)}
+.album,.last{grid-template-columns:1fr}
 .tree{margin-top:10px}}
 @media(max-width:600px){body{font-size:16px}.bar .wordmark{font-size:26px}.bar .cta{font-size:14px;padding:6px 12px}.address{border-width:10px;padding:14px}.address h1{font-size:clamp(40px,13vw,58px)}.years{justify-content:space-between}.years button{min-width:44px;padding:0 2px}
-.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.record .f3{filter:none}.rates{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.tiles{--n:5;--o:1}.tl.edge{display:none}.tl{font-size:9.5px;padding:9px;letter-spacing:-.01em}.tl.hub{font-size:15px}.postm{display:none}.booked{top:auto;bottom:70px}.fb{flex-direction:column}}
+.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.rates{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.tiles{--n:5;--o:1}.tl.edge{display:none}.tl{font-size:9.5px;padding:9px;letter-spacing:-.01em}.tl.hub{font-size:15px}.postm{display:none}.booked{top:auto;bottom:70px}.fb{flex-direction:column}}
 /* system: the CRM drawn as an airmail window */
 .proof .kick{margin-bottom:12px}
 .crm{--s:12px;border-width:10px;margin-top:clamp(24px,2.8vw,40px);box-shadow:8px 8px 0 var(--ink);background:linear-gradient(var(--pale),var(--pale)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 0 24px,var(--sky) 0 36px,var(--paper) 0 48px) border-box;min-width:0}
@@ -286,7 +304,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .js .ask-pm{opacity:0}.faq-side.in .ask-pm{animation:thumpm .45s .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes thumpm{0%{opacity:0;transform:scale(2.6)}55%{opacity:.6;transform:scale(.93)}100%{opacity:.6;transform:none}}
 .rv-lead{color:#ffffffd0}
 @media(max-width:600px){.ask{padding:20px 106px 20px 18px}.ask-st{width:78px;right:14px}.ask-pm{right:20px;width:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .tr li{opacity:1;transform:none}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .record>span{clip-path:none}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .tr li{opacity:1;transform:none}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
 </style>
 </head>
 <body>
@@ -384,8 +402,8 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 
 <div class="ribbon" aria-hidden="true"><div id="ribbon"><span class="f0">Воронинъ</span><span class="f3">Воронина М. И.</span><span class="f2">Заречье</span><span class="now">1884</span><span class="f4">ф. 160 · оп. 7</span><span class="f1">Воронины</span><span class="now">Заречье</span><span class="f3">д. 2231</span></div></div>
 
-<section class="hands" id="case">
-<div><span class="kick">Пример · Воронины из Заречья</span><h2>Как читаем старые записи</h2><p class="lead">Одна фамилия, пять эпох: в каждом веке её писали по-своему. GEN.AI читает каждую запись и сопоставляет с остальными, ваш специалист проверяет вывод.</p><div class="lens" aria-hidden="true"><svg viewBox="0 0 320 320" aria-hidden="true"><defs>
+<section class="cs" id="case">
+<div class="cs-side"><div><span class="kick">Пример · Воронины из Заречья</span><h2>Как читаем старые записи</h2><p class="lead">Одна фамилия, пять эпох: в каждом веке её писали по-своему. GEN.AI читает каждую запись и сопоставляет с остальными, ваш специалист проверяет вывод.</p></div><div class="lens" aria-hidden="true"><svg viewBox="0 0 320 320" aria-hidden="true"><defs>
 <pattern id="mgH" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#8fd3ff"/><path d="M0 0V4" stroke="#10243a" stroke-width="1.1"/></pattern>
 <pattern id="mgX" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0V5M0 0H5" stroke="#10243a" stroke-width=".8"/></pattern>
 <pattern id="mgG" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e8f7ff"/><path d="M0 0V6" stroke="#8fd3ff" stroke-width="1.4"/></pattern>
@@ -409,13 +427,18 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M66 90A78 78 0 0 1 104 58" stroke-width="7"/><path d="M58 112a80 80 0 0 1 2-9" stroke-width="5"/></g>
 <circle cx="132" cy="132" r="94" fill="none" stroke="#10243a" stroke-width="2.2"/>
 </svg><div class="lens-txt"><span id="lensw" class="f0">Воронинъ</span><small id="lensy">1684</small></div></div></div>
-<div class="records">
-<div class="record" data-in><small><b>1684</b>переписная книга, полуустав</small><span class="f0">Ивашко Воронинъ</span></div>
-<div class="record" data-in><small><b>1811</b>ревизская сказка, перо</small><span class="f1">Иван Воронин</span></div>
-<div class="record" data-in><small><b>1884</b>метрическая книга, пропись</small><span class="f2">Мария Воронина</span></div>
-<div class="record" data-in><small><b>1961</b>справка, печатная машинка</small><span class="f3">ВОРОНИНА М. И.</span></div>
-<div class="record" data-in><small><b>2026</b>досье GEN.AI, экран</small><span class="f4">Мария Воронина</span></div>
-</div>
+<table class="led" data-in>
+<caption class="sr">Ведомость сверки, пример с вымышленной семьёй: год записи, фрагмент скана, что прочитал GEN.AI и к какой фамилии отнёс запись</caption>
+<thead><tr><th scope="col">Год</th><th scope="col">Скан</th><th scope="col">Прочитано GEN.AI</th><th scope="col">Фамилия</th></tr></thead>
+<tbody>
+<tr style="--k:0"><th scope="row" class="y">1684</th><td><div class="scan" style="--rt:-1deg"><small>переписная книга · полуустав</small><span class="f0">Ивашко Воронинъ</span></div></td><td class="rd"><b>Ивашко Воронин</b><small>форма имени Иван</small></td><td><span class="sur">Воронин</span></td></tr>
+<tr style="--k:1"><th scope="row" class="y">1811</th><td><div class="scan" style="--rt:0.8deg"><small>ревизская сказка · перо</small><span class="f1">Иван Воронин</span></div></td><td class="rd"><b>Иван Воронин</b><small>ревизия</small></td><td><span class="sur">Воронин</span></td></tr>
+<tr style="--k:2"><th scope="row" class="y">1884</th><td><div class="scan" style="--rt:-0.5deg"><small>метрическая книга · пропись</small><span class="f2">Мария Воронина</span></div></td><td class="rd"><b>Мария Воронина</b><small>запись в метрике</small></td><td><span class="sur f">Воронина</span></td></tr>
+<tr style="--k:3"><th scope="row" class="y">1961</th><td><div class="scan" style="--rt:1deg"><small>справка · печатная машинка</small><span class="f3">ВОРОНИНА М. И.</span></div></td><td class="rd"><b>Воронина М. И.</b><small>машинопись</small></td><td><span class="sur f">Воронина</span></td></tr>
+<tr style="--k:4"><th scope="row" class="y">2026</th><td><div class="scan" style="--rt:-0.7deg"><small>досье GEN.AI · экран</small><span class="f4">Мария Воронина</span></div></td><td class="rd"><b>Мария Воронина</b><small>сведено в досье</small></td><td><span class="sur f">Воронина</span></td></tr>
+</tbody>
+<tfoot><tr><td colspan="4"><div class="tot"><b>5 записей → одна фамилия, Воронин / Воронина</b><span class="rub">Проверяет специалист</span></div></td></tr></tfoot>
+</table>
 </section>
 
 <section class="proof" id="system">
@@ -538,7 +561,7 @@ const r=$("ribbon");r.innerHTML+=r.innerHTML;r.innerHTML+=r.innerHTML;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.28});
 document.querySelectorAll("[data-in]").forEach(e=>io.observe(e));
 // lens reads the five spellings in turn and lights the matching record
-const LW=[["Воронинъ","f0","1684"],["Воронин","f1","1811"],["Воронина","f2","1884"],["ВОРОНИНА","f3","1961"],["Воронина","f4","2026"]],rec=[...document.querySelectorAll(".record")];let li=0;
+const LW=[["Воронинъ","f0","1684"],["Воронин","f1","1811"],["Воронина","f2","1884"],["ВОРОНИНА","f3","1961"],["Воронина","f4","2026"]],rec=[...document.querySelectorAll(".led tbody tr")];let li=0;
 function lens(){const [w,f,y]=LW[li],s=$("lensw");s.textContent=w;s.className=f+(calm?"":" write");s.style.setProperty("--n",w.length);$("lensy").textContent=y;rec.forEach((r,k)=>r.classList.toggle("on",k===li));li=(li+1)%LW.length}
 lens();if(!calm)setInterval(()=>!document.hidden&&lens(),2600);
 // booking ticket: next five working days, fixed slots
