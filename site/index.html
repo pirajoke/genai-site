@@ -136,18 +136,34 @@ section{position:relative;padding:clamp(48px,5.6vw,88px) var(--pad);overflow:cli
 .js .tag{opacity:0}.js .in>.tag{animation:thump .42s .25s cubic-bezier(.2,1.2,.4,1) both}@keyframes thump{0%{opacity:0;transform:scale(2.6)}55%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:none}}
 .note{margin-top:18px;font-size:14px}
 
-/* rates as postage stamps */
-.price{background:var(--paper)}
-.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(26px,3vw,44px);list-style:none}
-.rate{position:relative;background:var(--sky);padding:12px;--t:radial-gradient(circle,#0000 4px,#000 4.6px);mask:var(--t) -8px -8px/16px 16px,linear-gradient(#000 0 0) center/calc(100% - 14px) calc(100% - 14px) no-repeat;transition:transform .3s var(--out)}
-.rate:first-child{background:var(--red)}.rate:hover{transform:translateY(-4px) rotate(-1deg)}
-.rate>div{background:#fff;border:2px solid var(--ink);height:100%;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px}
-.rate h3{font-size:clamp(28px,2.4vw,38px);line-height:1;min-height:1.15em}.rate h3.f3{font-size:clamp(20px,1.7vw,27px);letter-spacing:-.04em}.rate h3.f0{font-size:clamp(27px,2.3vw,36px)}.rate h3.f4{font-size:clamp(29px,2.5vw,40px)}
-.den{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:8px}.den{flex-wrap:wrap}.den b{font:900 clamp(30px,2.6vw,42px)/1 var(--now);white-space:nowrap}.den b i{font-style:normal;font-size:.55em;margin-right:.12em}.den small{font:700 13px/1.2 var(--type);text-transform:uppercase;text-align:right}
-.rate ul{list-style:none;display:grid;gap:7px;font-size:15.5px;line-height:1.35}.rate li{padding-left:18px;position:relative}.rate li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border:2px solid var(--ink);transform:rotate(45deg)}
-.rate:first-child>div{padding-bottom:78px}.postmark{position:absolute;right:22px;bottom:22px;width:72px;height:72px;border:3px double var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;font:700 10px/1.15 var(--type);color:#c42c10;text-transform:uppercase;rotate:-14deg;pointer-events:none}
-.js .rate{opacity:0;transform:translateY(26px) rotate(calc(var(--k)*1deg - 1.5deg))}.js .rates.in .rate{opacity:1;transform:none;transition:opacity .4s calc(var(--k)*.12s),transform .7s calc(var(--k)*.12s) var(--out)}.js .rates.in .rate:hover{transform:translateY(-4px) rotate(-1deg);transition-delay:0s}
-.js .postmark{opacity:0}.js .rates.in .postmark{animation:thump .45s 1s cubic-bezier(.2,1.2,.4,1) both}
+/* price: five shipping tags hang on a twine under the sky */
+.price{background:var(--sky);container-type:inline-size;isolation:isolate}.price .cloud{z-index:-1;opacity:.85}
+.pr-head{position:relative;display:grid;grid-template-columns:auto minmax(0,500px) minmax(0,1fr);gap:16px clamp(24px,3vw,44px);align-items:end}.pr-head .lead{margin:0 0 6px}
+.pr-bird{justify-self:end;align-self:start;width:clamp(150px,15vw,230px);margin:-24px -6px -64px 0;transform:scaleX(-1);animation:perch 5s ease-in-out infinite}@keyframes perch{50%{translate:0 -6px}}
+.pr-rail{position:relative;margin-top:clamp(18px,2vw,26px)}
+.pr-tw{position:absolute;left:calc(var(--pad)*-1);top:0;width:calc(100% + var(--pad)*2);height:60px;overflow:visible;fill:none}.pr-tw path{stroke:#7a5b3a;stroke-width:3}.pr-tw path+path{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 5}
+.pr-tags{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;align-items:stretch}
+.tg{position:relative;display:flex;margin-top:calc(var(--y,0px) + 40px);transform-origin:50% -30px;rotate:var(--r,0deg);filter:drop-shadow(6px 6px 0 var(--ink))}
+.tg:nth-child(1){--y:22px;--r:-2.2deg}.tg:nth-child(2){--y:38px;--r:1.6deg}.tg:nth-child(3){--y:44px;--r:-1.1deg}.tg:nth-child(4){--y:38px;--r:1.4deg}.tg:nth-child(5){--y:22px;--r:2.2deg}
+.tg::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:44px;margin-left:-1px;background:#7a5b3a;z-index:2}
+.peg{position:absolute;left:50%;top:-46px;width:14px;height:38px;margin-left:-7px;background:#e9dcc4;border:2px solid var(--ink);border-radius:2px;z-index:3}.peg::after{content:"";position:absolute;left:2px;right:2px;top:15px;height:2px;background:var(--ink)}
+.tg-b{flex:1;display:flex;padding:2px;background:var(--ink);--cl:polygon(16% 0,84% 0,100% 30px,100% 100%,0 100%,0 30px);clip-path:var(--cl)}
+.tg-i{position:relative;flex:1;container-type:inline-size;display:flex;flex-direction:column;gap:10px;padding:56px 18px 18px;background:#fff;clip-path:polygon(16% 0,84% 0,100% 29px,100% 100%,0 100%,0 29px)}
+.tg-eye{position:absolute;left:50%;top:12px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--sky);border:2px solid var(--ink);box-shadow:inset 0 0 0 6px var(--pale),inset 0 0 0 8px var(--ink)}.tg.hot .tg-eye{background:var(--red)}
+.tg-no{display:flex;justify-content:space-between;gap:8px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#c42c10}
+.tg-band{margin:0 -18px;padding:8px 18px 9px;background:var(--pale);border-block:2px solid var(--ink)}.tg.hot .tg-band{background:var(--red)}
+.tg-band b{font:900 min(46px,19cqw)/.95 var(--now);white-space:nowrap;letter-spacing:-.01em}.tg-band i{font-style:normal;font-size:.55em;margin-right:.12em}
+.tg h3{font:900 clamp(27px,2.2vw,32px)/1 var(--now)}
+.dia{list-style:none;display:grid;gap:7px;font-size:15px;line-height:1.33}.dia li{position:relative;padding-left:18px}.dia li::before{content:"";position:absolute;left:1px;top:.45em;width:8px;height:8px;border:2px solid var(--ink);rotate:45deg}
+.tg-d{font-size:15.5px;line-height:1.4}.tg-e{width:100%;max-width:190px;margin:auto auto 0;mix-blend-mode:multiply}
+.tg .rub{align-self:flex-end;margin-top:auto;font-size:15px;padding:4px 10px 6px;border-width:5px;rotate:-8deg}
+.pr-note{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;grid-column:1/-1;margin-top:26px;padding:12px 14px 12px 20px;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:15.5px}.pr-note .cta{flex:none}.pr-nb{display:none;width:min(230px,80%);align-self:center;margin:-10px 0 4px;transform:scaleX(-1)}
+.js .tg{opacity:0;translate:0 -26px}.tg.in{opacity:1;translate:none;transition:opacity .4s calc(var(--k)*.1s),translate .8s calc(var(--k)*.1s) cubic-bezier(.3,1.6,.5,1)}.tg.in .tg-b{animation:sway 7s calc(1s + var(--k)*-1.3s) ease-in-out infinite}@keyframes sway{50%{rotate:.9deg}}.tg-b{transform-origin:50% -30px}
+@media(max-width:1279px){.pr-tw{display:none}.pr-tags{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 22px}.tg{--y:0px!important;--r:0deg!important}.tg:nth-child(even){--r:1deg!important}.tg:nth-child(odd){--r:-1deg!important}
+.tg::after{content:"";position:absolute;left:-12px;right:-12px;top:-26px;height:3px;background:#7a5b3a;box-shadow:0 1px 0 #10243a66;rotate:calc(var(--r)*-1)}.pr-note{grid-column:auto;margin:40px 0 0;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px}.pr-nb{display:block}.pr-head{grid-template-columns:auto minmax(0,1fr)}.pr-bird{display:none}}
+@media(max-width:900px){.pr-tags{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-head{grid-template-columns:1fr}}
+@media(max-width:600px){.pr-tags{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;row-gap:58px}.pr-note{margin-top:4px}.tg-e{max-width:140px}.pr-nb{width:170px}}
+@media(prefers-reduced-motion:reduce){.js .tg{opacity:1;translate:none}}
 
 /* last: booking ticket + the engraved archive drawer slides out on scroll */
 .last{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 4vw;align-items:center;padding-bottom:clamp(64px,7vw,110px)}.last .lead{margin-bottom:20px;max-width:44ch}
@@ -223,11 +239,6 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 /* agency framing */
 .for{margin:0 0 8px!important;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.14em;color:#c42c10}
 .only{margin:10px 0 4px!important;font-size:14px;max-width:44ch;opacity:.8}
-@media(min-width:1101px){.price{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);column-gap:4vw;align-content:start}.price>*{grid-column:1}.price>.rates{grid-column:2;grid-row:1/span 6;margin-top:0;align-self:center}.price .more{grid-template-columns:1fr!important}}
-.rates{grid-template-columns:repeat(3,minmax(0,1fr))}
-.more{margin-top:22px;display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 28px;align-items:start;padding-top:16px;border-top:2px dashed #10243a55}
-.more b{font:700 12px/1.6 var(--type);text-transform:uppercase;letter-spacing:.14em}.more p{font-size:15.5px}.more span{display:block;font:900 22px/1.1 var(--now);margin-bottom:2px}
-@media(max-width:700px){.more{grid-template-columns:1fr}}
 
 /* terms: four tear-off receipts — stub says whose side, round postmark sums it up */
 .trust{background:var(--paper)}
@@ -265,13 +276,13 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 @media(min-width:1101px){.faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);column-gap:4vw;align-items:start}.faq .qa{margin-top:0}}
 @media(max-width:900px){.yours{grid-template-columns:1fr}.yours ul{grid-template-columns:1fr}}
 @media(max-width:600px){.order{left:auto;right:var(--pad);font-size:10.5px}.address p.deal{margin-bottom:14px}.stamp b{font-size:10.5px}}
-@media(max-width:1100px){.rates{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}.src-grid{grid-template-columns:1fr}.board{max-width:760px}}
+@media(max-width:1100px){.ft{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.bar nav{display:none}.scene{grid-template-columns:1fr;min-height:0}.address{margin:4px var(--pad) 20px}.pic{margin-top:-4%}.village{-webkit-mask:none;mask:none}
 .letter{grid-template-columns:1fr;filter:none;gap:0}.letter li,.letter li:nth-child(even){display:grid;grid-template-columns:min(30%,150px) 1fr;grid-template-rows:auto 1fr;column-gap:16px;transform:none;border:0;border-bottom:1px solid #10243a40;transform-origin:top}.letter li>*,.letter li:nth-child(even)>*{transform:none}.letter img{grid-row:span 2}.letter h3{min-height:0;margin:10px 0 4px}.js .letter li,.js .letter li:nth-child(even){rotate:x -80deg}.js .letter.in li,.js .letter.in li:nth-child(even){rotate:x 0deg}
 .album,.last{grid-template-columns:1fr}
 .tree{margin-top:10px}}
 @media(max-width:600px){body{font-size:16px}.bar .wordmark{font-size:26px}.bar .cta{font-size:14px;padding:6px 12px}.address{border-width:10px;padding:14px}.address h1{font-size:clamp(40px,13vw,58px)}.years{justify-content:space-between}.years button{min-width:44px;padding:0 2px}
-.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.rates{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.tiles{--n:5;--o:1}.tl.edge{display:none}.tl{font-size:9.5px;padding:9px;letter-spacing:-.01em}.tl.hub{font-size:15px}.postm{display:none}.booked{top:auto;bottom:70px}.fb{flex-direction:column}}
+.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.postm{display:none}.booked{top:auto;bottom:70px}.fb{flex-direction:column}}
 /* system: the CRM as the desktop view, the team agent in Telegram on the phone, luggage tags tied by strings */
 .proof .kick{margin-bottom:12px}.sys{--p:0}
 .sys-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:16px 40px;align-items:end}.sys-top .lead{margin:0}
@@ -331,7 +342,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 @media(prefers-reduced-motion:reduce){.js .sys .cc,.js .sys .bb,.js .sys .ph-day,.js .sys .pin,.js .ties{opacity:1;translate:none}}
 
 /* faq: a postcard to Telegram fills the left column */
-.faq-side .kick{margin-bottom:12px}.uc-head .cta{justify-self:start}.price .kick{justify-self:start;margin-bottom:12px}
+.faq-side .kick{margin-bottom:12px}.uc-head .cta{justify-self:start}
 .ask{position:relative;display:grid;gap:4px;margin-top:clamp(22px,2.6vw,36px);max-width:400px;padding:22px 128px 22px 22px;background:var(--pale);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);text-decoration:none;transition:transform .25s var(--out),box-shadow .25s var(--out)}
 .ask::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,#fff 0 18px,var(--sky) 0 27px,#fff 0 36px);border-bottom:2px solid var(--ink)}
 .ask:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
@@ -341,7 +352,7 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .js .ask-pm{opacity:0}.faq-side.in .ask-pm{animation:thumpm .45s .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes thumpm{0%{opacity:0;transform:scale(2.6)}55%{opacity:.6;transform:scale(.93)}100%{opacity:.6;transform:none}}
 .rv-lead{color:#ffffffd0}
 @media(max-width:600px){.ask{padding:20px 106px 20px 18px}.ask-st{width:78px;right:14px}.ask-pm{right:20px;width:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .crm .cc,.js .crm .pin{opacity:1;translate:none}.js .typ{display:none}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li,.js .rate,.js .postmark{opacity:1;rotate:none}.js .rate{transform:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.js .postmark{rotate:-14deg}.arch{--p:1!important}.js .tiles .tl{opacity:1}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li{opacity:1;rotate:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.arch{--p:1!important}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
 </style>
 </head>
 <body>
@@ -535,15 +546,19 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 </section>
 
 <section class="price" id="price">
-<span class="kick">Только B2B</span><h2>Тарифы</h2>
-<p class="lead">Начинаем с бесплатного пилота на 7 дней. После него выбираете формат под вашу нагрузку и бюджет.</p>
-<ul class="rates" data-in>
-<li class="rate" style="--k:0"><div><p class="den"><b>0 ₽</b><small>7 дней</small></p><h3 class="f2">Пилот</h3><ul><li>Аудит: как команда работает с данными</li><li>ИИ-агент для команды на 7 дней</li><li>Черновики писем клиентам и запросов в архивы</li><li>База заказов, имён и документов + методика</li></ul></div><i class="postmark" aria-hidden="true">начать<br>здесь<br>GEN.AI</i></li>
-<li class="rate" style="--k:1"><div><p class="den"><b>25 000 ₽</b><small>за заказ</small></p><h3 class="f0">Первый заказ</h3><ul><li>Один заказ или тупиковая ветка из вашей очереди</li><li>Поиск по 30+ базам с вариантами фамилии и чтением сканов</li><li>Запросы с шифром дела + звонки в архив с записью</li><li>Досье со статусами, таблица без дублей и GEDCOM</li></ul></div></li>
-<li class="rate" style="--k:2"><div><p class="den"><b><i>от</i>75 000 ₽</b><small>за заказ</small></p><h3 class="f0">Под ключ</h3><ul><li>Работаем как внешний ИИ-отдел под брендом агентства</li><li>Глубокий разбор фондов, переписка и звонки по всему кейсу</li><li>Единая сводка находок с шифрами дел и статусами фактов</li><li>Ваш старший генеалог проверяет выводы и ведёт клиента</li></ul></div></li>
+<i class="cloud" style="width:300px;top:180px;animation-duration:110s;animation-delay:-40s" aria-hidden="true"></i><i class="cloud" style="width:220px;top:62%;animation-duration:140s;animation-delay:-100s" aria-hidden="true"></i>
+<div class="pr-head"><div><span class="kick">Только B2B</span><h2>Тарифы</h2></div><p class="lead">Начинаем с бесплатного пилота на 7 дней. После него выбираете формат под вашу нагрузку и бюджет.</p><img class="pr-bird" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"></div>
+<div class="pr-rail">
+<svg class="pr-tw" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 84 1000 4" vector-effect="non-scaling-stroke"/><path d="M0 4Q500 84 1000 4" vector-effect="non-scaling-stroke"/></svg>
+<ul class="pr-tags">
+<li class="tg hot" data-in style="--k:0"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 1</span><span>7 дней</span></p><p class="tg-band"><b>0 ₽</b></p><h3>Пилот</h3><ul class="dia"><li>Аудит: как команда работает с данными</li><li>ИИ-агент для команды на 7 дней</li><li>Черновики писем клиентам и запросов в архивы</li><li>База заказов, имён и документов + методика</li></ul><span class="rub">начать здесь</span></div></div></li>
+<li class="tg" data-in style="--k:1"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 2</span><span>за заказ</span></p><p class="tg-band"><b>25 000 ₽</b></p><h3>Первый заказ</h3><ul class="dia"><li>Один заказ или тупиковая ветка из вашей очереди</li><li>Поиск по 30+ базам с вариантами фамилии и чтением сканов</li><li>Запросы с шифром дела + звонки в архив с записью</li><li>Досье со статусами, таблица без дублей и GEDCOM</li></ul></div></div></li>
+<li class="tg" data-in style="--k:2"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 3</span><span>за заказ</span></p><p class="tg-band"><b><i>от</i>75 000 ₽</b></p><h3>Под ключ</h3><ul class="dia"><li>Работаем как внешний ИИ-отдел под брендом агентства</li><li>Глубокий разбор фондов, переписка и звонки по всему кейсу</li><li>Единая сводка находок с шифрами дел и статусами фактов</li><li>Ваш старший генеалог проверяет выводы и ведёт клиента</li></ul></div></div></li>
+<li class="tg" data-in style="--k:3"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 4</span><span>в месяц</span></p><p class="tg-band"><b><i>от</i>45 000 ₽</b></p><h3>Инструменты и агент</h3><p class="tg-d">Агент помогает команде в поиске: 30+ баз, разбор рукописей, GEDCOM и звонки в архивы.</p><img class="tg-e" src="cut-3.webp" width="504" height="504" alt="" aria-hidden="true"></div></div></li>
+<li class="tg" data-in style="--k:4"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span aria-hidden="true">Бирка № 5</span><span>за внедрение</span></p><p class="tg-band"><b><i>от</i>120 000 ₽</b></p><h3>CRM и система знаний</h3><p class="tg-d">CRM под ваше агентство с поиском по именам, документам и заметкам команды. Обучаем исследователей.</p><img class="tg-e" src="cut-2.webp" width="504" height="504" alt="" aria-hidden="true"></div></div></li>
+<li class="pr-note"><img class="pr-nb" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"><p>Архивные сборы и пошлины оплачиваются отдельно. Объём ветки и формат договора согласуем на созвоне.</p><a class="cta" href="#call">Записаться на созвон</a></li>
 </ul>
-<div class="more"><b>Другие форматы B2B</b><p><span>Инструменты и агент · от 45 000 ₽ в месяц</span>Агент помогает команде в поиске: 30+ баз, разбор рукописей, GEDCOM и звонки в архивы.</p><p><span>CRM и система знаний · от 120 000 ₽ за внедрение</span>CRM под ваше агентство с поиском по именам, документам и заметкам команды. Обучаем исследователей.</p></div>
-<p class="note">Архивные сборы и пошлины оплачиваются отдельно. Объём ветки и формат договора согласуем на созвоне.</p>
+</div>
 </section>
 
 <section class="rvs" id="reviews">
