@@ -323,38 +323,44 @@ footer{color:#fff;background:var(--ink)}
 .sys-dev{grid-column:2;grid-row:1;--pw:clamp(226px,17.4vw,252px);container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) var(--pw);align-items:end;padding:6px 0 34px}
 .lts.l{grid-column:1;grid-row:1}.lts.r{grid-column:3;grid-row:1}
 .lts{list-style:none;display:flex;flex-direction:column;justify-content:space-around;gap:20px;align-self:stretch;position:relative;z-index:1}
-.lt{filter:drop-shadow(5px 5px 0 var(--ink))}
-.lt>div{--c:16px;position:relative;padding:14px 34px 15px 16px;background:var(--ink);font-size:14.5px;line-height:1.35;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
-.lt>div::before{content:"";position:absolute;inset:2px;background:#fdfbf3;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}
-.lts.r .lt>div{padding:14px 16px 15px 34px;clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}.lts.r .lt>div::before{clip-path:polygon(15px 0,100% 0,100% 100%,15px 100%,0 calc(100% - 15px),0 15px)}
+/* callouts are frosted-glass labels over the soft sky */
+.proof{background:radial-gradient(34% 46% at 4% 78%,#ffffffb8,#fff0),radial-gradient(26% 40% at 98% 26%,#ff4a2b38,#ff4a2b00),radial-gradient(40% 46% at 62% 104%,#3b8ed073,#3b8ed000),var(--sky)}
+.lt>div{position:relative;padding:14px 16px 15px;border:1px solid #ffffffd9;border-radius:18px;background:linear-gradient(150deg,#ffffffb3,#ffffff57);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 20px 34px -20px #10243a8c,inset 0 1px 0 #fff;font-size:14.5px;line-height:1.35}
+.lt>div::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,#ffffff99,#fff0 42%);pointer-events:none}
 .lt>div>*{position:relative}.lt b{display:block;margin:8px 0 4px;font:900 22px/1 var(--now)}
-.lt .eye{position:absolute;top:50%;right:9px;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;border:2px solid var(--ink);background:var(--sky)}.lts.r .lt .eye{right:auto;left:9px}
+.lt .eye{position:absolute;top:50%;right:10px;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;border:2px solid #10243ab3;background:#fff}.lts.r .lt .eye{right:auto;left:10px}.lts.l .lt>div{padding-right:28px}.lts.r .lt>div{padding-left:28px}
 .pin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font:900 19px/1 var(--now);font-style:normal}
 .sys-dev .pin{position:absolute;z-index:3;width:26px;height:26px;font-size:17px}
-.ties{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
-/* laptop: aluminium lid with a thin black bezel and camera, hinge, base with the opening notch */
-.lap{position:relative;z-index:1;grid-area:1/1;margin-right:calc((100cqw - var(--pw))*-.0707 - 12px);min-width:0;container-type:inline-size;filter:drop-shadow(0 22px 18px #10243a3d)}
-.lap-lid{position:relative;margin:0 5.2%;padding:2.3cqw 1.45cqw 2.1cqw;border-radius:2.3cqw 2.3cqw .7cqw .7cqw;background:linear-gradient(#181b1f,#08090b);box-shadow:inset 0 0 0 1px #3b4249,0 0 0 2px #c3cad1,0 0 0 3px #858f99}
-.lap-lid::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;background:linear-gradient(114deg,#ffffff24,#ffffff08 34%,#fff0 46%);pointer-events:none}
-.lap-cam{position:absolute;left:50%;top:.8cqw;width:max(5px,.75cqw);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 38% 38%,#4b6a86,#0c141d 62%);box-shadow:0 0 0 1px #20272e}
-.lap-base{position:relative;height:clamp(11px,2.2cqw,19px);background:linear-gradient(#f5f7f9,#d9dee3 28%,#aeb7bf 72%,#8d97a0);border-radius:2px 2px 50% 50%/2px 2px 100% 100%;box-shadow:inset 0 1px 0 #fff}
-.lap-base::before{content:"";position:absolute;left:5.2%;right:5.2%;top:-3px;height:3px;background:linear-gradient(#69727a,#1d2125)}
-.lap-base i{position:absolute;left:50%;top:0;width:13%;height:40%;translate:-50% 0;border-radius:0 0 1.2cqw 1.2cqw;background:linear-gradient(#97a0a8,#c6cdd3);box-shadow:inset 0 1px 2px #0003}
-/* the CRM on the laptop screen */
-.cw{position:relative;min-width:0;overflow:hidden;border-radius:.5cqw;background:var(--pale)}
-.cw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--ink);color:#fff}.cw-top .wordmark{font-size:clamp(16px,1.4vw,20px);color:var(--sky)}
-.cw-ex{padding:4px 8px;border:1px dashed #8fd3ff88;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;color:#ffffffc0;white-space:nowrap}
-.cw-q{display:flex;align-items:center;gap:10px;margin:10px 14px 4px;padding:6px 12px 6px 8px;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:15px;color:#10243aa8}.cw-q svg{flex:none;width:19px;height:19px;color:var(--ink)}.cw-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ties{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4;fill:none;stroke:#10243acc;stroke-width:1.5;stroke-dasharray:5 4}
+/* laptop: aluminium lid edge, thin black bezel, notch with camera, glass glare, hinge, base with the opening notch, soft floor shadow */
+.lap{position:relative;z-index:1;grid-area:1/1;margin-right:calc((100cqw - var(--pw))*-.0707 - 12px);padding-bottom:2.6cqw;min-width:0;container-type:inline-size}
+.lap::after{content:"";position:absolute;z-index:-1;left:1%;right:1%;bottom:0;height:5cqw;background:radial-gradient(50% 50% at 50% 26%,#10243a66,#10243a00 74%)}
+.lap-lid{position:relative;margin:0 5.2%;padding:1.15cqw 1.15cqw 1.7cqw;border-radius:2.5cqw 2.5cqw .9cqw .9cqw;background:linear-gradient(#1b1e22,#0a0b0d);box-shadow:inset 0 0 0 1px #343a41,0 0 0 .42cqw #cdd3d8,0 0 0 calc(.42cqw + 1px) #8a939c}
+.lap-lid::after{content:"";position:absolute;inset:1.15cqw 1.15cqw 1.7cqw;z-index:6;border-radius:1.2cqw 1.2cqw .3cqw .3cqw;background:linear-gradient(112deg,#ffffff38,#ffffff0d 30%,#fff0 44%);pointer-events:none}
+.lap-scr{position:relative;overflow:hidden;padding:0 clamp(6px,1.6cqw,16px) clamp(6px,1.6cqw,16px);border-radius:1.2cqw 1.2cqw .3cqw .3cqw;background:radial-gradient(60% 70% at 6% 0%,#ff6a4e99,#ff6a4e00 62%),radial-gradient(55% 75% at 100% 100%,#2f7fd6b3,#2f7fd600 62%),radial-gradient(45% 60% at 78% 6%,#8fd3ff,#8fd3ff00 70%),linear-gradient(140deg,#ffd9cf,#e8f7ff 46%,#a3d4f5)}
+.lap-cam{position:absolute;z-index:5;left:50%;top:0;width:10.5%;height:clamp(9px,2.3cqw,20px);translate:-50% 0;border-radius:0 0 1cqw 1cqw;background:#0a0b0d}
+.lap-cam::after{content:"";position:absolute;left:50%;top:50%;width:max(4px,.7cqw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 38% 38%,#4f7392,#0c141d 62%)}
+.lap-mb{display:flex;align-items:center;gap:clamp(8px,1.8cqw,18px);height:clamp(9px,2.3cqw,20px);margin:0 calc(clamp(6px,1.6cqw,16px)*-1) clamp(6px,1.5cqw,14px);padding:0 clamp(6px,1.6cqw,16px);background:#ffffff59;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 11px/1 "Sofia Sans",sans-serif;color:#10243ad9}.lap-mb i{margin-left:auto;font-style:normal}
+.lap-base{position:relative;height:clamp(10px,2.1cqw,18px);background:linear-gradient(#fbfcfd,#e3e7ea 22%,#c5ccd2 55%,#929ba3 90%,#737c84);border-radius:3px 3px 45% 45%/3px 3px 100% 100%;box-shadow:inset 0 1px 0 #fff}
+.lap-base::before{content:"";position:absolute;left:5.2%;right:5.2%;top:-3px;height:3px;border-radius:0 0 2px 2px;background:linear-gradient(#6b747c,#1d2125)}
+.lap-base i{position:absolute;left:50%;top:0;width:13%;height:42%;translate:-50% 0;border-radius:0 0 1.2cqw 1.2cqw;background:linear-gradient(#9aa3ab,#cad1d7);box-shadow:inset 0 1px 2px #0003}
+/* the CRM: a frosted-glass window over the wallpaper, glass cards */
+.cw{position:relative;min-width:0;overflow:hidden;border:1px solid #ffffffd9;border-radius:clamp(6px,1cqw,11px);background:#ffffff94;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 1.6cqw 3cqw -1cqw #10243a66,0 0 0 .5px #10243a2e;color:var(--ink)}
+.cw-top{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#ffffff73;border-bottom:1px solid #10243a1a}
+.cw-tl{flex:none;width:10px;height:10px;margin-right:30px;border-radius:50%;background:#ff5f57;box-shadow:15px 0 0 #febc2e,30px 0 0 #28c840}
+.cw-top .wordmark{font-size:clamp(15px,1.3vw,18px)}
+.cw-ex{margin-left:auto;padding:3px 9px;border:1px solid #10243a33;border-radius:99px;background:#ffffff99;font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em;color:#10243acc;white-space:nowrap}
+.cw-q{display:flex;align-items:center;gap:9px;margin:10px 12px 4px;padding:5px 12px 5px 6px;background:#ffffffc7;border:1px solid #10243a24;border-radius:10px;box-shadow:inset 0 1px 2px #10243a14;font-size:15px;color:#10243aa8}.cw-q svg{flex:none;width:18px;height:18px;color:var(--ink)}.cw-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cw-q span::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--ink);animation:caret 1s step-end infinite}@keyframes caret{50%{opacity:0}}
 .sys-dev .cw-q .pin,.sys-dev .cw-sts .pin{position:relative;flex:none}
-.cw-b{position:relative;padding:10px 14px 12px}
+.cw-b{position:relative;padding:10px 12px 12px}
 .cw-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cw-col{display:grid;align-content:start;gap:8px;min-width:0}
-.cw-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding-bottom:6px;border-bottom:2px solid var(--ink);font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em}.cw-h i{font-style:normal;padding:2px 5px;background:var(--ink);color:#fff}
-.cc{position:relative;display:grid;gap:5px;padding:8px 8px 9px;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.cc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sky)}
-.cc>b{margin-top:3px;font:900 19px/1 var(--now)}.cc small{font:700 10.5px/1.25 var(--type);color:#10243acc}.cc .cm{padding-top:5px;border-top:1px dashed #10243a55;font-size:10px;text-transform:uppercase;letter-spacing:.03em}.cc-st{display:none}
-.cc.on{outline:3px solid var(--red);outline-offset:2px}.cc.on::before{background:var(--red)}
-.chs{display:flex;flex-wrap:wrap;gap:4px}.ch{padding:3px 6px 4px;border:2px solid var(--ink);font:900 13px/1 var(--now);font-style:normal;letter-spacing:.02em}.ch.ok{color:#c42c10;border:3px double #c42c10}.ch.may{border-style:dashed}.ch.told{border-radius:8px 8px 8px 0}.ch.guess{border-style:dotted;border-radius:999px;padding-inline:8px}
-.cw-sts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding:6px 10px 6px 6px;background:#fff;border:2px dashed var(--ink);font:900 14px/1 var(--now)}.cw-sts>span{margin-right:4px;font:700 10.5px/1 var(--type);text-transform:uppercase;letter-spacing:.06em}
+.cw-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 2px 4px;font:700 10.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em}.cw-h i{font-style:normal;padding:2px 6px;border-radius:99px;background:#10243a1a}
+.cc{position:relative;display:grid;gap:5px;padding:9px 9px 9px 11px;background:#ffffffd1;border:1px solid #fff;border-radius:10px;box-shadow:0 6px 14px -8px #10243a73,0 0 0 .5px #10243a24}.cc::before{content:"";position:absolute;left:0;top:11px;width:3px;height:15px;border-radius:0 3px 3px 0;background:#3b8ed0}
+.cc>b{margin-top:1px;font:900 19px/1 var(--now)}.cc small{font:700 10.5px/1.25 var(--type);color:#10243acc}.cc .cm{padding-top:5px;border-top:1px dashed #10243a40;font-size:10px;text-transform:uppercase;letter-spacing:.03em}.cc-st{display:none}
+.cc.on{box-shadow:0 0 0 2px var(--red),0 8px 18px -8px #ff4a2b99}.cc.on::before{background:var(--red)}
+.chs{display:flex;flex-wrap:wrap;gap:4px}.ch{padding:3px 6px 4px;border:1.5px solid var(--ink);background:#fff;font:900 13px/1 var(--now);font-style:normal;letter-spacing:.02em}.ch.ok{color:#c42c10;border:3px double #c42c10}.ch.may{border-style:dashed}.ch.told{border-radius:8px 8px 8px 0}.ch.guess{border-style:dotted;border-radius:999px;padding-inline:8px}
+.cw-sts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding:5px 10px 5px 5px;border:1px solid #ffffffe6;border-radius:10px;background:#ffffff99;font:900 14px/1 var(--now)}.cw-sts>span{margin-right:4px;font:700 10.5px/1 var(--type);text-transform:uppercase;letter-spacing:.06em}
 /* the phone: titanium band, side keys, black bezel, Dynamic Island, Telegram chat with the team bot */
 .ph{position:relative;z-index:2;grid-area:1/2;align-self:end;width:var(--pw);margin:0 0 -34px}
 .ph-f{position:relative;padding:3px;border-radius:calc(var(--pw)*.2);background:linear-gradient(140deg,#eef1f4,#a5afb9 15%,#eceff2 33%,#7d8792 57%,#d6dce1 79%,#929ca6);box-shadow:inset 0 0 1px 1px #ffffff8c,0 34px 46px -24px #10243aa8,0 12px 20px -12px #10243a8c}
@@ -388,23 +394,22 @@ footer{color:#fff;background:var(--ink)}
 .js .sys .bb,.js .sys .ph-day{opacity:0}.sys.in .bb,.sys.in .ph-day{opacity:1;transition:opacity .35s calc(.9s + var(--k)*.45s)}
 .js .sys .pin{opacity:0}.sys.in .pin{animation:thump .45s calc(2.6s + var(--p)*.2s) cubic-bezier(.2,1.2,.4,1) both}
 .js .ties{opacity:0}.sys.in .ties{opacity:1;transition:opacity .6s 3.4s}
-@media(max-width:1279px){.sys{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:26px}.sys-dev{grid-column:1/-1;grid-row:auto;width:min(100%,920px);justify-self:center;--pw:clamp(236px,26vw,250px)}.lts{display:contents}.lt{order:var(--n)}.lt>div{padding:12px 30px 13px 14px}.lt b{font-size:20px}
-.lts.r .lt>div{padding:12px 30px 13px 14px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}.lts.r .lt>div::before{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}.lts.r .lt .eye{left:auto;right:9px}.ties{display:none}}
+@media(max-width:1279px){.sys{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:26px}.sys-dev{grid-column:1/-1;grid-row:auto;width:min(100%,920px);justify-self:center;--pw:clamp(236px,26vw,250px)}.lts{display:contents}.lt{order:var(--n)}.lt>div,.lts.l .lt>div,.lts.r .lt>div{padding:12px 16px 13px}.lt .eye{display:none}.lt b{font-size:20px}.ties{display:none}}
 @media(max-width:1100px){.sys-top{grid-template-columns:1fr}}
 @media(max-width:900px){.sys{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.cw-ex{display:none}}
 /* phone: the laptop shows a simplified list view of the same board, the phone stands below it, the four tags become a tight numbered list */
 @media(max-width:700px){.sys{grid-template-columns:minmax(0,1fr);row-gap:0}
 .sys-dev{grid-template-columns:minmax(0,1fr);--pw:min(250px,100%);padding:0;margin-bottom:22px}.lap{margin:0}.ph{grid-area:2/1;justify-self:center;margin:-8px 0 0}
-.cw-top{padding:6px 9px}.cw-top .wordmark{font-size:14px}.cw-ex{display:block;padding:2px 5px;font-size:10px;letter-spacing:.04em}
-.cw-q{margin:7px 8px 2px;padding:3px 8px 3px 4px;gap:6px;font-size:13px;box-shadow:2px 2px 0 var(--ink);border-width:1.5px}.cw-q svg{width:15px;height:15px}.cw-q span::after{display:none}
+.lap-mb>*{display:none}.cw-top{gap:6px;padding:5px 8px}.cw-tl{width:7px;height:7px;margin-right:16px;box-shadow:10px 0 0 #febc2e,20px 0 0 #28c840}.cw-top .wordmark{font-size:13px}.cw-ex{display:block;padding:2px 6px;font-size:10px;letter-spacing:.03em}
+.cw-q{margin:6px 7px 2px;padding:3px 8px 3px 4px;gap:6px;font-size:13px}.cw-q svg{width:15px;height:15px}.cw-q span::after{display:none}
 .cw-b{padding:4px 8px 7px}.cw-cols{display:block}.cw-col{display:contents}.cw-h,.cc-x,.cc small{display:none}
-.cc{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 8px;padding:4px 2px 4px 9px;background:none;border:0;border-bottom:1px solid #10243a26;box-shadow:none}
-.cc::before{right:auto;top:4px;bottom:4px;width:3px;height:auto}.cc>b{margin:0;font-size:15px}.cc.on{outline:0;background:#8fd3ff55}
+.cc{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 8px;padding:4px 4px 4px 10px;margin-bottom:3px;border-radius:7px;box-shadow:0 3px 8px -5px #10243a66}
+.cc::before{top:6px;bottom:6px;height:auto}.cc.on{box-shadow:0 0 0 1.5px var(--red)}.cc>b{margin:0;font-size:15px}.cc.on{outline:0;background:#8fd3ff55}
 .cc-st{display:block;font:700 10px/1 var(--type);font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:#10243ab3}
 .ch{padding:2px 5px 3px;font-size:12px}.ch.ok{border-width:3px}.ch.guess{padding-inline:6px}
-.cw-sts{margin-top:6px;padding:3px 4px;gap:4px;font-size:0;border-width:1.5px}.cw-sts>span{display:none}.cw-sts .ch{font-size:11px;padding:2px 4px}
-.lt{filter:none}.lt>div,.lts.r .lt>div{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;padding:10px 0 11px;clip-path:none;background:none;font-size:15px;border-top:1px solid #10243a40}.lts.r .lt:first-child>div{border:0}
-.lt>div::before,.lt .eye{display:none}.lt .pin{grid-row:span 2}.lt b{margin:2px 0 3px;font-size:20px}}
+.cw-sts{margin-top:4px;padding:3px 4px;gap:4px;font-size:0}.cw-sts>span{display:none}.cw-sts .ch{font-size:11px;padding:2px 4px}
+.lts{gap:0}.lt+.lt,.lts.l .lt:first-child{margin-top:8px}.lt>div,.lts.l .lt>div,.lts.r .lt>div{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;padding:10px 14px 11px 12px;border-radius:14px;font-size:15px}
+.lt .pin{grid-row:span 2}.lt b{margin:2px 0 3px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.js .sys .cc,.js .sys .bb,.js .sys .ph-day,.js .sys .pin,.js .ties{opacity:1;translate:none}}
 
 /* faq: a postcard to Telegram fills the left column */
@@ -556,9 +561,10 @@ footer{color:#fff;background:var(--ink)}
 </ul>
 <div class="sys-dev">
 <div class="lap" role="img" aria-label="Пример интерфейса CRM на ноутбуке: поиск по фамилии, приходу и шифру дела, доска заказов по этапам от нового заказа до сдачи, статусы фактов. Имена вымышлены.">
-<div class="lap-lid"><i class="lap-cam"></i>
+<div class="lap-lid"><div class="lap-scr"><i class="lap-cam"></i>
+<p class="lap-mb" aria-hidden="true"><b>GEN.AI CRM</b><span>Заказы</span><span>Вид</span><i>Ср 9:41</i></p>
 <div class="cw">
-<div class="cw-top"><span class="wordmark"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI · CRM агентства</span><span class="cw-ex">пример интерфейса</span></div>
+<div class="cw-top"><i class="cw-tl"></i><span class="wordmark"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI · CRM агентства</span><span class="cw-ex">пример интерфейса</span></div>
 <p class="cw-q"><em class="pin" id="pn3" style="--p:0">3</em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Поиск по фамилии, приходу, шифру дела</span></p>
 <div class="cw-b"><div class="cw-cols">
 <div class="cw-col"><p class="cw-h">Новый<i>2</i></p><div class="cc" style="--k:0"><b>Голубевы</b><small>с. Липовка · 1850–1917</small><span class="chs"><em class="ch told">Рассказ</em></span><small class="cm">анкета семьи</small><i class="cc-st">новый</i></div><div class="cc cc-x" style="--k:1"><b>Сорокины</b><small>д. Ключи · XIX век</small><span class="chs"><em class="ch guess">Гипотеза</em></span><i class="cc-st">новый</i></div></div>
@@ -569,7 +575,7 @@ footer{color:#fff;background:var(--ink)}
 </div>
 <p class="cw-sts"><em class="pin" id="pn4" style="--p:1">4</em><span>Статусы фактов:</span><em class="ch told">Рассказ</em>→<em class="ch guess">Гипотеза</em>→<em class="ch may">Вероятно</em>→<em class="ch ok">Доказано</em></p></div>
 </div>
-</div>
+</div></div>
 <div class="lap-base"><i></i></div>
 </div>
 <figure class="ph" role="img" aria-label="Пример интерфейса в Telegram: исследователь пишет боту «Агент GEN.AI», где искать Ворониных после 1884 года, бот советует метрические книги соседнего прихода, ф. 160, оп. 7; исследователь присылает скан, бот отмечает совпадение прихода и лет статусом «Вероятно». Имена вымышлены.">
