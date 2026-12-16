@@ -217,24 +217,8 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .pilot{position:absolute;right:clamp(14px,2vw,30px);top:-30px;font:900 clamp(24px,2.2vw,34px)/1 var(--now);color:#c42c10;padding:6px 16px 8px;border:6px double;rotate:-7deg;background:#ffffffd9}
 .js .pilot{opacity:0}.wp.in .pilot{animation:thump .42s 3.4s cubic-bezier(.2,1.2,.4,1) both}
 
-/* reviews: engraved stamps on glass cards (Offrys pattern, site colours) */
-.rvs{color:#fff;background:radial-gradient(circle at 15% 20%,#ff4a2b66 0,#ff4a2b00 30%),radial-gradient(circle at 85% 75%,#8fd3ff80 0,#8fd3ff00 38%),linear-gradient(#10243ae6,#10243ae6),url(cab-wall.webp) center/cover,var(--ink)}
-.rvs .kick{background:var(--sky)}
-.rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-top:58px;margin-top:10px}
-.rv{position:relative;margin:0;padding:70px 26px 26px;background:linear-gradient(170deg,#8fd3ff33,#ffffff0d 50%,#ffffff14);border:1px solid #ffffff30;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 #ffffff40,0 30px 60px -36px #8fd3ff}
-.rv::before{content:"";position:absolute;inset:0 20% auto;height:2px;background:linear-gradient(90deg,#0000,var(--red),#0000)}
-.rv-st{position:absolute;top:-50px;left:24px;width:104px;padding:7px;background:#fff;rotate:-5deg;--t:radial-gradient(circle,#0000 3px,#000 3.5px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat;filter:drop-shadow(0 10px 14px #0008)}
-.rv-st img{aspect-ratio:1;object-fit:cover;background:var(--pale);mix-blend-mode:multiply;outline:1.5px solid var(--ink);outline-offset:-1px}
-.rv:nth-child(2) .rv-st{rotate:4deg}.rv:nth-child(3) .rv-st{rotate:-2deg}
-.rv-ph{position:absolute;top:16px;right:16px;padding:4px 12px;border:1px solid #ffb3a3;background:#ff4a2b2e;color:#ffd9cf;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.1em}
-.rv figcaption b{display:block;font:900 22px/1.05 var(--now);letter-spacing:.01em}.rv figcaption small{display:block;margin-top:3px;font-size:14px;color:var(--sky)}
-.rv blockquote{margin:16px 0 0}.rv blockquote p{font-size:18px;line-height:1.45;font-weight:600;text-wrap:pretty}.rv blockquote p::before{content:"«";color:var(--red);font:900 30px/0 var(--now);margin-right:2px}.rv blockquote p::after{content:"»";color:var(--red);font:900 30px/0 var(--now);margin-left:2px}
-.rv-note{margin-top:26px;font-size:15px;color:var(--sky)}.rv-note a{font-weight:700;color:#fff}
-@media(min-width:901px){.rv:nth-child(2){translate:0 30px}.rv-grid+.rv-note{margin-top:52px}}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s var(--out);transition-delay:calc(var(--k)*.12s)}.js .rv-grid.in .rv{opacity:1;transform:none}
-@media(max-width:900px){.uc-head{grid-template-columns:1fr}
-.rv-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,340px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:58px var(--pad) 8px;scrollbar-width:none}.rv-grid::-webkit-scrollbar{display:none}.rv{scroll-snap-align:center}}
-@media(max-width:600px){.pilot{top:-24px}.board{padding:8px}.rv blockquote p{font-size:16.5px}}
+@media(max-width:900px){.uc-head{grid-template-columns:1fr}}
+@media(max-width:600px){.pilot{top:-24px}}
 
 /* agency framing */
 .for{margin:0 0 8px!important;font:700 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.14em;color:#c42c10}
@@ -350,9 +334,8 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .ask-st{position:absolute;top:22px;right:18px;width:94px;rotate:5deg;background:var(--sky);padding:6px;--t:radial-gradient(circle,#0000 3px,#000 3.6px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat;transition:rotate .4s var(--out)}.ask-st img{aspect-ratio:1;object-fit:cover;background:#fff;mix-blend-mode:multiply;border:1.5px solid var(--ink)}.ask:hover .ask-st{rotate:-3deg}
 .ask-pm{position:absolute;right:52px;bottom:12px;width:96px;color:var(--ink);opacity:.6;rotate:-12deg;pointer-events:none}
 .js .ask-pm{opacity:0}.faq-side.in .ask-pm{animation:thumpm .45s .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes thumpm{0%{opacity:0;transform:scale(2.6)}55%{opacity:.6;transform:scale(.93)}100%{opacity:.6;transform:none}}
-.rv-lead{color:#ffffffd0}
 @media(max-width:600px){.ask{padding:20px 106px 20px 18px}.ask-st{width:78px;right:14px}.ask-pm{right:20px;width:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .pilot,.js .rv,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li{opacity:1;rotate:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.arch{--p:1!important}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .ask-pm{opacity:.6}.js .pilot,.js .wp-give .wp-dr,.js .wp-get .wp-dr,.js .wp-ai .wp-dr{translate:none;opacity:1;transform:none;scale:1}*,*::before,*::after{animation:none!important;transition:none!important}.js .st,.js .tag,.js .letter li{opacity:1;rotate:none}.js .letter li:nth-child(even){rotate:none}.js .st{rotate:var(--r)}.js .tag{rotate:var(--r)}.arch{--p:1!important}.js .tree path{stroke-dashoffset:0}.fly{transform:translate(40cqw,0)}.far{transform:translate(70cqw,0) scaleX(-1)}.c1{left:4%}.c2{left:60%}.c3{left:80%}}
 </style>
 </head>
 <body>
@@ -559,16 +542,6 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 <li class="pr-note"><img class="pr-nb" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"><p>Архивные сборы и пошлины оплачиваются отдельно. Объём ветки и формат договора согласуем на созвоне.</p><a class="cta" href="#call">Записаться на созвон</a></li>
 </ul>
 </div>
-</section>
-
-<section class="rvs" id="reviews">
-<span class="kick">Примеры</span><h2>Что это меняет для агентства</h2><p class="lead rv-lead">Три типовых сценария, написаны командой GEN.AI. Настоящие отзывы агентств появятся после пилотов.</p>
-<div class="rv-grid" data-in>
-<figure class="rv" style="--k:0"><span class="rv-st"><img src="cut-3.webp" alt=""></span><span class="rv-ph">пример · под ключ</span><figcaption><b>Руководитель агентства</b><small>очередь заказов на несколько месяцев</small></figcaption><blockquote><p>Запросы с шифрами дел, звонки в архивы и первичную сводку забрал GEN.AI. Старшие генеалоги теперь проверяют находки и ведут клиентов, а не тратят дни на переписку — очередь заказов перестала расти.</p></blockquote></figure>
-<figure class="rv" style="--k:1"><span class="rv-st"><img src="cut-1.webp" alt=""></span><span class="rv-ph">пример · первый заказ</span><figcaption><b>Генеалог-основатель</b><small>частная практика, один специалист</small></figcaption><blockquote><p>Работаю одна, и раньше застревала на разночтениях фамилий в старой орфографии. GEN.AI прогнал ветку по оцифрованным фондам, разобрал рукописные метрики и отдал таблицу без дублей и GEDCOM.</p></blockquote></figure>
-<figure class="rv" style="--k:2"><span class="rv-st"><img src="cut-2.webp" alt=""></span><span class="rv-ph">пример · инструменты</span><figcaption><b>Архивный исследователь</b><small>корни в Беларуси и Латвии</small></figcaption><blockquote><p>Самое ценное для нас — прозрачность: у каждого факта сразу видно статус и шифр дела, а по звонку в архив приходят аудио и расшифровка. Источники из НИАБ, Raduraksti и госархивов лежат в одном досье.</p></blockquote></figure>
-</div>
-<p class="rv-note">Хотите проверить на своём заказе? <a href="#call">Запишитесь на 30-минутный разбор кейса →</a></p>
 </section>
 
 <section class="faq" id="faq">
