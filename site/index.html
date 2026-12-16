@@ -190,14 +190,34 @@ html:not(.js) .cl-wall{display:none}
 @media(max-width:1100px){.call{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "w" "s";grid-template-rows:none}.cl-t,.sumt{max-width:620px}.cl-wall{max-width:760px}}
 @media(max-width:600px){.cw5{gap:5px;padding:6px;box-shadow:8px 8px 0 #10243a55}.dh{padding:6px 0 5px;font-size:16px}.dh small{font-size:9px}.sl{min-height:48px}.sl span{top:9%;height:40%;font-size:min(15px,22cqw);letter-spacing:0}.sl[aria-pressed=true]{translate:-3px -4px;box-shadow:4px 5px 0 #000c}.sl[aria-pressed=true]::after{display:none}.cl-need li{gap:8px;padding:6px 8px;font-size:13.5px}.sumt-h{padding-right:0;margin-top:14px}}
 
-/* footer: Offrys layout, airmail colours, halftone wordmark that scatters under the pointer */
-footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--paper) 0 36px,var(--sky) 0 54px,var(--paper) 0 72px) border-box}
-.ft{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:26px 4vw;padding:clamp(34px,3.6vw,54px) var(--pad) 0}
-.ft .wordmark{font-size:34px;color:var(--sky)}.ft p{font-size:15.5px;color:#ffffffcc;max-width:36ch;margin:12px 0 18px}.ft .cta{background:var(--red);color:var(--ink)}.ft .cta:hover{background:#fff}
-.ft nav{display:grid;align-content:start}.ft b,.fb{font:700 12px/1.75 var(--type);text-transform:uppercase;letter-spacing:.14em}.ft b{color:var(--sky);opacity:.8;margin-bottom:6px}
-.ft nav a{font:700 13px/1.2 var(--type);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;min-height:34px;display:flex;align-items:center;width:fit-content;opacity:.86;background:linear-gradient(currentColor,currentColor) 0 78%/0 1px no-repeat;transition:opacity .25s,background-size .35s var(--out)}.ft nav a:hover{opacity:1;background-size:100% 1px}
-.fb{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin:clamp(22px,2.6vw,34px) var(--pad) 0;padding-top:10px;border-top:1px solid #8fd3ff33;color:#ffffffa8}.fb a{min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:none}
-.hwf{position:relative;height:clamp(150px,22vw,330px);overflow:hidden;isolation:isolate;background:var(--ink)}.hwf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* footer: engraved village band, then the back of the airmail envelope (flap, wax seal, address lines, stamp) */
+footer{color:#fff;background:var(--ink)}
+.f-pan{position:relative;height:clamp(150px,21vw,310px);overflow:hidden;background:var(--sky);border-bottom:3px solid var(--ink);container-type:inline-size;isolation:isolate}
+.f-vil{position:absolute;right:0;bottom:-3px;width:max(76%,560px);height:auto;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,#0000,#000 16%);mask:linear-gradient(90deg,#0000,#000 16%)}
+.f-pan .cloud{mix-blend-mode:multiply;opacity:.9}
+.f-pig{left:clamp(24px,13%,220px);top:16%;width:clamp(64px,8vw,124px);z-index:2;rotate:-6deg;mix-blend-mode:multiply}
+.f-tag{position:absolute;left:var(--pad);bottom:clamp(14px,2vw,28px);z-index:2;padding:5px 10px;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:700 12px/1.2 var(--type);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);rotate:-2deg}
+.f-env{position:relative;border-top:12px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--paper) 0 36px,var(--sky) 0 54px,var(--paper) 0 72px) border-box;--fh:clamp(150px,12vw,176px);--sz:150px}
+.f-flap{position:absolute;left:0;top:0;width:100%;height:var(--fh);pointer-events:none}.f-flap path{fill:#0c1e31;stroke:#8fd3ff;stroke-opacity:.24;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.f-seal{position:absolute;left:50%;top:var(--fh);z-index:1;width:var(--sz);aspect-ratio:1;translate:-50% -50%;display:grid;place-content:center;justify-items:center;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ff7a5e,var(--red) 45%,#c42c10);box-shadow:0 0 0 6px #c42c10,0 0 0 8px var(--ink),6px 8px 0 8px #0006;color:var(--ink);text-align:center}
+.f-seal .symbol{width:calc(var(--sz)*.37);height:calc(var(--sz)*.37)}.f-seal b{font:900 calc(var(--sz)*.15)/1 var(--now)}.f-seal small{margin-top:3px;font:700 9.5px/1.2 var(--type);letter-spacing:.14em;text-transform:uppercase}
+.ft{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 190px repeat(2,minmax(0,1fr));gap:26px 36px;padding:clamp(34px,3vw,44px) var(--pad) 0}
+.ft .wordmark{font-size:34px;color:var(--sky)}.ft p{font-size:15.5px;color:#ffffffcc;max-width:36ch;margin:12px 0 18px}.ft .cta{background:var(--red);color:var(--ink);white-space:nowrap}.ft .cta:hover{background:#fff}
+.ft nav{display:grid;align-content:start}.ft nav:nth-of-type(2){grid-column:4}
+.ft b,.fb{font:700 12px/1.75 var(--type);text-transform:uppercase;letter-spacing:.14em}.ft b{color:var(--sky);margin-bottom:6px}
+.ft nav a{display:flex;align-items:center;min-height:34px;border-bottom:1px dashed #8fd3ff44;font:700 12.5px/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:#ffffffe0;transition:color .2s,border-color .2s}.ft nav a:hover{color:var(--sky);border-bottom-color:var(--sky)}
+.f-low{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);align-items:end;gap:0 24px;padding:6px var(--pad) 0}
+.f-ret{justify-self:start;margin-bottom:22px;font:400 clamp(21px,1.9vw,27px)/1.2 var(--hand);color:#ffffffb8;rotate:-3deg;text-decoration:none}.f-ret:hover{color:#fff}
+.f-st{position:relative;justify-self:end;display:flex;align-items:center;margin-bottom:14px}
+.f-pm{width:clamp(110px,10vw,150px);margin-right:-26px;color:var(--sky);opacity:.6;rotate:-10deg;z-index:1}
+.f-stamp{width:clamp(84px,7.6vw,108px);padding:7px 7px 6px;background:var(--sky);rotate:6deg;--t:radial-gradient(circle,#0000 3px,#000 3.6px);mask:var(--t) -6px -6px/12px 12px,linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat}.f-stamp img{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}.f-stamp b{display:block;margin-top:3px;font:900 13px/1 var(--now);color:var(--ink);text-align:center;white-space:nowrap}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;margin:0 var(--pad);padding-top:4px;border-top:1px solid #8fd3ff33;color:#ffffffa8}.fb a{min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:none}
+.hwf{position:relative;height:clamp(110px,11vw,170px);overflow:hidden;isolation:isolate;background:var(--ink)}.hwf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:1279px){.f-env{--fh:118px;--sz:104px}.f-seal small{display:none}
+.ft{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}.ft nav:nth-of-type(2){grid-column:auto}.f-brand{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:start}.f-brand>*{grid-column:1}.f-brand .cta{grid-column:3;grid-row:1/3;justify-self:end;margin-top:6px}.f-brand p{margin-bottom:6px}
+.f-low{grid-template-columns:minmax(0,1fr) auto;padding-top:14px}.hwf{grid-column:1;grid-row:1}.f-ret{grid-column:1;grid-row:2;margin-bottom:16px}.f-st{grid-column:2;grid-row:1/3}}
+@media(max-width:600px){.f-env{--fh:88px;--sz:84px}.f-seal b{font-size:13px}.f-brand{display:block;padding-top:52px}.f-brand .cta{margin-top:0}.ft{grid-template-columns:1fr 1fr;gap:22px 18px}.ft nav:nth-of-type(2){grid-column:1/-1;grid-row:3}.ft nav a{font-size:12px;letter-spacing:.04em}
+.f-tag{font-size:10.5px}.hwf{grid-column:1/-1}.f-ret{grid-row:2}.f-st{grid-row:2}.f-ret{font-size:20px}.f-pm{width:92px}.f-stamp{width:76px}.fb{flex-direction:column;align-items:flex-start;gap:0}}
 
 /* use case: a case file */
 .usecase{background:var(--paper)}
@@ -288,13 +308,13 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 .proof>.lead{margin-top:12px}
 @media(max-width:900px){.yours{grid-template-columns:1fr}.yours ul{grid-template-columns:1fr}}
 @media(max-width:600px){.order{left:auto;right:var(--pad);font-size:10.5px}.address p.deal{margin-bottom:14px}.stamp b{font-size:10.5px}}
-@media(max-width:1100px){.ft{grid-template-columns:1fr 1fr}}
+
 @media(max-width:900px){.bar nav{display:none}.scene{grid-template-columns:1fr;min-height:0}.address{margin:4px var(--pad) 20px}.pic{margin-top:-4%}.village{-webkit-mask:none;mask:none}
 .letter{grid-template-columns:1fr;filter:none;gap:0}.letter li,.letter li:nth-child(even){display:grid;grid-template-columns:min(30%,150px) 1fr;grid-template-rows:auto 1fr;column-gap:16px;transform:none;border:0;border-bottom:1px solid #10243a40;transform-origin:top}.letter li>*,.letter li:nth-child(even)>*{transform:none}.letter img{grid-row:span 2}.letter h3{min-height:0;margin:10px 0 4px}.js .letter li,.js .letter li:nth-child(even){rotate:x -80deg}.js .letter.in li,.js .letter.in li:nth-child(even){rotate:x 0deg}
 .album{grid-template-columns:1fr}
 .tree{margin-top:10px}}
 @media(max-width:600px){body{font-size:16px}.bar .wordmark{font-size:26px}.bar .cta{font-size:14px;padding:6px 12px}.address{border-width:10px;padding:14px}.address h1{font-size:clamp(40px,13vw,58px)}.years{justify-content:space-between}.years button{min-width:44px;padding:0 2px}
-.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.postm{display:none}.fb{flex-direction:column}}
+.facts div{grid-template-columns:1fr}.tag{justify-self:start}.st{width:25%;font-size:16px}.gap{width:23%}.st i{padding:5px}.from .f3,.scan .f3{filter:none}.postm{display:none}}
 /* system: the CRM as the desktop view, the team agent in Telegram on the phone, luggage tags tied by strings */
 .proof .kick{margin-bottom:12px}.sys{--p:0}
 .sys-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:16px 40px;align-items:end}.sys-top .lead{margin:0}
@@ -588,14 +608,23 @@ footer{color:#fff;border-top:12px solid transparent;background:linear-gradient(v
 </main>
 
 <footer>
+<div class="f-pan" aria-hidden="true"><i class="cloud" style="width:15cqw;top:6%;left:0;animation-duration:90s;animation-delay:-25s"></i><i class="cloud" style="width:10cqw;top:34%;left:0;animation-duration:120s;animation-delay:-80s"></i><img class="f-vil" src="village.webp" width="2488" height="850" alt="" loading="lazy"><div class="pigeon f-pig"></div><span class="f-tag">заказ доставлен · Заречье, 1884</span></div>
+<div class="f-env">
+<svg class="f-flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 100 100 0"/></svg>
+<div class="f-seal" aria-hidden="true"><svg class="symbol"><use href="#g"/></svg><b>GEN.AI</b><small>ф. 2026</small></div>
 <div class="ft">
-<div><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI</a><p>ИИ-генеалог для генеалогических агентств. Берёт поиск по базам, запросы и звонки в архивы. Ваш специалист проверяет и вручает клиенту.</p><a class="cta" href="#call">Записаться на созвон</a></div>
+<div class="f-brand"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI</a><p>ИИ-генеалог для генеалогических агентств. Берёт поиск по базам, запросы и звонки в архивы. Ваш специалист проверяет и вручает клиенту.</p><a class="cta" href="#call">Записаться на созвон</a></div>
 <nav aria-label="Страница"><b>Страница</b><a href="#pain">Для кого</a><a href="#split">Что берём</a><a href="#pilot">Пилот</a><a href="#case">Кейс</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a></nav>
-<nav aria-label="Форматы"><b>Форматы</b><a href="#price">Пилот · бесплатно</a><a href="#price">Первый заказ · 25 000 ₽</a><a href="#price">Под ключ · от 75 000 ₽</a><a href="#price">Инструменты · от 45 000 ₽</a><a href="#price">CRM и система · от 120 000 ₽</a></nav>
+<nav aria-label="Форматы"><b>Форматы</b><a href="#price">Пилот · бесплатно</a><a href="#price">Первый заказ · 25&nbsp;000&nbsp;₽</a><a href="#price">Под ключ · от 75&nbsp;000&nbsp;₽</a><a href="#price">Инструменты · от 45&nbsp;000&nbsp;₽</a><a href="#price">CRM · от 120&nbsp;000&nbsp;₽</a></nav>
 <nav aria-label="Источники"><b>Источники</b><a href="#sources">Метрические книги</a><a href="#sources">Ревизские сказки</a><a href="#sources">Госархивы</a><a href="#sources">Переписи</a></nav>
 </div>
+<div class="f-low">
+<a class="f-ret" href="https://t.me/PiraJoke" target="_blank" rel="noopener noreferrer">обратный адрес: t.me/PiraJoke</a>
+<div class="hwf" data-hwf data-wordmark="GEN.AI" data-bg="#10243a" data-ink="#8fd3ff" data-warm="#ff4a2b" data-font="&quot;Sofia Sans Extra Condensed&quot;,sans-serif" data-weight="900" data-gap="6" data-radius="90" data-crop="-.16" data-fit=".94" data-max-h=".9" data-intro aria-hidden="true"></div>
+<div class="f-st" aria-hidden="true"><svg class="f-pm" viewBox="0 0 130 64"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="9" fill="currentColor">GEN.AI</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">2026</text></svg><span class="f-stamp"><img src="p2.webp" width="420" height="420" alt="" loading="lazy"><b>7 дней</b></span></div>
+</div>
 <div class="fb"><span>© 2026 GEN.AI</span><span>Имена и документы на этой странице вымышлены</span><a href="#top">К началу ↑</a></div>
-<div class="hwf" data-hwf data-wordmark="GEN.AI" data-bg="#10243a" data-ink="#8fd3ff" data-warm="#ff4a2b" data-font="&quot;Sofia Sans Extra Condensed&quot;,sans-serif" data-weight="900" data-gap="6" data-radius="90" data-crop="-.16" data-fit=".9" data-max-h=".8" data-intro aria-hidden="true"></div>
+</div>
 </footer>
 
 <script>
