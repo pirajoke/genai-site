@@ -457,6 +457,12 @@ footer{color:#fff;background:var(--ink)}
 @keyframes env-in{from{opacity:0;translate:0 64px;rotate:-1.2deg}to{opacity:1;translate:none;rotate:none}}
 @keyframes pic-in{from{opacity:0}to{opacity:1}}
 @media(max-width:359px){.address .for{padding-right:clamp(64px,7.4vw,112px)}}
+/* cookie consent: counters load only after «Разрешить» */
+.ck{position:fixed;z-index:50;left:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);max-width:min(440px,calc(100vw - 20px));background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 #10243a40;padding:16px 18px 16px;font-size:15px;line-height:1.45}
+.ck::before{content:"";position:absolute;inset:-2px -2px auto;height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 0 24px,var(--sky) 0 36px,var(--paper) 0 48px)}
+.ck p{margin:4px 0 12px}.ck button.cta{border:0;font:700 16px/1 "Sofia Sans",sans-serif;cursor:pointer}.ck div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ck .cta{min-height:44px}
+.ck button.no{min-height:44px;padding:0 6px;background:none;border:0;font:700 15px/1 "Sofia Sans",sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.ck{animation:h-in .5s var(--out) both}}
 </style>
 </head>
 <body>
@@ -724,9 +730,18 @@ footer{color:#fff;background:var(--ink)}
 <div class="hwf" data-hwf data-wordmark="GEN.AI" data-bg="#10243a" data-ink="#8fd3ff" data-warm="#ff4a2b" data-font="&quot;Sofia Sans Extra Condensed&quot;,sans-serif" data-weight="900" data-gap="6" data-radius="90" data-crop="-.16" data-fit=".94" data-max-h=".9" data-intro aria-hidden="true"></div>
 <div class="f-st" aria-hidden="true"><svg class="f-pm" viewBox="0 0 130 64"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="9" fill="currentColor">GEN.AI</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">2026</text></svg><span class="f-stamp"><img src="p2.webp" width="420" height="420" alt="" loading="lazy"><b>7 дней</b></span></div>
 </div>
-<div class="fb"><span>© 2026 GEN.AI</span><span>Имена и документы на этой странице вымышлены</span><a href="#top">К началу ↑</a></div>
+<div class="fb"><span>© 2026 GEN.AI</span><span>Имена и документы на этой странице вымышлены</span><a href="privacy.html">Политика конфиденциальности</a><a href="#top">К началу ↑</a></div>
 </div>
 </footer>
+<div class="ck" id="cookie" role="dialog" aria-label="Cookie и статистика" hidden><p>Считаем посещения через Яндекс Метрику, если вы разрешите. <a href="privacy.html">Подробнее</a></p><div><button type="button" class="cta" data-c="yes">Разрешить</button><button type="button" class="no" data-c="no">Отказаться</button></div></div>
+<script>
+// statistics: Yandex Metrica only (data stays in Russia); put the counter id here, 0 = off, no banner
+(()=>{const YM=0,K="genai-consent",box=document.getElementById("cookie");if(!YM)return;
+let v=null;try{v=localStorage.getItem(K)}catch(e){}
+function load(){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(YM,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
+box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const y=b.dataset.c==="yes";try{localStorage.setItem(K,y?"yes":"no")}catch(e){}box.hidden=true;if(location.hash==="#cookie")history.replaceState(null,"",location.pathname+location.search);if(y)load();else if(v==="yes")location.reload()});
+if(v==="yes")load();if(v===null||location.hash==="#cookie")box.hidden=false})();
+</script>
 
 <script>
 (()=>{
