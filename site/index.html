@@ -489,7 +489,11 @@ footer{color:#fff;background:var(--ink)}
 .lap{container-type:normal;padding:0}.lap::after{display:none}
 .lap3d{grid-area:1/1;align-self:end;position:relative;margin-right:calc((100cqw - var(--pw))*-0.0325 - var(--pw)*0.0655 + 12px)}
 .ph3d{position:relative;margin:0 0 calc(((100cqw - var(--pw))*0.0512 - var(--pw)*0.0745 + 14px)*-1)}
-.ph-dev{position:relative}
+.lap-dev,.ph-dev{position:relative}
+@media(prefers-reduced-motion:no-preference){
+.js .lap3d,.js .ph3d{cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.js .lap3d:active,.js .ph3d:active{cursor:grabbing}
+}
 .ph3d figcaption{position:absolute;left:0;right:0;top:100%;margin-top:8px}
 /* CRM screen: fixed-size macOS desktop in design px, fitted by --fit */
 .scr{--sw:760px;--sh:493.5px;position:absolute;left:0;top:0;z-index:1;width:var(--sw);height:var(--sh);overflow:hidden;container-type:inline-size;display:flex;flex-direction:column;background:#faf8f3;border-radius:11px 11px 0 0;transform-origin:0 0;scale:var(--fit,.4);-webkit-font-smoothing:antialiased}
@@ -679,7 +683,7 @@ footer{color:#fff;background:var(--ink)}
 </ul>
 <div class="sys-dev">
 <div class="lap lap3d" role="img" aria-label="Пример интерфейса CRM на ноутбуке: поиск по фамилии, приходу и шифру дела, доска заказов по этапам от нового заказа до сдачи, статусы фактов. Имена вымышлены.">
-<img class="dev-img" src="mbp-front.webp" width="1600" height="1119" alt="" loading="lazy" decoding="async">
+<div class="lap-dev"><img class="dev-img" src="mbp-front.webp" width="1600" height="1119" alt="" loading="lazy" decoding="async">
 <div class="scr" data-ref="1600"><i class="scr-notch"></i>
 <p class="lap-mb" aria-hidden="true"><b>GenMetrika CRM</b><span>Заказы</span><span>Вид</span><i>Ср 9:41</i></p>
 <div class="cw">
@@ -695,7 +699,7 @@ footer{color:#fff;background:var(--ink)}
 <p class="cw-sts"><em class="pin" id="pn4" style="--p:1">4</em><span>Статусы фактов:</span><em class="ch told">Рассказ</em>→<em class="ch guess">Гипотеза</em>→<em class="ch may">Вероятно</em>→<em class="ch ok">Доказано</em></p></div>
 </div>
 </div>
-</div>
+</div></div>
 <figure class="ph ph3d" role="img" aria-label="Пример интерфейса в Telegram: исследователь пишет боту «Агент GenMetrika», где искать Ворониных после 1884 года, бот советует метрические книги соседнего прихода, ф. 160, оп. 7; исследователь присылает скан, бот отмечает совпадение прихода и лет статусом «Вероятно». Имена вымышлены.">
 <div class="ph-dev"><img class="dev-img" src="iphone-front.webp" width="640" height="1191" alt="" loading="lazy" decoding="async">
 <div class="ph-s" data-ref="640">
@@ -838,10 +842,6 @@ document.querySelectorAll("[data-in]").forEach(e=>io.observe(e));
 const LW=[["Воронинъ","f0","1684"],["Воронинъ","f1","1811"],["Воронина","f2","1884"],["ВОРОНИНА","f3","1961"],["Воронина","f4","2026"]],rec=[...document.querySelectorAll(".led tbody tr")];let li=0;
 function lens(){const [w,f,y]=LW[li],s=$("lensw");s.textContent=w;s.className=f+(calm?"":" write");s.style.setProperty("--n",w.length);$("lensy").textContent=y;rec.forEach((r,k)=>r.classList.toggle("on",k===li));li=(li+1)%LW.length}
 lens();if(!calm)setInterval(()=>!document.hidden&&lens(),2600);
-// system: luggage tags tied by strings to their part of the screen (side layout only)
-const sys=$("sys"),ties=$("ties"),wide=matchMedia("(min-width:1280px)");
-function tie(){if(!wide.matches){ties.replaceChildren();return}const o=sys.getBoundingClientRect();ties.setAttribute("viewBox","0 0 "+o.width+" "+o.height);ties.innerHTML=[...sys.querySelectorAll("[data-tie]")].map(t=>{const e=t.querySelector(".eye").getBoundingClientRect(),p=$(t.dataset.tie).getBoundingClientRect(),x1=e.left+e.width/2-o.left,y1=e.top+e.height/2-o.top,x2=p.left+p.width/2-o.left,y2=p.top+p.height/2-o.top;return '<path d="M'+x1.toFixed(1)+" "+y1.toFixed(1)+"Q"+((x1+x2)/2).toFixed(1)+" "+(Math.max(y1,y2)+26).toFixed(1)+" "+x2.toFixed(1)+" "+y2.toFixed(1)+'"/>'}).join("")}
-window.sysTie=tie;new ResizeObserver(tie).observe(sys);document.fonts.ready.then(tie);
 // faq: folder tabs (arrows, Home/End); without JS every sheet stays open
 const tabs=[...document.querySelectorAll(".fq-tabs [role=tab]")];
 function fq(i,focus){tabs.forEach((b,k)=>{const on=k===i;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(b.getAttribute("aria-controls")).hidden=!on});$("fqn").textContent=i+1;if(focus)tabs[i].focus()}
@@ -1029,11 +1029,6 @@ $("scene").addEventListener("pointermove",e=>{const s=$("scene").style;s.setProp
 })();
 
 </script>
-<script>
-// #system: fit each fixed-size screen to its rendered device: --fit = drawn image width / render width
-(()=>{const ss=[...document.querySelectorAll("#sys [data-ref]")];if(!ss.length)return;
-const fit=()=>{ss.forEach(s=>s.style.setProperty("--fit",s.parentElement.clientWidth/+s.dataset.ref));if(window.sysTie)sysTie()};
-const ro=new ResizeObserver(fit);ss.forEach(s=>ro.observe(s.parentElement));document.fonts.ready.then(fit);fit()})();
-</script>
+<script src="devices.js"></script>
 </body>
 </html>
