@@ -463,7 +463,10 @@ footer{color:#fff;background:var(--ink)}
 /* phone footer: the round seal sits above the brand line, not on top of it */
 @media(max-width:600px){.ft{padding-top:120px}}
 /* desktop: the whole first screen (bar + envelope + village) fits the window height — type and gaps follow svh */
-@media(min-width:901px){.address{padding:clamp(12px,2svh,26px) clamp(18px,2vw,30px);margin-bottom:clamp(10px,1.8svh,34px)}
+@media(min-width:901px){
+.hero{display:flex;flex-direction:column;min-height:100svh}
+.scene{flex:auto}
+.address{align-self:center;padding:clamp(12px,2svh,26px) clamp(18px,2vw,30px);margin-bottom:clamp(10px,1.8svh,34px)}
 .address h1{font-size:min(clamp(46px,4.7vw,76px),7.6svh)}.address p{max-width:48ch;margin:min(14px,1.3svh) 0 min(16px,1.5svh)}
 .address p.deal{margin-bottom:min(14px,1.3svh);padding:min(8px,.8svh) 0 min(10px,1svh)}.only{margin:min(10px,.9svh) 0 2px!important}.years{margin-top:min(12px,1svh)}}
 /* cookie consent: counters load only after «Разрешить» */
