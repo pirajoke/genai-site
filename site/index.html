@@ -463,6 +463,54 @@ footer{color:#fff;background:var(--ink)}
 .ck p{margin:4px 0 12px}.ck button.cta{border:0;font:700 16px/1 "Sofia Sans",sans-serif;cursor:pointer}.ck div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ck .cta{min-height:44px}
 .ck button.no{min-height:44px;padding:0 6px;background:none;border:0;font:700 15px/1 "Sofia Sans",sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.ck{animation:h-in .5s var(--out) both}}
+
+/* ===== #system 1b: rendered MacBook Pro 14 + iPhone 15 Pro, live HTML screens, plain sky ===== */
+/* hardware: our own Blender models (Apple's published dimensions), one studio and one camera (front, 4 deg above, 85 mm),
+   rendered on transparent; the CRM and the Telegram chat stay live HTML, projected onto the rendered screen corners (matrix3d) */
+.proof{background:var(--sky)}
+.sys-dev{border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:clamp(4px,1vw,14px) 0 clamp(34px,3.4vw,48px);--pw:clamp(222px,17.4vw,258px)}
+.dev-img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-select:none;user-select:none}
+/* laptop: fills column 1, eats only its own transparent margin; the phone stands beside it, a step closer to the camera */
+.lap{container-type:normal;padding:0}.lap::after{display:none}
+.lap3d{grid-area:1/1;align-self:end;position:relative;margin-right:calc((100cqw - var(--pw))*-0.0325 - var(--pw)*0.0655 + 12px)}
+.ph3d{position:relative;margin:0 0 calc(((100cqw - var(--pw))*0.0512 - var(--pw)*0.0745 + 14px)*-1)}
+.ph-dev{position:relative}
+.ph3d figcaption{position:absolute;left:0;right:0;top:100%;margin-top:8px}
+/* CRM screen: fixed-size macOS desktop in design px, fitted by --k */
+.scr{--sw:760px;--sh:493.5px;position:absolute;left:0;top:0;z-index:1;width:var(--sw);height:var(--sh);overflow:hidden;container-type:inline-size;display:flex;flex-direction:column;background:#faf8f3;border-radius:11px 11px 0 0;transform-origin:0 0;scale:var(--k,.4);-webkit-font-smoothing:antialiased}
+.lap3d .scr{transform:matrix3d(1.58554,0,0,-0,-0.0570994,1.47903,0,-7.13743e-05,0,0,1,0,197.494,66.3369,0,1)}
+.scr::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(116deg,#ffffff1c 0,#ffffff08 30%,#fff0 46%)}
+.scr-notch{position:absolute;z-index:5;left:50%;top:0;width:10.4%;height:23px;translate:-50% 0;border-radius:0 0 9px 9px;background:#000}
+.scr-notch::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 38% 38%,#3c5870,#0a1017 65%)}
+.scr .lap-mb{flex:none;height:23px;margin:0;padding:0 14px;gap:17px;background:#f3f3f1;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid #0000000f;font:600 12px/1 "Sofia Sans",sans-serif;color:#1d1d1f}
+.scr .lap-mb b{font-weight:800}
+.scr .cw{display:flex;flex-direction:column;flex:1;min-height:0;border:0;border-radius:0;background:#faf8f3;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.cw-top{background:linear-gradient(#efeeea,#e7e5e0);border-bottom:1px solid #0000001c}
+.scr .cw-b{flex:1;display:flex;flex-direction:column}.scr .cw-sts{margin-top:auto}.scr .cw-cols{margin-bottom:12px}
+.cw-ex{background:#fff;border-color:#10243a2e}
+.cw-q{background:#fff;border:1px solid #10243a26;box-shadow:inset 0 1px 1px #10243a0f;border-radius:8px}
+.cc{background:#fff;border:1px solid #10243a24;border-radius:8px;box-shadow:0 1px 2px #10243a1a}
+.cc.on{box-shadow:0 0 0 2px var(--red)}
+.cw-h i{background:#10243a12}
+.cw-sts{background:#fff;border:1px solid #10243a1f;border-radius:8px}
+.scr .pin{width:30px;height:30px;font-size:20px}
+/* Telegram screen: fixed-size iPhone display in design px (1179x2556), fitted by --k; the Dynamic Island stays in HTML */
+.ph3d .ph-s{--pw:236px;position:absolute;left:0;top:0;z-index:1;width:222px;height:481.3px;aspect-ratio:auto;border:0;border-radius:31px;box-shadow:none;transform-origin:0 0;scale:var(--k,.4);transform:matrix3d(2.20947,0.00696567,0,-3.0467e-05,-0.0316566,2.24445,0,-3.19802e-06,0,0,1,0,75.9219,32.2458,0,1);-webkit-font-smoothing:antialiased}
+.ph3d .ph-st{height:36px;padding:1px 7% 0 10%;font-size:13px}.ph3d .ph-st span{gap:3px}.ph3d .ph-di{top:9px;width:31%;height:21px}
+.ph3d .ph-home{margin:6px auto 7px}
+.ph3d .pin{width:28px;height:28px;font-size:19px}.ph3d .bb.in .pin{right:-23px;margin-top:-14px}.ph3d .bb.out .pin{right:-7px;top:-15px}
+@media(max-width:1279px){.sys-dev{--pw:clamp(218px,25.6vw,262px)}}
+@media(max-width:700px){
+.sys-dev{--pw:min(292px,84%);padding:6px 0 40px}
+.lap3d{margin:0}.ph3d{margin:4px 0 0}
+.scr{--sw:400px;--sh:259.79px;border-radius:8px 8px 0 0}
+.lap3d .scr{transform:matrix3d(3.01253,0,0,-0,-0.108467,2.80957,0,-0.000135583,0,0,1,0,197.494,66.3369,0,1)}
+.scr .lap-mb{height:15px}.scr-notch{height:15px;border-radius:0 0 6px 6px}.scr-notch::after{width:4px;height:4px}
+.cc{box-shadow:0 1px 2px #10243a1a}.cc.on{background:#fff1ee;box-shadow:0 0 0 1.5px var(--red)}
+.scr .pin{width:24px;height:24px;font-size:16px}
+.lap3d .cw-top{padding:4px 8px}.lap3d .cw-q{margin:5px 7px 2px;padding:2px 8px 2px 4px}.lap3d .cw-b{padding:3px 8px 5px}
+.lap3d .cc{padding:2px 4px 2px 10px;margin-bottom:2px}.lap3d .cc>b{font-size:14px}.lap3d .cw-sts{margin-top:3px;padding:2px 4px}
+}
 </style>
 </head>
 <body>
@@ -608,8 +656,9 @@ footer{color:#fff;background:var(--ink)}
 <li class="lt" style="--n:4" data-tie="pn4"><div><i class="eye"></i><em class="pin" aria-hidden="true">4</em><b>CRM по этапам заказа</b><span>Очередь дел, статусы фактов, архивные запросы и передача ветки внутри команды</span></div></li>
 </ul>
 <div class="sys-dev">
-<div class="lap" role="img" aria-label="Пример интерфейса CRM на ноутбуке: поиск по фамилии, приходу и шифру дела, доска заказов по этапам от нового заказа до сдачи, статусы фактов. Имена вымышлены.">
-<div class="lap-lid"><div class="lap-scr"><i class="lap-cam"></i>
+<div class="lap lap3d" role="img" aria-label="Пример интерфейса CRM на ноутбуке: поиск по фамилии, приходу и шифру дела, доска заказов по этапам от нового заказа до сдачи, статусы фактов. Имена вымышлены.">
+<img class="dev-img" src="mbp-front.webp" width="1600" height="1119" alt="" loading="lazy" decoding="async">
+<div class="scr" data-ref="1600"><i class="scr-notch"></i>
 <p class="lap-mb" aria-hidden="true"><b>GEN.AI CRM</b><span>Заказы</span><span>Вид</span><i>Ср 9:41</i></p>
 <div class="cw">
 <div class="cw-top"><i class="cw-tl"></i><span class="wordmark"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GEN.AI · CRM<span class="cw-ag"> агентства</span></span><span class="cw-ex">пример интерфейса</span></div>
@@ -623,11 +672,11 @@ footer{color:#fff;background:var(--ink)}
 </div>
 <p class="cw-sts"><em class="pin" id="pn4" style="--p:1">4</em><span>Статусы фактов:</span><em class="ch told">Рассказ</em>→<em class="ch guess">Гипотеза</em>→<em class="ch may">Вероятно</em>→<em class="ch ok">Доказано</em></p></div>
 </div>
-</div></div>
-<div class="lap-base"><i></i></div>
 </div>
-<figure class="ph" role="img" aria-label="Пример интерфейса в Telegram: исследователь пишет боту «Агент GEN.AI», где искать Ворониных после 1884 года, бот советует метрические книги соседнего прихода, ф. 160, оп. 7; исследователь присылает скан, бот отмечает совпадение прихода и лет статусом «Вероятно». Имена вымышлены.">
-<div class="ph-f"><div class="ph-s">
+</div>
+<figure class="ph ph3d" role="img" aria-label="Пример интерфейса в Telegram: исследователь пишет боту «Агент GEN.AI», где искать Ворониных после 1884 года, бот советует метрические книги соседнего прихода, ф. 160, оп. 7; исследователь присылает скан, бот отмечает совпадение прихода и лет статусом «Вероятно». Имена вымышлены.">
+<div class="ph-dev"><img class="dev-img" src="iphone-front.webp" width="640" height="1191" alt="" loading="lazy" decoding="async">
+<div class="ph-s" data-ref="640">
 <p class="ph-st"><b>9:41</b><i class="ph-di"></i><span><svg viewBox="0 0 18 12" aria-hidden="true"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.6 5.7 9.2a3.3 3.3 0 0 1 4.6 0zM3.3 6.8a6.6 6.6 0 0 1 9.4 0l-1.6 1.6a4.4 4.4 0 0 0-6.2 0zM.9 4.4a10 10 0 0 1 14.2 0l-1.6 1.6a7.8 7.8 0 0 0-11 0z"/></svg><svg class="ph-bat" viewBox="0 0 27 12" aria-hidden="true"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/><rect x="2.3" y="2.3" width="16.5" height="7.4" rx="1.7"/><path d="M25 4.2v3.6a1.9 1.9 0 0 0 0-3.6" opacity=".45"/></svg></span></p>
 <div class="ph-hd"><svg class="ph-bk" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Агент GEN.AI</b><small>бот</small></p><img class="ph-av" src="p4.webp" width="420" height="420" alt=""></div>
 <div class="ph-c">
@@ -957,6 +1006,12 @@ $("scene").addEventListener("pointermove",e=>{const s=$("scene").style;s.setProp
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
+</script>
+<script>
+// #system: fit each fixed-size screen to its rendered device: --k = drawn image width / render width
+(()=>{const ss=[...document.querySelectorAll("#sys [data-ref]")];if(!ss.length)return;
+const fit=()=>{ss.forEach(s=>s.style.setProperty("--k",s.parentElement.clientWidth/+s.dataset.ref));if(typeof tie=="function")tie()};
+const ro=new ResizeObserver(fit);ss.forEach(s=>ro.observe(s.parentElement));document.fonts.ready.then(fit);fit()})();
 </script>
 </body>
 </html>
