@@ -64,11 +64,14 @@ try {
     const path = lang==='ru'?'/':'/en/';
     if(lang==='en') await page.locator('.locale').click();
     await locale(lang,path);
+    const studio = 'https://t.me/aistudio_max';
+    const telegram = page.locator('a[href^="https://t.me/"]');
+    assert.deepEqual(await telegram.evaluateAll(links => links.map(a => a.href)), Array(4).fill(studio));
     await measure(lang,'home');
     assert.equal(await page.locator('#cw5 .sl').count(),25);
     await page.locator('#cw5 .sl').nth(8).click();
     const tg = new URL(await page.locator('#bk-tg').getAttribute('href'));
-    assert.equal(tg.host,'t.me');
+    assert.equal(tg.origin + tg.pathname, studio);
     assert.match(tg.searchParams.get('text'),lang==='ru'?/Здравствуйте.*МСК/:/Hello.*MSK/);
     await page.locator('#fqt3').click();
     assert.equal(await page.locator('#fqt3').getAttribute('aria-selected'),'true');
@@ -84,6 +87,8 @@ try {
     }
     await page.locator('.fb a[href="privacy.html"]').click();
     await locale(lang,path+'privacy.html');
+    assert.equal(await telegram.getAttribute('href'), studio);
+    assert.equal(await telegram.innerText(), 'AI STUDIO (@aistudio_max)');
     await measure(lang,'privacy');
     await page.locator('.back').click();
     await locale(lang,path);
