@@ -265,6 +265,7 @@ footer{color:#fff;background:var(--ink)}
 .bb.in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}.bb.in::before{left:-6px}
 .bb.out{align-self:flex-end;background:#e1fdc9;border-bottom-right-radius:4px}.bb.out::before{right:-6px;transform:scaleX(-1)}.bb.out>i{color:#4a9d47}
 .ph-tk{width:15px;height:9px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.bb-h{display:flex;align-items:center;gap:5px;font-size:13.5px;line-height:1.2}.bb-l{display:grid;gap:3px;margin:4px 0 0;padding:0;list-style:none}.bb-l li,.bb-q{position:relative;display:block;margin:0;padding:0 0 0 21px;line-height:1.2}.bb-q{margin-top:5px;padding-top:4px;border-top:.5px solid #10243a2e}.em{display:block;flex:none;width:17px;height:17px}.bb-l .em,.bb-q .em{position:absolute;left:0;top:0;width:16px;height:16px}.bb-q .em{top:4px}.bb.out{max-width:90%}.bb.fl{min-width:70%}.bb.fl>i{position:absolute;right:11px;bottom:10px}.bb.ls{padding-bottom:7px}.bb.ls>i{position:absolute;right:9px;bottom:6px;float:none;margin:0}
 .bb.fl{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:center;padding:7px 9px 5px 7px}.bb.fl>i{grid-column:1/-1;justify-self:end;float:none;margin:0 -2px 0 0}
 .fi{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#5fb556;color:#fff}.fi svg{width:19px;height:19px}.bb.fl>span{min-width:0}.bb.fl b{display:block;overflow:hidden;font-size:13px;line-height:1.2;white-space:nowrap;text-overflow:ellipsis}.bb.fl small{display:block;font-size:11px;color:#4f8a4c}
 .ph-in{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:22px minmax(0,1fr) 22px;align-items:center;gap:8px;padding:6px 9px 4px;border-top:.5px solid #0000002e;color:#868c93}
@@ -353,7 +354,7 @@ footer{color:#fff;background:var(--ink)}
 /* Telegram screen: fixed-size iPhone display in design px (1179x2556), fitted by --fit; the Dynamic Island stays in HTML */
 .ph3d .ph-s{--pw:236px;position:absolute;left:0;top:0;z-index:1;width:222px;height:481.3px;aspect-ratio:auto;border:0;border-radius:31px;box-shadow:none;transform-origin:0 0;scale:var(--fit,.4);transform:matrix3d(2.20947,0.00696567,0,-3.0467e-05,-0.0316566,2.24445,0,-3.19802e-06,0,0,1,0,75.9219,32.2458,0,1);-webkit-font-smoothing:antialiased}
 .ph3d .ph-st{height:36px;padding:1px 7% 0 10%;font-size:13px}.ph3d .ph-st span{gap:3px}.ph3d .ph-di{top:9px;width:31%;height:21px}
-.ph3d .ph-home{margin:6px auto 7px}
+.ph3d .ph-hd b{font-size:12.6px;white-space:nowrap;letter-spacing:-.01em}.ph3d .ph-hd{gap:2px;padding-bottom:6px}.ph3d .ph-c{gap:4.5px;padding-block:7px 8px}.ph3d .ph-home{margin:6px auto 7px}
 @media(max-width:1279px){.sys-dev{--pw:clamp(218px,25.6vw,262px)}}
 @media(max-width:700px){.sys-dev{--pw:min(292px,84%);padding:6px 0 40px}
 .lap3d{margin:0}.ph3d{margin:4px 0 0}
@@ -420,8 +421,8 @@ footer{color:#fff;background:var(--ink)}
 @media(max-width:700px){.sys-dev{--pw:min(33%,190px);margin:0 calc(var(--pad)*-1) 4px;padding:0 0 32%}.ph3d{grid-area:1/1;justify-self:end;align-self:end;margin:0 4% -30% 0}.ph3d figcaption{display:none}
 .lap3d .cw-b{padding-right:30%}.lap3d .cc-st{display:none}
 .ph3d .ph-s{width:140px;height:303.5px;border-radius:19.5px;transform:matrix3d(3.50359,0.0110456,0,-4.8312e-05,-0.0501983,3.55906,0,-5.07115e-06,0,0,1,0,75.9219,32.2458,0,1)}
-.ph3d .ph-st{height:26px;font-size:10px}.ph3d .ph-st svg{height:7px}.ph3d .ph-di{top:6px;height:14px}.ph3d .ph-hd{grid-template-columns:12px minmax(0,1fr) 20px;gap:2px;padding:0 6px 5px}.ph3d .ph-bk{width:7px;height:12px;margin:0}.ph3d .ph-hd b{font-size:11.5px}.ph3d .ph-hd small{display:none}.ph3d .ph-av{width:20px;height:20px}
-.ph3d .ph-c{justify-content:flex-start;gap:6px;padding:8px 7px}.ph3d .bb{max-width:96%;padding:5px 8px 6px;font-size:13.5px;line-height:1.2}.ph3d .bb>i,.ph3d .bb.fl,.ph3d .bb.fl+.bb,.ph3d .ph-in{display:none}.ph3d .ph-home{height:3px;margin:5px auto}
+.ph3d .ph-st{height:26px;font-size:10px}.ph3d .ph-st svg{height:7px}.ph3d .ph-di{top:6px;height:14px}.ph3d .ph-hd{grid-template-columns:12px minmax(0,1fr) 20px;gap:2px;padding:0 6px 5px}.ph3d .ph-bk{width:7px;height:12px;margin:0}.ph3d .ph-hd b{font-size:11.5px;white-space:normal}.ph3d .ph-hd small{display:none}.ph3d .ph-av{width:20px;height:20px}
+.ph3d .ph-c{justify-content:flex-start;gap:6px;padding:8px 7px}.ph3d .bb{max-width:96%;padding:5px 8px 6px;font-size:13.5px;line-height:1.2}.ph3d .ph-day,.ph3d .bb>i,.ph3d .bb.fl,.ph3d .bb.fl+.bb,.ph3d .ph-in{display:none}.ph3d .bb.ls{max-width:100%;padding:6px 6px 7px 7px}.ph3d .bb-h{font-size:12.6px}.ph3d .bb-l{gap:4px;font-size:12.4px}.ph3d .bb-l li{padding-left:18px}.ph3d .bb-l .em{width:15px;height:15px}.ph3d .ph-home{height:3px;margin:5px auto}
 .dev-cap{display:block;grid-area:1/1;align-self:end;justify-self:start;width:52%;margin:0 0 -27% var(--pad);font:700 11px/1.4 var(--type);text-transform:uppercase;letter-spacing:.08em}.dev-cap b{display:block;margin-bottom:6px;font:900 23px/1.05 var(--now);text-transform:none;letter-spacing:0}}
 @media(max-width:360px){.dev-cap b{font-size:18px}}
 </style>
@@ -502,9 +503,9 @@ footer{color:#fff;background:var(--ink)}
 <div class="ph-c">
 <p class="ph-day">Воронины · сегодня</p>
 <p class="bb out" style="--k:0">Где искать Ворониных после 1884?<i>10:42<svg class="ph-tk" viewBox="0 0 17 10" aria-hidden="true"><path d="M1 5.4 4 8.4 10.5 1.4M6.4 8.4l.8.1 6.6-7.1"/></svg></i></p>
-<p class="bb in" style="--k:1">Проверьте метрические книги соседнего прихода, ф. 160, оп. 7<i>10:42</i></p>
-<p class="bb out fl" style="--k:2"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>скан_1884.jpg</b><small>2,4 МБ · заметка к заказу</small></span><i>10:44<svg class="ph-tk" viewBox="0 0 17 10" aria-hidden="true"><path d="M1 5.4 4 8.4 10.5 1.4M6.4 8.4l.8.1 6.6-7.1"/></svg></i></p>
-<p class="bb in" style="--k:3">Добавил скан в заказ Ворониных, статус «Вероятно». Напомнить завтра про запрос в архив?<i>10:44</i></p>
+<div class="bb in ls" style="--k:1"><b class="bb-h"><img class="em" src="em-check.svg" width="100" height="100" alt="">Где искать дальше</b><ul class="bb-l"><li><img class="em" src="em-place.svg" width="100" height="100" alt="">Соседний приход</li><li><img class="em" src="em-source.svg" width="100" height="100" alt="">Метрические книги</li><li><img class="em" src="em-archive.svg" width="100" height="100" alt="">Ф. 160, оп. 7</li></ul><i>10:42</i></div>
+<p class="bb out fl" style="--k:2"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>скан_1884.jpg</b><small>2,4 МБ</small></span><i>10:44<svg class="ph-tk" viewBox="0 0 17 10" aria-hidden="true"><path d="M1 5.4 4 8.4 10.5 1.4M6.4 8.4l.8.1 6.6-7.1"/></svg></i></p>
+<div class="bb in ls" style="--k:3"><b class="bb-h"><img class="em" src="em-saved.svg" width="100" height="100" alt="">Добавил в заказ</b><ul class="bb-l"><li><img class="em" src="em-scan.svg" width="100" height="100" alt="">Скан 1884 года</li><li><img class="em" src="em-check.svg" width="100" height="100" alt="">Статус «Вероятно»</li></ul><span class="bb-q"><img class="em" src="em-time.svg" width="100" height="100" alt="">Напомнить завтра про запрос в архив?</span><i>10:44</i></div>
 </div>
 <p class="ph-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.4 12.3 19a5 5 0 0 1-7.1-7.1l8.2-8.1a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg><span>Сообщение</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></p>
 <i class="ph-home"></i>
