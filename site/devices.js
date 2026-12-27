@@ -2,40 +2,16 @@
 // moves, so pointer coordinates and the Telegram caption have a stable frame.
 (() => {
   const section = document.getElementById('sys');
-  const svg = document.getElementById('ties');
   const screens = [...section.querySelectorAll('[data-ref]')];
-  const wide = matchMedia('(min-width:1280px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  const ties = [...section.querySelectorAll('[data-tie]')].map(tag => {
-    const path = document.createElementNS(svg.namespaceURI, 'path');
-    svg.append(path);
-    return {path, eye: tag.querySelector('.eye'), pin: document.getElementById(tag.dataset.tie)};
-  });
-
-  function drawTies() {
-    if (!wide.matches) return;
-    const origin = section.getBoundingClientRect();
-    const curves = ties.map(({eye, pin}) => {
-      const a = eye.getBoundingClientRect(), b = pin.getBoundingClientRect();
-      const x = a.left + a.width / 2 - origin.left, y = a.top + a.height / 2 - origin.top;
-      const u = b.left + b.width / 2 - origin.left, v = b.top + b.height / 2 - origin.top;
-      return `M${x} ${y}Q${(x + u) / 2} ${Math.max(y, v) + 26} ${u} ${v}`;
-    });
-    ties.forEach(({path}, i) => path.setAttribute('d', curves[i]));
-  }
 
   function fit() {
     for (const screen of screens) {
       screen.style.setProperty('--fit', screen.parentElement.clientWidth / Number(screen.dataset.ref));
     }
-    const rect = section.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
-    drawTies();
   }
   const observer = new ResizeObserver(fit);
-  observer.observe(section);
   screens.forEach(screen => observer.observe(screen.parentElement));
-  wide.addEventListener('change', fit);
   document.fonts.ready.then(fit);
   fit();
 
@@ -67,7 +43,6 @@
       device.style.transform = u || v || depth
         ? `perspective(950px) translate3d(${shift}px,0,${z}px) rotateY(${tilt*u}deg) rotateX(${-pitch*v}deg)`
         : '';
-      drawTies();
       raf = moving ? requestAnimationFrame(tick) : 0;
     }
     function animate() {
@@ -91,7 +66,6 @@
         state.fill(0);
         speed.fill(0);
         device.style.transform = '';
-        drawTies();
       } else animate();
     }
     frame.addEventListener('pointermove', e => {
