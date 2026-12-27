@@ -537,6 +537,29 @@ footer{color:#fff;background:var(--ink)}
 @media(min-width:901px) and (max-width:1070px){.bar{gap:12px}.bar nav{gap:12px;font-size:15px}.bar .wordmark{font-size:26px}}
 @media(max-width:600px){.bar{gap:6px}.bar .locale{min-width:34px}.bar .locale+.cta{font-size:13px;padding:6px 9px}.bar .wordmark{font-size:24px}}
 @media(max-width:374px){.bar{gap:4px}.bar .locale+.cta{font-size:12px;padding:6px}.bar .wordmark{font-size:21px}}
+/* glass windows (27.12.2026): the white card + ink frame + hard shadow became glass. Paper things stay paper: map, price tags, scans, postcard.
+   Desktop: tools and faq look onto the engraved village; phones and tablets keep a quiet sky gradient behind the glass */
+:root{--g:linear-gradient(160deg,#ffffffd6,#ffffffa8 55%,#eef9ffbd);--g-edge:#fff;--g-sh:inset 0 0 0 3px #ffffff59,inset 0 2px 0 #fff,0 24px 46px -22px #10243a80,0 3px 8px -3px #10243a33;--g-sm:0 8px 18px -10px #10243a80;--g-line:#10243a26;
+--g-sky:radial-gradient(1000px 640px at 4% -10%,#ffffffb3,#fff0 62%),radial-gradient(900px 600px at 104% -4%,#ff6a4e4d,#ff6a4e00 60%),radial-gradient(880px 620px at 96% 108%,#2f7fd666,#2f7fd600 62%),radial-gradient(820px 600px at -2% 106%,#ffe1d9b3,#ffe1d900 60%),var(--sky);
+--g-day:radial-gradient(760px 520px at 88% 24%,#8fd3ffb3,#8fd3ff00 66%),radial-gradient(700px 480px at 34% 104%,#8fd3ff99,#8fd3ff00 66%),radial-gradient(560px 420px at 103% 100%,#ffd3c8b3,#ffd3c800 64%),#f7fcff}
+.cap-c,.fq-f,.tk,.tk:nth-child(even),.led,.yours,.pr-note,.sumt{border:1px solid var(--g-edge);border-radius:24px;background:var(--g);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:var(--g-sh)}
+.cap,.faq{position:relative;isolation:isolate;overflow:hidden;background:var(--g-sky)}.cs,.trust,.call{background:var(--g-day)}
+.cap-c{overflow:hidden}.cap-c h3{align-items:center;padding:18px 20px 6px;background:none;color:var(--ink)}.cap-c h3 small{font:900 26px/1 var(--now);letter-spacing:0;color:#c42c10}
+.cap-c li,.cap-c.r li{padding:13px 20px;border-top:1px solid var(--g-line)}.cap-c li:first-child{border:0}.cap-c li:last-child{padding-bottom:20px}
+.cap-c svg,.cap-c.p svg,.cap-c.r svg{background:#8fd3ff80;border:1px solid #ffffffcc;border-radius:12px}
+.fq-tabs{gap:10px;padding:0 0 12px}.fq-tabs button,.fq-tabs [aria-selected=true]{margin:0;padding:13px 16px;border:1px solid var(--g-edge);border-radius:16px;background:#ffffffb8;box-shadow:var(--g-sm);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fq-tabs [aria-selected=true]{background:#fffffff0;box-shadow:0 0 0 2px var(--red),var(--g-sm)}
+.fq-p img{border-radius:14px}.fq-st span,.fq-st span:nth-child(even){padding:8px 14px 9px;border:0;border-radius:10px;background:#ffffffd9;rotate:none}.fq-st .ok{background:var(--red);color:var(--ink)}
+.fq-pc{border:1px solid #fff;border-radius:14px;box-shadow:0 18px 34px -16px #10243a80}.fq-pc::before{border-bottom:0;border-radius:14px 14px 0 0}.fq-pc::after{left:20px}.fq-pc .cta,.sumt .cta,.pr-note .cta{border-radius:12px}
+.tk{overflow:hidden}.stub{background:#ffffff73;color:var(--ink);border-right:2px dashed #10243a4d}.tk-n{color:#c42c10}.stub small{color:var(--ink)}.stub::after{display:none}.tk .who{border-left:1px solid var(--g-line);background:none}.rpm{background:#ffffffd9}
+.led{border-collapse:separate;border-spacing:0;overflow:hidden}.led thead th{background:#ffffff80;color:var(--ink);border-bottom:1px solid var(--g-line)}.led tbody tr{border:0}.led tbody th,.led tbody td{border-bottom:1px solid var(--g-line)}.led tfoot td{background:#ffffff80}
+.cl-need li{border:1px solid var(--g-edge);border-radius:12px;background:#ffffffc7;box-shadow:var(--g-sm)}
+.cap-n,.fq-foot{width:max-content;max-width:100%}
+@media(min-width:901px){.cap,.faq{background:linear-gradient(#bfe6ff,var(--sky) 45%,#a9ddff)}.cap,.faq{--vw:max(104vw,1500px);padding-bottom:calc(var(--vw)*.125 - 52px)}.cap::before,.faq::before{content:"";position:absolute;z-index:-1;right:-2vw;bottom:calc(var(--vw)*-.054);width:var(--vw);aspect-ratio:2488/850;background:0 0/100% 100% no-repeat}
+.vil::before,html:not(.js) .cap::before,html:not(.js) .faq::before{background-image:url(village.webp)}.cap-n,.fq-foot{max-width:min(100%,56vw);padding:7px 12px;border-radius:10px;background:#ffffffeb}}
+@media(max-width:900px){.led tbody th,.led tbody td{border:0}.led tbody tr{border-bottom:1px solid var(--g-line)}}
+@media(max-width:700px){.cap-c,.fq-f,.tk,.tk:nth-child(even),.led,.yours,.pr-note,.sumt{border-radius:20px}.cap-c li,.cap-c.r li{padding:11px 16px}.cap-c h3{padding:14px 16px 4px}.stub{border-right:0;border-bottom:2px dashed #10243a4d}.fq-tabs{gap:6px}.fq-tabs button,.fq-tabs [aria-selected=true]{padding:10px 8px 12px;border-radius:14px}}
+@media(prefers-reduced-transparency:reduce){.cap-c,.fq-f,.tk,.tk:nth-child(even),.led,.yours,.pr-note,.sumt,.fq-tabs button{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -1030,5 +1053,6 @@ $("scene").addEventListener("pointermove",e=>{const s=$("scene").style;s.setProp
 
 </script>
 <script src="devices.js"></script>
+<script>/* village behind the glass: fetched only when the section is near, desktop only */(()=>{const s=document.querySelectorAll(".cap,.faq");if(!("IntersectionObserver"in window)){s.forEach(e=>e.classList.add("vil"));return}const o=new IntersectionObserver(n=>n.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vil");o.unobserve(e.target)}}),{rootMargin:"1200px 0px"});s.forEach(e=>o.observe(e))})()</script>
 </body>
 </html>
