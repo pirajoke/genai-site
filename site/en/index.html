@@ -266,6 +266,7 @@ footer{color:#fff;background:var(--ink)}
 .bb.in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}.bb.in::before{left:-6px}
 .bb.out{align-self:flex-end;background:#e1fdc9;border-bottom-right-radius:4px}.bb.out::before{right:-6px;transform:scaleX(-1)}.bb.out>i{color:#4a9d47}
 .ph-tk{width:15px;height:9px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.bb-h{display:flex;align-items:center;gap:5px;font-size:13.5px;line-height:1.2}.bb-l{display:grid;gap:3px;margin:4px 0 0;padding:0;list-style:none}.bb-l li,.bb-q{position:relative;display:block;margin:0;padding:0 0 0 21px;line-height:1.2}.bb-q{margin-top:5px;padding-top:4px;border-top:.5px solid #10243a2e}.em,.ph-av{pointer-events:none}.em{display:block;flex:none;width:17px;height:17px}.bb-l .em,.bb-q .em{position:absolute;left:0;top:0;width:16px;height:16px}.bb-q .em{top:4px}.bb.out{max-width:90%}.bb.fl{min-width:76%}.bb.fl>i{position:absolute;right:11px;bottom:10px}.bb.ls{max-width:90%;padding-bottom:7px}.bb-q::after,.bb-l:nth-last-child(2) li:last-child::after{content:"";display:inline-block;width:32px}.bb.ls>i{position:absolute;right:9px;bottom:6px;float:none;margin:0}
 .bb.fl{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:center;padding:7px 9px 5px 7px}.bb.fl>i{grid-column:1/-1;justify-self:end;float:none;margin:0 -2px 0 0}
 .fi{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#5fb556;color:#fff}.fi svg{width:19px;height:19px}.bb.fl>span{min-width:0}.bb.fl b{display:block;overflow:hidden;font-size:13px;line-height:1.2;white-space:nowrap;text-overflow:ellipsis}.bb.fl small{display:block;font-size:11px;color:#4f8a4c}
 .ph-in{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:22px minmax(0,1fr) 22px;align-items:center;gap:8px;padding:6px 9px 4px;border-top:.5px solid #0000002e;color:#868c93}
@@ -354,7 +355,7 @@ footer{color:#fff;background:var(--ink)}
 /* Telegram screen: fixed-size iPhone display in design px (1179x2556), fitted by --fit; the Dynamic Island stays in HTML */
 .ph3d .ph-s{--pw:236px;position:absolute;left:0;top:0;z-index:1;width:222px;height:481.3px;aspect-ratio:auto;border:0;border-radius:31px;box-shadow:none;transform-origin:0 0;scale:var(--fit,.4);transform:matrix3d(2.20947,0.00696567,0,-3.0467e-05,-0.0316566,2.24445,0,-3.19802e-06,0,0,1,0,75.9219,32.2458,0,1);-webkit-font-smoothing:antialiased}
 .ph3d .ph-st{height:36px;padding:1px 7% 0 10%;font-size:13px}.ph3d .ph-st span{gap:3px}.ph3d .ph-di{top:9px;width:31%;height:21px}
-.ph3d .ph-home{margin:6px auto 7px}
+.ph3d .ph-hd b{font-size:12.6px;white-space:nowrap;letter-spacing:-.01em}.ph3d .ph-hd{gap:2px;padding-bottom:6px}.ph3d .ph-c{gap:4.5px;padding-block:7px 8px}.ph3d .ph-home{margin:6px auto 7px}
 @media(max-width:1279px){.sys-dev{--pw:clamp(218px,25.6vw,262px)}}
 @media(max-width:700px){.sys-dev{--pw:min(292px,84%);padding:6px 0 40px}
 .lap3d{margin:0}.ph3d{margin:4px 0 0}
@@ -425,8 +426,8 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 @media(max-width:700px){.sys-dev{--pw:min(33%,190px);margin:0 calc(var(--pad)*-1) 4px;padding:0 0 32%}.ph3d{grid-area:1/1;justify-self:end;align-self:end;margin:0 4% -30% 0}.ph3d figcaption{display:none}
 .lap3d .cw-b{padding-right:30%}.lap3d .cc-st{display:none}
 .ph3d .ph-s{width:140px;height:303.5px;border-radius:19.5px;transform:matrix3d(3.50359,0.0110456,0,-4.8312e-05,-0.0501983,3.55906,0,-5.07115e-06,0,0,1,0,75.9219,32.2458,0,1)}
-.ph3d .ph-st{height:26px;font-size:10px}.ph3d .ph-st svg{height:7px}.ph3d .ph-di{top:6px;height:14px}.ph3d .ph-hd{grid-template-columns:12px minmax(0,1fr) 20px;gap:2px;padding:0 6px 5px}.ph3d .ph-bk{width:7px;height:12px;margin:0}.ph3d .ph-hd b{font-size:11.5px}.ph3d .ph-hd small{display:none}.ph3d .ph-av{width:20px;height:20px}
-.ph3d .ph-c{justify-content:flex-start;gap:6px;padding:8px 7px}.ph3d .bb{max-width:96%;padding:5px 8px 6px;font-size:13.5px;line-height:1.2}.ph3d .bb>i,.ph3d .bb.fl,.ph3d .bb.fl+.bb,.ph3d .ph-in{display:none}.ph3d .ph-home{height:3px;margin:5px auto}
+.ph3d .ph-st{height:26px;font-size:10px}.ph3d .ph-st svg{height:7px}.ph3d .ph-di{top:6px;height:14px}.ph3d .ph-hd{grid-template-columns:12px minmax(0,1fr) 20px;gap:2px;padding:0 6px 5px}.ph3d .ph-bk{width:7px;height:12px;margin:0}.ph3d .ph-hd b{font-size:11.5px;white-space:normal}.ph3d .ph-hd small{display:none}.ph3d .ph-av{width:20px;height:20px}
+.ph3d .ph-c{justify-content:flex-start;gap:6px;padding:8px 7px}.ph3d .bb{max-width:96%;padding:5px 8px 6px;font-size:13.5px;line-height:1.2}.ph3d .ph-day,.ph3d .bb>i,.ph3d .bb.fl,.ph3d .bb.fl+.bb,.ph3d .ph-in{display:none}.ph3d .bb-l li:last-child::after{display:none!important}.ph3d .bb.ls{max-width:100%;padding:6px 6px 7px 7px}.ph3d .bb-h{font-size:12.6px}.ph3d .bb-l{gap:4px;font-size:12.4px}.ph3d .bb-l li{padding-left:18px}.ph3d .bb-l .em{width:15px;height:15px}.ph3d .ph-home{height:3px;margin:5px auto}
 .dev-cap{display:block;grid-area:1/1;align-self:end;justify-self:start;width:52%;margin:0 0 -27% var(--pad);font:700 11px/1.4 var(--type);text-transform:uppercase;letter-spacing:.08em}.dev-cap b{display:block;margin-bottom:6px;font:900 23px/1.05 var(--now);text-transform:none;letter-spacing:0}}
 @media(max-width:360px){.dev-cap b{font-size:18px}}
 </style>
@@ -437,7 +438,7 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <filter id="rough" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="9" result="m"/><feColorMatrix in="m" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.95" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></svg>
 
 <header id="top" class="hero">
-<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="On this page"><a href="#system">System</a><a href="#split">What we do</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav><a class="locale" href="../" lang="ru" hreflang="ru" aria-label="Русский">RU</a><a class="cta" href="#call">30-min call</a></div>
+<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="On this page"><a href="#split">What we do</a><a href="#system">System</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav><a class="locale" href="../" lang="ru" hreflang="ru" aria-label="Русский">RU</a><a class="cta" href="#call">30-min call</a></div>
 <div class="scene" id="scene">
 <i class="cloud c3"></i><i class="cloud c1"></i><i class="cloud c2"></i>
 <div class="address stripe">
@@ -463,6 +464,20 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <script>(()=>{const h=document.getElementById("top"),v=h.querySelector(".village"),go=()=>h.classList.add("go");Promise.race([Promise.all([document.fonts.load('900 40px "Sofia Sans Extra Condensed"',"Routine"),document.fonts.load('400 17px "Sofia Sans"',"We find"),v.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,1600))]).then(()=>new Promise(r=>requestAnimationFrame(r)),()=>{}).then(go);window.heroIn=new Promise(r=>{const t=()=>h.classList.contains("go")?r():setTimeout(t,50);t()})})()</script>
 
 <main>
+<section class="works" id="split">
+<h2>How we share the work</h2>
+<p class="lead">The system takes on four routine steps. Your specialist has the last word. Need research? We can take that on too.</p>
+<ol class="letter" data-in>
+<li style="--i:0"><img src="../cut-1.webp" alt="An agency specialist interviews a client at a table"><h3 class="f2">Family intake</h3><p><span class="who">GenMetrika</span>We go through the family’s account and give each lead a status.</p></li>
+<li style="--i:1"><img src="../cut-2.webp" alt="A map and compass"><h3 class="f0">Research plan</h3><p><span class="who">GenMetrika</span>We suggest collections, parishes and surname variants.</p></li>
+<li style="--i:2"><img src="../cut-3.webp" alt="An archive volume under a magnifying glass"><h3 class="f4">Findings table</h3><p><span class="who">GenMetrika</span>One table without duplicates: source, file reference, status.</p></li>
+<li style="--i:3"><img src="../cut-4.webp" alt="An antique telephone and an envelope"><h3 class="f3">Requests &amp; calls</h3><p><span class="who">GenMetrika</span>We draft the request. An AI agent calls the archive, says it is an AI and returns a recording.</p></li>
+<li style="--i:4" class="you"><img src="../cut-5.webp" alt="A researcher holding a document"><h3 class="f5">Review</h3><p><span class="who">Your specialist</span>Checks the conclusions, signs and delivers the work to the client.</p></li>
+</ol>
+<div class="yours" id="terms"><b>Stays with you</b><p>The client, the signature and the final conclusion. We work under your brand and use case materials only for that case.</p></div>
+</section>
+
+
 <section class="proof" id="system">
 <div class="sys-top"><div><span class="kick">When you have more cases than hands</span><h2>A system for your team</h2></div><p class="lead">Cases, scans and clients live in one CRM. The Telegram assistant sends reminders and suggests where to look next.</p></div>
 <div class="sys" id="sys" data-in>
@@ -485,7 +500,7 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 </div>
 </div>
 </div></div>
-<figure class="ph ph3d" role="img" aria-label="Telegram preview. A researcher asks where to look for the Voronins after 1884. The assistant suggests a neighbouring parish, collection 160, inventory 7. After receiving a scan, it adds the scan to the case as likely and offers a reminder. All names are fictional.">
+<figure class="ph ph3d" role="img" aria-label="Telegram preview. A researcher asks where to look for the Voronins after 1884. The assistant suggests the registers of a neighbouring parish, collection 160, inventory 7. After receiving a scan, it adds the scan to the case as likely and offers a reminder. All names are fictional.">
 <div class="ph-dev"><img class="dev-img" src="../iphone-front.webp" width="640" height="1191" alt="" loading="lazy" decoding="async">
 <div class="ph-s" data-ref="640">
 <p class="ph-st"><b>9:41</b><i class="ph-di"></i><span><svg viewBox="0 0 18 12" aria-hidden="true"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.6 5.7 9.2a3.3 3.3 0 0 1 4.6 0zM3.3 6.8a6.6 6.6 0 0 1 9.4 0l-1.6 1.6a4.4 4.4 0 0 0-6.2 0zM.9 4.4a10 10 0 0 1 14.2 0l-1.6 1.6a7.8 7.8 0 0 0-11 0z"/></svg><svg class="ph-bat" viewBox="0 0 27 12" aria-hidden="true"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/><rect x="2.3" y="2.3" width="16.5" height="7.4" rx="1.7"/><path d="M25 4.2v3.6a1.9 1.9 0 0 0 0-3.6" opacity=".45"/></svg></span></p>
@@ -493,9 +508,9 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <div class="ph-c">
 <p class="ph-day">Voronin · today</p>
 <p class="bb out" style="--k:0">Where can I find the Voronins after 1884?<i>10:42<svg class="ph-tk" viewBox="0 0 17 10" aria-hidden="true"><path d="M1 5.4 4 8.4 10.5 1.4M6.4 8.4l.8.1 6.6-7.1"/></svg></i></p>
-<p class="bb in" style="--k:1">Check the next parish’s registers, collection 160, inventory 7<i>10:42</i></p>
-<p class="bb out fl" style="--k:2"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>scan_1884.jpg</b><small>2.4 MB · case note</small></span><i>10:44<svg class="ph-tk" viewBox="0 0 17 10" aria-hidden="true"><path d="M1 5.4 4 8.4 10.5 1.4M6.4 8.4l.8.1 6.6-7.1"/></svg></i></p>
-<p class="bb in" style="--k:3">I’ve added the scan to the Voronin case as likely. Shall I remind you about the archive request tomorrow?<i>10:44</i></p>
+<div class="bb in ls" style="--k:1"><b class="bb-h"><img class="em" src="../em-check.svg" width="100" height="100" alt="">Where to look next</b><ul class="bb-l"><li><img class="em" src="../em-place.svg" width="100" height="100" alt="">Neighbouring parish</li><li><img class="em" src="../em-source.svg" width="100" height="100" alt="">Parish registers</li><li><img class="em" src="../em-archive.svg" width="100" height="100" alt="">Coll. 160, inv. 7</li></ul><i>10:42</i></div>
+<p class="bb out fl" style="--k:2"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>scan_1884.jpg</b><small>2.4 MB</small></span><i>10:44<svg class="ph-tk" viewBox="0 0 17 10" aria-hidden="true"><path d="M1 5.4 4 8.4 10.5 1.4M6.4 8.4l.8.1 6.6-7.1"/></svg></i></p>
+<div class="bb in ls" style="--k:3"><b class="bb-h"><img class="em" src="../em-saved.svg" width="100" height="100" alt="">Added to the case</b><ul class="bb-l"><li><img class="em" src="../em-scan.svg" width="100" height="100" alt="">1884 scan</li><li><img class="em" src="../em-check.svg" width="100" height="100" alt="">Status: likely</li></ul><span class="bb-q"><img class="em" src="../em-time.svg" width="100" height="100" alt="">Remind you tomorrow to ask the archive?</span><i>10:44</i></div>
 </div>
 <p class="ph-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.4 12.3 19a5 5 0 0 1-7.1-7.1l8.2-8.1a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg><span>Message</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></p>
 <i class="ph-home"></i>
@@ -507,20 +522,6 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <div class="kit" id="tools"><div><b>Ready now</b><ul><li>CRM with case stages</li><li>Telegram assistant</li><li>Research plans</li><li>Draft requests</li><li>AI agent calls</li><li>PDF case files</li><li>Family tree and GEDCOM</li></ul></div><div class="kit-r"><b>We can build for you</b><ul><li>Search across databases</li><li>Handwriting transcription</li><li>Family website and book</li><li>An AI agent for one task</li></ul></div></div>
 </div>
 <p class="note">The names and data shown here are fictional.</p>
-</section>
-
-
-<section class="works" id="split">
-<h2>How we share the work</h2>
-<p class="lead">The system takes on four routine steps. Your specialist has the last word. Need research? We can take that on too.</p>
-<ol class="letter" data-in>
-<li style="--i:0"><img src="../cut-1.webp" alt="An agency specialist interviews a client at a table"><h3 class="f2">Family intake</h3><p><span class="who">GenMetrika</span>We go through the family’s account and give each lead a status.</p></li>
-<li style="--i:1"><img src="../cut-2.webp" alt="A map and compass"><h3 class="f0">Research plan</h3><p><span class="who">GenMetrika</span>We suggest collections, parishes and surname variants.</p></li>
-<li style="--i:2"><img src="../cut-3.webp" alt="An archive volume under a magnifying glass"><h3 class="f4">Findings table</h3><p><span class="who">GenMetrika</span>One table without duplicates: source, file reference, status.</p></li>
-<li style="--i:3"><img src="../cut-4.webp" alt="An antique telephone and an envelope"><h3 class="f3">Requests &amp; calls</h3><p><span class="who">GenMetrika</span>We draft the request. An AI agent calls the archive, says it is an AI and returns a recording.</p></li>
-<li style="--i:4" class="you"><img src="../cut-5.webp" alt="A researcher holding a document"><h3 class="f5">Review</h3><p><span class="who">Your specialist</span>Checks the conclusions, signs and delivers the work to the client.</p></li>
-</ol>
-<div class="yours" id="terms"><b>Stays with you</b><p>The client, the signature and the final conclusion. We work under your brand and use case materials only for that case.</p></div>
 </section>
 
 
@@ -570,7 +571,7 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <div class="f-seal" aria-hidden="true"><svg class="symbol"><use href="#g"/></svg><b>GENMETRIKA</b><small>Coll. 2026</small></div>
 <div class="ft">
 <div class="f-brand"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><p>We help genealogy agencies run their daily work: cases, archives, records and the team.</p><a class="cta" href="#call">Book a call</a></div>
-<nav aria-label="Explore"><b>Explore</b><a href="#system">System</a><a href="#split">What we do</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav>
+<nav aria-label="Explore"><b>Explore</b><a href="#split">What we do</a><a href="#system">System</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav>
 <nav aria-label="Contact"><b>Contact</b><a href="https://t.me/aistudio_max" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:hello@genmetrika.com">hello@genmetrika.com</a><a href="#call">30-min call</a></nav>
 </div>
 <div class="f-low">
