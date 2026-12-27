@@ -33,7 +33,7 @@ function boot(root, D) {
   const folk = (p, u) => u < p.u ? 0 : p.n0 + (p.n - p.n0) * Math.pow(cl((u - p.u) / (1 - p.u)), 1.25);
   const path = d => new Path2D(d), land = path(D.geo.land), lakes = path(D.geo.lakes), rivers = path(D.geo.rivers), deco = path(D.geo.deco);
   const vig = D.vig.map(v => { const o = { a: v.slice(1), m: null }, m = new Image(); m.onload = () => { o.m = m; wake(); }; m.src = BASE + v[0]; return o; });
-  let W = 0, H = 0, dpr = 1, wide = true, safe = { l: 0, r: 0, t: 0, b: 0 }, cam = null, vel = { x: 0, y: 0, w: 0 }, u = 0, play = false, speed = 0, seek = null, raf = 0, last = 0, vis = calm;
+  let W = 0, H = 0, dpr = 1, wide = true, safe = { l: 0, r: 0, t: 0, b: 0 }, cam = null, vel = { x: 0, y: 0, w: 0 }, u = 0, play = false, speed = 0, seek = null, raf = 0, last = 0, vis = calm, most = false;
   const labs = Object.values(P).map(p => { const e = document.createElement('span'); e.className = 'rm-l'; e.innerHTML = p.name + '<small></small>'; ov.append(e); return { p, e, s: e.lastChild }; });
   const pic = l => l.img ? `<img src="${l.img}" alt="">` : `<i>${l.name[0]}</i>`;
   const sks = legs.map(l => { const e = document.createElement('button'); e.type = 'button'; e.className = 'rm-sk'; e.dataset.b = l.br; e.setAttribute('aria-label', l.name + ', ' + l.y); e.innerHTML = pic(l); e.onclick = () => go(l.ub); ov.append(e); return e; });
@@ -43,7 +43,7 @@ function boot(root, D) {
   function target(u) { // frame the places in play inside the part of the map the glass leaves free
     const Ws = W - safe.l - safe.r, Hs = H - safe.t - safe.b, ml = wide ? 120 : 64, mr = wide ? 120 : 78, mt = wide ? 100 : 88, mb = wide ? 70 : 50, S = D.start; let w = S[2] - S[0], x0, x1, y0, y1;
     for (let i = 0; i < 9; i++) { const k = w / Ws; [x0, y0, x1, y1] = S; for (const p of PV) { if (!p.in.length) continue; const s = ss((u - p.ua + .06) / Math.max(.17, (p.u - p.ua) * 1.25)); if (!s) continue; x0 = Math.min(x0, mix(S[0], p.x - ml * k, s)); x1 = Math.max(x1, mix(S[2], p.x + mr * k, s)); y0 = Math.min(y0, mix(S[1], p.y - mt * k, s)); y1 = Math.max(y1, mix(S[3], p.y + mb * k, s)); } w = Math.max(x1 - x0, (y1 - y0) * Ws / Hs); }
-    return { x: (x0 + x1) / 2 + (w - x1 + x0) * (wide ? .12 : 0), y: (y0 + y1) / 2, w: Math.log(Math.min(w, 1960)) };
+    return { x: (x0 + x1) / 2 + (w - x1 + x0) * (wide ? .12 : 0), y: (y0 + y1) / 2, w: Math.log(Math.min(w, 3000)) };
   }
   function draw() {
     const Ws = W - safe.l - safe.r, Hs = H - safe.t - safe.b, s = Ws / Math.exp(cam.w), ox = safe.l + Ws / 2 - cam.x * s, oy = safe.t + Hs / 2 - cam.y * s, X = x => x * s + ox, Y = y => y * s + oy, set = () => g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -62,7 +62,7 @@ function boot(root, D) {
     const dot = (x, y, r, c) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = wide ? 2.6 : 2.2; g.strokeStyle = C.dotl; g.stroke(); };
     PV.forEach(p => { const a = p.in.length ? ss((u - p.u + .006) / .025) : 1; if (a > .02) dot(X(p.x), Y(p.y), (wide ? 5.2 : 4.3) * a, C.dot); });
     legs.forEach((l, i) => { if (on[i] > 0 && on[i] < 1) { const e = bl(l, on[i], on[i]), r = (wide ? 6.4 : 5.4) * ss((u - l.ua) / .02); g.beginPath(); g.arc(X(e[0]), Y(e[1]), r, 0, 7); g.fillStyle = C.c[l.br]; g.fill(); g.lineWidth = 2.4; g.strokeStyle = '#fff'; g.stroke(); } });
-    labs.forEach(({ p, e, s: sm }) => { let o = p.in.length ? ss((u - p.u + .03) / .05) : 1; if (!wide && s < p.min - .06) o = 0; e.style.opacity = o.toFixed(3); const [dx, dy, a] = W > 760 ? p.lab : p.labn || p.lab; e.style.transform = `translate3d(${(X(p.x) + dx).toFixed(2)}px,${(Y(p.y) + dy).toFixed(2)}px,0) translate(${a}%,-50%)`; const nn = u > .92 ? Math.round(folk(p, u)) : 0; sm.style.opacity = wide ? ss((u - .925) / .05) : 0; if (nn) sm.textContent = nn + L10.small; });
+    labs.forEach(({ p, e, s: sm }) => { let o = p.in.length ? ss((u - p.u + .03) / .05) : 1; if (!wide && s < p.min - .06) o = 0; e.style.opacity = o.toFixed(3); const [dx, dy, a] = p.labn && W <= p.labn[3] ? p.labn : p.lab; e.style.transform = `translate3d(${(X(p.x) + dx).toFixed(2)}px,${(Y(p.y) + dy).toFixed(2)}px,0) translate(${a}%,-50%)`; const nn = u > .92 ? Math.round(folk(p, u)) : 0; sm.style.opacity = wide ? ss((u - .925) / .05) : 0; if (nn) sm.textContent = nn + L10.small; });
     legs.forEach((l, i) => { const e = sks[i], p = on[i], q = (u - l.ua) / (l.ub - l.ua); if (q <= 0 || u > l.uf + .07) { e.style.visibility = 'hidden'; return; } const inn = ss(q / .22), out = 1 - ss((u - l.uf) / .06), end = wide ? 1 : 1 - ss((u - .9) / .06), xy = bl(l, p, p), k = ss((q - .6) / .5), z = wide ? 1 : .8, o = wide ? l.off : l.offn || l.off, mv = Math.sin(cl(q) * Math.PI); if (out * end < .01) { e.style.visibility = 'hidden'; return; }
       e.style.visibility = 'visible'; e.style.opacity = (inn * out * end).toFixed(3); e.style.zIndex = q < 1 ? 5 : 2; e.style.transform = `translate3d(${(X(xy[0]) + mix(0, o[0] * z, k)).toFixed(2)}px,${Math.max(safe.t + 40 * z, Y(xy[1]) + mix(-54 * z, o[1] * z, k)).toFixed(2)}px,0) translate(-50%,-50%) rotate(${(Math.sin(q * 5 + i) * 3.4 * mv + o[2] * .6 * (1 - mv)).toFixed(2)}deg) scale(${(z * mix(.5, 1, inn) * mix(.75, 1, out) * (1 + .08 * mv)).toFixed(4)})`; });
   }
@@ -92,6 +92,6 @@ function boot(root, D) {
   root.querySelectorAll('.rm-sg').forEach(e => e.innerHTML = legs.map(l => `<i data-b="${l.br}" style="left:${l.ua * 100}%;width:${(l.ub - l.ua) * 100}%;top:${3 + l.br * 6}px"></i>`).join(''));
   const fit = () => { const b = root.getBoundingClientRect(); if (!b.width || !cv.isConnected) return; W = b.width; H = b.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); wide = W > 1080; const y = $('.rm-yr').getBoundingClientRect(), l = $('.rm-ls').getBoundingClientRect(); safe = { l: 0, r: 0, t: wide ? 0 : y.bottom - b.top, b: b.bottom - (wide ? Math.min(l.top, y.top) : l.top) }; cam = target(u); vel = { x: 0, y: 0, w: 0 }; draw(); hud(); };
   fit(); new ResizeObserver(fit).observe(root); // the first size is needed at once: with reduced motion the map is drawn right away
-  paint(); icon(); if (calm) root.rmSet(1); else { let seen = false; new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (!vis) { if (play) stop(); } else if (!seen) setTimeout(() => { if (!vis || seen) return; seen = true; if (u === 0 && !play) start(); }, 500); }), { threshold: .4 }).observe(root); }
+  paint(); icon(); if (calm) root.rmSet(1); else { let seen = false; new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; most = e.intersectionRatio >= .4; if (!vis) { if (play) stop(); } else if (most && !seen) setTimeout(() => { if (!most || seen) return; seen = true; if (u === 0 && !play) start(); }, 500); }), { threshold: [0, .4] }).observe(root); }
 }
 })();
