@@ -427,7 +427,7 @@ footer{color:#fff;background:var(--ink)}
 @media(max-width:360px){.dev-cap b{font-size:18px}}
 </style>
 <link rel="stylesheet" href="rod/rodmap.css">
-<script defer src="rod/rodmap.js"></script>
+<script defer src="rod/rodmap.js" onerror="document.querySelectorAll('.rm').forEach(e=>{e.innerHTML=e.textContent;e.classList.add('off')})"></script>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
