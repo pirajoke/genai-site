@@ -401,7 +401,7 @@ footer{color:#fff;background:var(--ink)}
 @media(max-width:760px){.kit{grid-template-columns:1fr}.kit-r{border-left:0;border-top:1px solid var(--g-line)}}
 @media(max-width:700px){.address .for{letter-spacing:.06em}.kit{border-radius:20px}.kit>div{padding:14px 16px 16px}.kit ul{gap:6px}.kit li{padding:5px 10px 6px;font-size:15px}
 .letter li,.letter li:nth-child(even){grid-template-columns:82px 1fr;column-gap:14px;padding:12px 14px}.letter h3{margin:2px 0 3px;font-size:24px}.letter .f2,.letter .f0,.letter .f4,.letter .f5{font-size:25px}.letter p{font-size:15.5px;line-height:1.4}
-.yours p{font-size:16px}.ft nav:first-of-type{display:none}}
+.yours p{font-size:16px}}
 /* first screen: the village fills the sky; on phones it keeps clear of the envelope */
 @media(min-width:901px){.pic{grid-column:1/-1;grid-row:1;justify-self:end;width:clamp(58vw,calc((100svh - 205px)*1.928),100vw)}.address{grid-column:1;grid-row:1}.order{left:35%}}
 @media(max-width:900px){.pic{margin-top:18px}}
@@ -414,7 +414,7 @@ footer{color:#fff;background:var(--ink)}
 @media(max-width:600px){.sumt .rub{right:-4px;top:-32px;font-size:19px}.cw5{padding:9px;border-radius:18px}.cw-t{padding:6px 4px 4px}.sl{aspect-ratio:auto;min-height:0;height:52px;background-size:600% 600%}.sl span{top:8%;height:52%;font-size:min(20px,30cqw)}.sl[data-near]::after{display:none}}
 /* the phone is always smaller than the laptop; on small screens it stands in front of it */
 .ph3d figcaption{left:50%;right:auto;translate:-50% 0;white-space:nowrap;font-size:10.5px;letter-spacing:.04em}
-.dev-cap,html:not(.js) .sys-dev{display:none}
+.dev-cap,html:not(.js) .sys-dev,html:not(.js) .proof .note{display:none}html:not(.js) .kit{grid-column:1/-1}
 @media(min-width:1280px){.sys-dev{--pw:clamp(196px,14.6vw,222px)}}
 @media(min-width:701px) and (max-width:1279px){.sys-dev{--pw:clamp(168px,20.5vw,214px);padding-bottom:64px}}
 @media(max-width:700px){.sys-dev{--pw:min(33%,190px);margin:0 calc(var(--pad)*-1) 4px;padding:0 0 32%}.ph3d{grid-area:1/1;justify-self:end;align-self:end;margin:0 4% -30% 0}.ph3d figcaption{display:none}
@@ -423,6 +423,7 @@ footer{color:#fff;background:var(--ink)}
 .ph3d .ph-st{height:26px;font-size:10px}.ph3d .ph-st svg{height:7px}.ph3d .ph-di{top:6px;height:14px}.ph3d .ph-hd{grid-template-columns:12px minmax(0,1fr) 20px;gap:2px;padding:0 6px 5px}.ph3d .ph-bk{width:7px;height:12px;margin:0}.ph3d .ph-hd b{font-size:11.5px}.ph3d .ph-hd small{display:none}.ph3d .ph-av{width:20px;height:20px}
 .ph3d .ph-c{justify-content:flex-start;gap:6px;padding:8px 7px}.ph3d .bb{max-width:96%;padding:5px 8px 6px;font-size:13.5px;line-height:1.2}.ph3d .bb>i,.ph3d .bb.fl,.ph3d .bb.fl+.bb,.ph3d .ph-in{display:none}.ph3d .ph-home{height:3px;margin:5px auto}
 .dev-cap{display:block;grid-area:1/1;align-self:end;justify-self:start;width:52%;margin:0 0 -27% var(--pad);font:700 11px/1.4 var(--type);text-transform:uppercase;letter-spacing:.08em}.dev-cap b{display:block;margin-bottom:6px;font:900 23px/1.05 var(--now);text-transform:none;letter-spacing:0}}
+@media(max-width:360px){.dev-cap b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -511,7 +512,7 @@ footer{color:#fff;background:var(--ink)}
 <li style="--i:0"><img src="cut-1.webp" alt="Специалист агентства беседует с клиентом за столом"><h3 class="f2">Анкета</h3><p><span class="who">GenMetrika</span>Разбираем рассказ семьи, каждую зацепку отмечаем статусом.</p></li>
 <li style="--i:1"><img src="cut-2.webp" alt="Карта и компас"><h3 class="f0">План поиска</h3><p><span class="who">GenMetrika</span>Подсказываем фонды, приходы и варианты фамилии.</p></li>
 <li style="--i:2"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f4">Сводка находок</h3><p><span class="who">GenMetrika</span>Одна таблица без дублей: источник, шифр, статус.</p></li>
-<li style="--i:3"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p><span class="who">GenMetrika</span>Готовим запрос. ИИ-агент звонит в архив, представляется и отдаёт запись.</p></li>
+<li style="--i:3"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p><span class="who">GenMetrika</span>Готовим запрос. Агент звонит в архив, говорит, что он ИИ, и отдаёт запись.</p></li>
 <li style="--i:4" class="you"><img src="cut-5.webp" alt="Руки специалиста держат найденный документ"><h3 class="f5">Сверка</h3><p><span class="who">Ваш специалист</span>Проверяет выводы, подписывает и сдаёт работу клиенту.</p></li>
 </ol>
 <div class="yours" id="terms"><b>Остаётся за вами</b><p>Клиент, подпись и финальный вывод. Работаем под вашим брендом, материалы заказа берём только для работы по нему.</p></div>
@@ -610,7 +611,7 @@ function fq(i,focus){tabs.forEach((b,k)=>{const on=k===i;b.setAttribute("aria-se
 tabs.forEach((b,i)=>{b.onclick=()=>fq(i);b.onkeydown=e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k==null)return;e.preventDefault();fq((k+n)%n,true)}});fq(0);
 // call: the drawer wall is the calendar; picking a drawer fills the summary and the Telegram prefill
 const cw=$("cw5"),pk=$("cl-pick"),bk=$("booked"),D=["вс","пн","вт","ср","чт","пт","сб"],M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],T=["10:00","11:30","14:00","15:30","17:00"],dl=[];
-for(const d=new Date();dl.length<5;){d.setDate(d.getDate()+1);if(d.getDay()%6&&!(d.getMonth()===0&&d.getDate()<9))dl.push({w:D[d.getDay()],n:d.getDate(),m:M[d.getMonth()],ym:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),iso:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})}
+for(const d=new Date();dl.length<5;){d.setDate(d.getDate()+1);if(d.getDay()%6&&!(d.getMonth()===0&&d.getDate()<9||d.getMonth()===11&&d.getDate()===31))dl.push({w:D[d.getDay()],n:d.getDate(),m:M[d.getMonth()],ym:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),iso:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})}
 dl.forEach(x=>cw.insertAdjacentHTML("beforeend",'<span class="dh" aria-hidden="true"><small>'+x.w+"</small>"+x.n+" "+x.m.slice(0,3)+"</span>"));
 const sl=[];T.forEach((t,r)=>dl.forEach((x,c)=>{const b=document.createElement("button");b.type="button";b.className="sl";b.style.cssText="--c:"+c+";--r:"+r;b.dataset.d=x.w+", "+x.n+" "+x.m;b.dataset.t=t;b.dataset.ym=x.ym;b.dataset.iso=x.iso;b.setAttribute("aria-label",b.dataset.d+", "+t);b.innerHTML="<span>"+t+"</span>";b.onclick=()=>pick(sl.indexOf(b),true);cw.append(b);sl.push(b)}));
 function pick(i,user){sl.forEach((b,k)=>{b.setAttribute("aria-pressed",k===i);b.tabIndex=k===i?0:-1});const b=sl[i];pk.textContent=b.dataset.d+" · "+b.dataset.t+" МСК";$("bk-tg").textContent="Отправить это время в Telegram";delete sl[0].dataset.near;$("bk-tg").href="https://t.me/aistudio_max?text="+encodeURIComponent("Здравствуйте! Хотим бесплатную консультацию и 7-дневный пилот GenMetrika. Удобно: "+b.dataset.d+", "+b.dataset.t+" МСК.");document.querySelector(".cl-cal").href="https://calendly.com/thegreatgatsby456/30min?month="+b.dataset.ym+"&date="+b.dataset.iso;if(user){bk.hidden=false;bk.classList.remove("go");void bk.offsetWidth;bk.classList.add("go")}}
