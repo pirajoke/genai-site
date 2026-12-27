@@ -437,7 +437,7 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <filter id="rough" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="9" result="m"/><feColorMatrix in="m" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.95" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></svg>
 
 <header id="top" class="hero">
-<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="On this page"><a href="#system">System</a><a href="#split">What we do</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav><a class="locale" href="../" lang="ru" hreflang="ru" aria-label="Русский">RU</a><a class="cta" href="#call">30-min call</a></div>
+<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="On this page"><a href="#split">What we do</a><a href="#system">System</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav><a class="locale" href="../" lang="ru" hreflang="ru" aria-label="Русский">RU</a><a class="cta" href="#call">30-min call</a></div>
 <div class="scene" id="scene">
 <i class="cloud c3"></i><i class="cloud c1"></i><i class="cloud c2"></i>
 <div class="address stripe">
@@ -463,6 +463,20 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <script>(()=>{const h=document.getElementById("top"),v=h.querySelector(".village"),go=()=>h.classList.add("go");Promise.race([Promise.all([document.fonts.load('900 40px "Sofia Sans Extra Condensed"',"Routine"),document.fonts.load('400 17px "Sofia Sans"',"We find"),v.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,1600))]).then(()=>new Promise(r=>requestAnimationFrame(r)),()=>{}).then(go);window.heroIn=new Promise(r=>{const t=()=>h.classList.contains("go")?r():setTimeout(t,50);t()})})()</script>
 
 <main>
+<section class="works" id="split">
+<h2>How we share the work</h2>
+<p class="lead">The system takes on four routine steps. Your specialist has the last word. Need research? We can take that on too.</p>
+<ol class="letter" data-in>
+<li style="--i:0"><img src="../cut-1.webp" alt="An agency specialist interviews a client at a table"><h3 class="f2">Family intake</h3><p><span class="who">GenMetrika</span>We go through the family’s account and give each lead a status.</p></li>
+<li style="--i:1"><img src="../cut-2.webp" alt="A map and compass"><h3 class="f0">Research plan</h3><p><span class="who">GenMetrika</span>We suggest collections, parishes and surname variants.</p></li>
+<li style="--i:2"><img src="../cut-3.webp" alt="An archive volume under a magnifying glass"><h3 class="f4">Findings table</h3><p><span class="who">GenMetrika</span>One table without duplicates: source, file reference, status.</p></li>
+<li style="--i:3"><img src="../cut-4.webp" alt="An antique telephone and an envelope"><h3 class="f3">Requests &amp; calls</h3><p><span class="who">GenMetrika</span>We draft the request. An AI agent calls the archive, says it is an AI and returns a recording.</p></li>
+<li style="--i:4" class="you"><img src="../cut-5.webp" alt="A researcher holding a document"><h3 class="f5">Review</h3><p><span class="who">Your specialist</span>Checks the conclusions, signs and delivers the work to the client.</p></li>
+</ol>
+<div class="yours" id="terms"><b>Stays with you</b><p>The client, the signature and the final conclusion. We work under your brand and use case materials only for that case.</p></div>
+</section>
+
+
 <section class="proof" id="system">
 <div class="sys-top"><div><span class="kick">When you have more cases than hands</span><h2>A system for your team</h2></div><p class="lead">Cases, scans and clients live in one CRM. The Telegram assistant sends reminders and suggests where to look next.</p></div>
 <div class="sys" id="sys" data-in>
@@ -507,20 +521,6 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <div class="kit" id="tools"><div><b>Ready now</b><ul><li>CRM with case stages</li><li>Telegram assistant</li><li>Research plans</li><li>Draft requests</li><li>AI agent calls</li><li>PDF case files</li><li>Family tree and GEDCOM</li></ul></div><div class="kit-r"><b>We can build for you</b><ul><li>Search across databases</li><li>Handwriting transcription</li><li>Family website and book</li><li>An AI agent for one task</li></ul></div></div>
 </div>
 <p class="note">The names and data shown here are fictional.</p>
-</section>
-
-
-<section class="works" id="split">
-<h2>How we share the work</h2>
-<p class="lead">The system takes on four routine steps. Your specialist has the last word. Need research? We can take that on too.</p>
-<ol class="letter" data-in>
-<li style="--i:0"><img src="../cut-1.webp" alt="An agency specialist interviews a client at a table"><h3 class="f2">Family intake</h3><p><span class="who">GenMetrika</span>We go through the family’s account and give each lead a status.</p></li>
-<li style="--i:1"><img src="../cut-2.webp" alt="A map and compass"><h3 class="f0">Research plan</h3><p><span class="who">GenMetrika</span>We suggest collections, parishes and surname variants.</p></li>
-<li style="--i:2"><img src="../cut-3.webp" alt="An archive volume under a magnifying glass"><h3 class="f4">Findings table</h3><p><span class="who">GenMetrika</span>One table without duplicates: source, file reference, status.</p></li>
-<li style="--i:3"><img src="../cut-4.webp" alt="An antique telephone and an envelope"><h3 class="f3">Requests &amp; calls</h3><p><span class="who">GenMetrika</span>We draft the request. An AI agent calls the archive, says it is an AI and returns a recording.</p></li>
-<li style="--i:4" class="you"><img src="../cut-5.webp" alt="A researcher holding a document"><h3 class="f5">Review</h3><p><span class="who">Your specialist</span>Checks the conclusions, signs and delivers the work to the client.</p></li>
-</ol>
-<div class="yours" id="terms"><b>Stays with you</b><p>The client, the signature and the final conclusion. We work under your brand and use case materials only for that case.</p></div>
 </section>
 
 
@@ -570,7 +570,7 @@ html:not(.js) .from{white-space:normal;height:auto;line-height:1}
 <div class="f-seal" aria-hidden="true"><svg class="symbol"><use href="#g"/></svg><b>GENMETRIKA</b><small>Coll. 2026</small></div>
 <div class="ft">
 <div class="f-brand"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><p>We help genealogy agencies run their daily work: cases, archives, records and the team.</p><a class="cta" href="#call">Book a call</a></div>
-<nav aria-label="Explore"><b>Explore</b><a href="#system">System</a><a href="#split">What we do</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav>
+<nav aria-label="Explore"><b>Explore</b><a href="#split">What we do</a><a href="#system">System</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav>
 <nav aria-label="Contact"><b>Contact</b><a href="https://t.me/aistudio_max" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:hello@genmetrika.com">hello@genmetrika.com</a><a href="#call">30-min call</a></nav>
 </div>
 <div class="f-low">

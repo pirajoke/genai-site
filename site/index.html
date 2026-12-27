@@ -432,7 +432,7 @@ footer{color:#fff;background:var(--ink)}
 <filter id="rough" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="9" result="m"/><feColorMatrix in="m" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.95" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></svg>
 
 <header id="top" class="hero">
-<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="По странице"><a href="#system">Система</a><a href="#split">Что берём</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav><a class="locale" href="en/" lang="en" hreflang="en" aria-label="English">EN</a><a class="cta" href="#call">Созвон 30 минут</a></div>
+<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="По странице"><a href="#split">Что берём</a><a href="#system">Система</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav><a class="locale" href="en/" lang="en" hreflang="en" aria-label="English">EN</a><a class="cta" href="#call">Созвон 30 минут</a></div>
 <div class="scene" id="scene">
 <i class="cloud c3"></i><i class="cloud c1"></i><i class="cloud c2"></i>
 <div class="address stripe">
@@ -458,6 +458,20 @@ footer{color:#fff;background:var(--ink)}
 <script>(()=>{const h=document.getElementById("top"),v=h.querySelector(".village"),go=()=>h.classList.add("go");Promise.race([Promise.all([document.fonts.load('900 40px "Sofia Sans Extra Condensed"',"Рутину"),document.fonts.load('400 17px "Sofia Sans"',"Находим"),v.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,1600))]).then(()=>new Promise(r=>requestAnimationFrame(r)),()=>{}).then(go);window.heroIn=new Promise(r=>{const t=()=>h.classList.contains("go")?r():setTimeout(t,50);t()})})()</script>
 
 <main>
+<section class="works" id="split">
+<h2>Что берём на себя, что остаётся за вами</h2>
+<p class="lead">Четыре шага рутины забирает система. Последнее слово за вашим специалистом. Нужен ресерч? Возьмём и его.</p>
+<ol class="letter" data-in>
+<li style="--i:0"><img src="cut-1.webp" alt="Специалист агентства беседует с клиентом за столом"><h3 class="f2">Анкета</h3><p><span class="who">GenMetrika</span>Разбираем рассказ семьи, каждую зацепку отмечаем статусом.</p></li>
+<li style="--i:1"><img src="cut-2.webp" alt="Карта и компас"><h3 class="f0">План поиска</h3><p><span class="who">GenMetrika</span>Подсказываем фонды, приходы и варианты фамилии.</p></li>
+<li style="--i:2"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f4">Сводка находок</h3><p><span class="who">GenMetrika</span>Одна таблица без дублей: источник, шифр, статус.</p></li>
+<li style="--i:3"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p><span class="who">GenMetrika</span>Готовим запрос. Агент звонит в архив, говорит, что он ИИ, и отдаёт запись.</p></li>
+<li style="--i:4" class="you"><img src="cut-5.webp" alt="Руки специалиста держат найденный документ"><h3 class="f5">Сверка</h3><p><span class="who">Ваш специалист</span>Проверяет выводы, подписывает и сдаёт работу клиенту.</p></li>
+</ol>
+<div class="yours" id="terms"><b>Остаётся за вами</b><p>Клиент, подпись и финальный вывод. Работаем под вашим брендом, материалы заказа берём только для работы по нему.</p></div>
+</section>
+
+
 <section class="proof" id="system">
 <div class="sys-top"><div><span class="kick">Когда заказов больше, чем рук</span><h2>Система для вашей команды</h2></div><p class="lead">Заказы, сканы и клиенты лежат в одной CRM. Помощник в Telegram напоминает о делах и подсказывает, где искать дальше.</p></div>
 <div class="sys" id="sys" data-in>
@@ -502,20 +516,6 @@ footer{color:#fff;background:var(--ink)}
 <div class="kit" id="tools"><div><b>Уже работает</b><ul><li>CRM с этапами заказа</li><li>Помощник в Telegram</li><li>План поиска</li><li>Черновики запросов</li><li>Звонки ИИ-агента</li><li>Досье в PDF</li><li>Древо и GEDCOM</li></ul></div><div class="kit-r"><b>Сделаем под вас</b><ul><li>Поиск по нескольким базам</li><li>Чтение рукописей</li><li>Сайт и книга рода</li><li>ИИ-агент под задачу</li></ul></div></div>
 </div>
 <p class="note">Имена и данные на макете вымышлены.</p>
-</section>
-
-
-<section class="works" id="split">
-<h2>Что берём на себя, что остаётся за вами</h2>
-<p class="lead">Четыре шага рутины забирает система. Последнее слово за вашим специалистом. Нужен ресерч? Возьмём и его.</p>
-<ol class="letter" data-in>
-<li style="--i:0"><img src="cut-1.webp" alt="Специалист агентства беседует с клиентом за столом"><h3 class="f2">Анкета</h3><p><span class="who">GenMetrika</span>Разбираем рассказ семьи, каждую зацепку отмечаем статусом.</p></li>
-<li style="--i:1"><img src="cut-2.webp" alt="Карта и компас"><h3 class="f0">План поиска</h3><p><span class="who">GenMetrika</span>Подсказываем фонды, приходы и варианты фамилии.</p></li>
-<li style="--i:2"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f4">Сводка находок</h3><p><span class="who">GenMetrika</span>Одна таблица без дублей: источник, шифр, статус.</p></li>
-<li style="--i:3"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p><span class="who">GenMetrika</span>Готовим запрос. Агент звонит в архив, говорит, что он ИИ, и отдаёт запись.</p></li>
-<li style="--i:4" class="you"><img src="cut-5.webp" alt="Руки специалиста держат найденный документ"><h3 class="f5">Сверка</h3><p><span class="who">Ваш специалист</span>Проверяет выводы, подписывает и сдаёт работу клиенту.</p></li>
-</ol>
-<div class="yours" id="terms"><b>Остаётся за вами</b><p>Клиент, подпись и финальный вывод. Работаем под вашим брендом, материалы заказа берём только для работы по нему.</p></div>
 </section>
 
 
@@ -565,7 +565,7 @@ footer{color:#fff;background:var(--ink)}
 <div class="f-seal" aria-hidden="true"><svg class="symbol"><use href="#g"/></svg><b>GENMETRIKA</b><small>ф. 2026</small></div>
 <div class="ft">
 <div class="f-brand"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><p>Помогаем генеалогическим агентствам наладить операционную работу: заказы, архивы, база и команда.</p><a class="cta" href="#call">Записаться на созвон</a></div>
-<nav aria-label="Страница"><b>Страница</b><a href="#system">Система</a><a href="#split">Что берём</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+<nav aria-label="Страница"><b>Страница</b><a href="#split">Что берём</a><a href="#system">Система</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
 <nav aria-label="Связь"><b>Связь</b><a href="https://t.me/aistudio_max" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:hello@genmetrika.com">hello@genmetrika.com</a><a href="#call">Созвон 30 минут</a></nav>
 </div>
 <div class="f-low">
