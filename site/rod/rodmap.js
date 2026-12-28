@@ -41,9 +41,9 @@ function boot(root, D) {
   const card = (l, idle) => `<div class="cd"><span class="rm-ph">${pic(l)}</span><span class="rm-tx"><small>${idle ? D.places.zar.name : `${l.y} · ${l.a.name} ${('→ ' + l.b.name).replace(/ /g, '\u00a0')}`}</small><b>${l.name}</b><span>${idle ? L10.leaves(l.y) : l.t}</span></span></div>`;
   function setLane(L, l, idle) { const key = l.i + (idle ? 'i' : ''); if (L.cur === key) return; const old = L.box.lastElementChild; [...L.box.children].slice(0, -1).forEach(x => x.remove()); L.box.insertAdjacentHTML('beforeend', card(l, idle)); L.e.classList.toggle('idle', idle); if (old) { if (calm) old.remove(); else { old.classList.add('out'); setTimeout(() => old.remove(), 700); } } L.cur = key; }
   function target(u) { // frame the places in play inside the part of the map the glass leaves free
-    const Ws = W - safe.l - safe.r, Hs = H - safe.t - safe.b, ml = wide ? 120 : 64, mr = wide ? 120 : 78, mt = wide ? 100 : 88, mb = wide ? 70 : 50, S = D.start; let w = S[2] - S[0], x0, x1, y0, y1;
+    const Ws = W - safe.l - safe.r, Hs = H - safe.t - safe.b, ml = wide ? 134 : 64, mr = wide ? 120 : 78, mt = wide ? 100 : 88, mb = wide ? 70 : 50, S = D.start; let w = S[2] - S[0], x0, x1, y0, y1;
     for (let i = 0; i < 9; i++) { const k = w / Ws; [x0, y0, x1, y1] = S; for (const p of PV) { if (!p.in.length) continue; const s = ss((u - p.ua + .06) / Math.max(.17, (p.u - p.ua) * 1.25)); if (!s) continue; x0 = Math.min(x0, mix(S[0], p.x - ml * k, s)); x1 = Math.max(x1, mix(S[2], p.x + mr * k, s)); y0 = Math.min(y0, mix(S[1], p.y - mt * k, s)); y1 = Math.max(y1, mix(S[3], p.y + mb * k, s)); } w = Math.max(x1 - x0, (y1 - y0) * Ws / Hs); }
-    w = Math.min(w, 3000); const k = w / Ws, at = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : cl(v, lo, hi); // the drawn map is 3200 wide from -900: never show its edge
+    w = Math.min(w, 3000, 3160 * Ws / W); const k = w / Ws, at = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : cl(v, lo, hi); // the drawn map is 3200 wide from -900: never show its edge
     return { x: at((x0 + x1) / 2, -900 + (safe.l + Ws / 2) * k, 2300 - (safe.r + Ws / 2) * k), y: Math.max((y0 + y1) / 2, -900 + (safe.t + Hs / 2) * k), w: Math.log(w) };
   }
   function draw() {
