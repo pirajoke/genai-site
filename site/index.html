@@ -209,8 +209,8 @@ footer{color:#fff;background:var(--ink)}
 .address p.deal{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:0 0 16px;padding:8px 0 10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);max-width:none}.deal b{font:900 clamp(30px,2.6vw,40px)/1 var(--now);color:#c42c10;white-space:nowrap}.deal span{font:700 13px/1.3 var(--type);text-transform:uppercase;letter-spacing:.04em;max-width:26ch}
 .stamp b{white-space:nowrap;font-size:12px}
 .order{position:absolute;z-index:4;left:9%;bottom:clamp(12px,1.6vw,24px);background:#fff;border:2px solid var(--ink);padding:4px 10px;font:700 12px/1.2 var(--type);text-transform:uppercase;letter-spacing:.04em;rotate:-2deg;box-shadow:4px 4px 0 var(--ink)}
-.works>.lead{margin-top:14px}.letter .who{display:block;margin-bottom:4px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#c42c10}
-.letter li.you{background:var(--ink);color:#fff}.letter li.you img{mix-blend-mode:normal;background:#fff}.letter li.you .who{color:var(--sky)}
+.works>.lead{margin-top:14px;max-width:none}@media(min-width:1101px){.works{padding-block:clamp(36px,6svh,80px)}.works .letter{margin-top:42px}.works .letter h3{min-height:1.25em}.yours{margin-top:32px}.works .yours p{max-width:none}}.letter .who{display:block;margin-bottom:4px;font:700 11px/1.2 var(--type);text-transform:uppercase;letter-spacing:.12em;color:#c42c10}
+.letter li.you{background:var(--ink);color:#fff}.letter li.you img{mix-blend-mode:normal;background:#fff}.letter li.you .who{color:var(--sky)}.letter li.you a{color:#fff;font-weight:700;white-space:nowrap;text-underline-offset:3px}
 .yours{margin-top:clamp(30px,3vw,46px);display:grid;grid-template-columns:auto 1fr;gap:12px 28px;align-items:center;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px var(--ink);padding:16px clamp(16px,2vw,28px)}.yours b{font:900 clamp(24px,2.2vw,32px)/1 var(--now)}
 .yours ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px 36px}.yours li{display:flex;gap:10px;align-items:baseline;font-size:16px}.yours li::before{content:"";flex:none;width:10px;height:10px;background:var(--ink);rotate:45deg}
 .proof>.lead{margin-top:12px}
@@ -462,16 +462,16 @@ footer{color:#fff;background:var(--ink)}
 
 <main>
 <section class="works" id="split">
-<h2>Что берём на себя, что остаётся за вами</h2>
-<p class="lead">Четыре шага рутины забирает система. Последнее слово за вашим специалистом. Нужен ресерч? Возьмём и его.</p>
+<h2>Что снимаем с вашей команды</h2>
+<p class="lead">Пять дел, на которые у агентства уходит время. Можно взять одно или все сразу.</p>
 <ol class="letter" data-in>
-<li style="--i:0"><img src="cut-1.webp" alt="Специалист агентства беседует с клиентом за столом"><h3 class="f2">Анкета</h3><p><span class="who">GenMetrika</span>Разбираем рассказ семьи, каждую зацепку отмечаем статусом.</p></li>
-<li style="--i:1"><img src="cut-2.webp" alt="Карта и компас"><h3 class="f0">План поиска</h3><p><span class="who">GenMetrika</span>Подсказываем фонды, приходы и варианты фамилии.</p></li>
-<li style="--i:2"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f4">Сводка находок</h3><p><span class="who">GenMetrika</span>Одна таблица без дублей: источник, шифр, статус.</p></li>
-<li style="--i:3"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p><span class="who">GenMetrika</span>Готовим запрос. Агент звонит в архив, говорит, что он ИИ, и отдаёт запись.</p></li>
-<li style="--i:4" class="you"><img src="cut-5.webp" alt="Руки специалиста держат найденный документ"><h3 class="f5">Сверка</h3><p><span class="who">Ваш специалист</span>Проверяет выводы, подписывает и сдаёт работу клиенту.</p></li>
+<li style="--i:0"><img src="cut-5.webp" alt="Руки разбирают старые бумаги и связки писем"><h3 class="f2">Разбор папок</h3><p><span class="who">Год работы, гигабайты</span>Раскладываем сканы и отчёты по папкам, отмечаем дубли. На вашем компьютере, без облака.</p></li>
+<li style="--i:1"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f0">Поиск записей</h3><p><span class="who">Открытые базы и архивы</span>Находки со ссылкой или шифром. И список: где искали и чего не нашли.</p></li>
+<li style="--i:2"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p><span class="who">Архив молчит</span>Готовим запрос. Агент звонит в архив, говорит, что он ИИ, и отдаёт запись.</p></li>
+<li style="--i:3"><img src="cut-6.webp" alt="Поезд идёт по мосту"><h3 class="f4">Заказы и сроки</h3><p><span class="who">Кто что ведёт</span>Все заказы в одной CRM. Помощник в Telegram напомнит, где ждём ответа.</p></li>
+<li style="--i:4" class="you"><img src="cut-2.webp" alt="Карта с дорогами и компас"><h3 class="f5">Сайт рода</h3><p><span class="who">Что отдать семье</span>Карта, древо и фото вместо папки с PDF. Под вашим брендом. <a href="#family">Пример ↓</a></p></li>
 </ol>
-<div class="yours" id="terms"><b>Остаётся за вами</b><p>Клиент, подпись и финальный вывод. Работаем под вашим брендом, материалы заказа берём только для работы по нему.</p></div>
+<div class="yours" id="terms"><b>Остаётся за вами</b><p>Клиент, проверка и подпись: выводы делает ваш специалист. Работаем под вашим брендом, материалы заказа берём только для работы по нему.</p></div>
 </section>
 
 
@@ -523,7 +523,7 @@ footer{color:#fff;background:var(--ink)}
 
 
 <section class="rod" id="family">
-<div class="rod-h"><div><span class="kick">Для ваших клиентов</span><h2>Ещё одна услуга в вашем прайсе: сайт рода</h2></div><p class="lead">Вы сдаёте клиенту не папку с PDF, а живой сайт под своим брендом. Собираем мы, продаёте вы.</p></div>
+<div class="rod-h"><div><span class="kick">Для ваших клиентов</span><h2>Сайт рода</h2></div><p class="lead">Семья видит на карте, как расселялись предки. Собираем мы, отдаёте вы под своим брендом.</p></div>
 <div class="rm" data-map="ru" role="group" aria-label="Карта расселения вымышленной семьи Ворониных: три ветви рода с 1684 года до наших дней"><noscript><img class="rm-pic" src="rod/map-ru.webp" width="1360" height="760" alt="Карта: из деревни Заречье три ветви семьи расходятся в 11 городов"></noscript></div>
 <div class="rod-f"><ul><li>Карта расселения</li><li>Древо</li><li>Люди и фото</li><li>Документы с шифрами</li><li>Вход для семьи по коду</li></ul><p class="rod-p">Цена после консультации<small>зависит от числа людей и документов</small></p><a class="cta" href="voroniny/">Открыть пример сайта →</a></div>
 <p class="rod-n">Семья Ворониных вымышлена.</p>
