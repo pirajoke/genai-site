@@ -25,7 +25,7 @@
     try { localStorage.setItem(K, y ? "yes" : "no") } catch (e) {}
     box.hidden = true;
     if (location.hash === "#cookie") history.replaceState(null, "", location.pathname + location.search);
-    if (y) load(); else if (v === "yes") location.reload();
+    if (y) load(); else if (loaded) location.reload();
   });
   if (v === "yes") load();
   if (v === null || location.hash === "#cookie") box.hidden = false;
