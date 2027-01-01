@@ -2,11 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>/* язык: ru → эта страница, fr → /fr/, остальные → /en/; выбор переключателем (gm-lang) важнее языка браузера */(()=>{let s=null;try{s=localStorage.getItem("gm-lang")}catch(e){}if(s==="ru"||/[?&]lang=ru\b/.test(location.search)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;const l=s||String((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);if(l&&l!=="ru")location.replace((l==="fr"?"fr/":"en/")+location.hash)})()</script>
 <title>GenMetrika — система для генеалогических агентств</title>
 <link rel="canonical" href="https://genmetrika.com/">
 <link rel="alternate" hreflang="ru" href="https://genmetrika.com/">
 <link rel="alternate" hreflang="en" href="https://genmetrika.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://genmetrika.com/">
+<link rel="alternate" hreflang="fr" href="https://genmetrika.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://genmetrika.com/en/">
 <meta name="description" content="Находим, где генеалогическое агентство теряет время, и собираем систему: CRM, помощник в Telegram, план поиска и запросы. Консультация и 7-дневный пилот проекта — бесплатно.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GenMetrika">
@@ -425,7 +427,7 @@ footer{color:#fff;background:var(--ink)}
 .ph3d .ph-c{justify-content:flex-start;gap:6px;padding:8px 7px}.ph3d .bb{max-width:96%;padding:5px 8px 6px;font-size:13.5px;line-height:1.2}.ph3d .ph-day,.ph3d .bb>i,.ph3d .bb.fl,.ph3d .bb.fl+.bb,.ph3d .ph-in{display:none}.ph3d .bb-l li:last-child::after{display:none!important}.ph3d .bb.ls{max-width:100%;padding:6px 6px 7px 7px}.ph3d .bb-h{font-size:12.6px}.ph3d .bb-l{gap:4px;font-size:12.4px}.ph3d .bb-l li{padding-left:18px}.ph3d .bb-l .em{width:15px;height:15px}.ph3d .ph-home{height:3px;margin:5px auto}
 .dev-cap{display:block;grid-area:1/1;align-self:end;justify-self:start;width:52%;margin:0 0 -27% var(--pad);font:700 11px/1.4 var(--type);text-transform:uppercase;letter-spacing:.08em}.dev-cap b{display:block;margin-bottom:6px;font:900 23px/1.05 var(--now);text-transform:none;letter-spacing:0}}
 @media(max-width:360px){.dev-cap b{font-size:18px}}
-</style>
+.locale+.locale{margin-left:0}</style>
 <link rel="stylesheet" href="rod/rodmap.css">
 <script defer src="rod/rodmap.js" onerror="document.querySelectorAll('.rm').forEach(e=>{e.innerHTML=e.textContent;e.classList.add('off')})"></script>
 </head>
@@ -435,7 +437,7 @@ footer{color:#fff;background:var(--ink)}
 <filter id="rough" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="9" result="m"/><feColorMatrix in="m" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.95" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></svg>
 
 <header id="top" class="hero">
-<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="По странице"><a href="#split">Что берём</a><a href="#system">Система</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav><a class="locale" href="en/" lang="en" hreflang="en" aria-label="English">EN</a><a class="cta" href="#call">Созвон 30 минут</a></div>
+<div class="bar"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><nav aria-label="По странице"><a href="#split">Что берём</a><a href="#system">Система</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav><a class="locale" href="en/" lang="en" hreflang="en" aria-label="English">EN</a><a class="locale" href="fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a class="cta" href="#call">Созвон 30 минут</a></div>
 <div class="scene" id="scene">
 <i class="cloud c3"></i><i class="cloud c1"></i><i class="cloud c2"></i>
 <div class="address stripe">
@@ -805,5 +807,6 @@ $("scene").addEventListener("pointermove",e=>{const s=$("scene").style;s.setProp
 </script>
 <script src="devices.js"></script>
 <script>/* village behind the glass: fetched only when the section is near, desktop only */(()=>{const s=document.querySelectorAll(".cap,.faq");if(!("IntersectionObserver"in window)){s.forEach(e=>e.classList.add("vil"));return}const o=new IntersectionObserver(n=>n.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vil");o.unobserve(e.target)}}),{rootMargin:"1200px 0px"});s.forEach(e=>o.observe(e))})()</script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[hreflang]");if(a)try{localStorage.setItem("gm-lang",a.hreflang)}catch(_){}})</script>
 </body>
 </html>
