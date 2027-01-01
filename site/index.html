@@ -433,6 +433,17 @@ footer{color:#fff;background:var(--ink)}
 .fb{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:0 18px;font-size:10.5px;letter-spacing:.1em}.fb span:nth-child(2){flex-basis:100%;order:3;line-height:1.5;padding-bottom:10px}.fb span:first-child{flex-basis:100%;padding-top:8px}.fb a{min-height:36px}}
 /* Макс 01.01: без мелких служебных надписей */
 .years,.address .postm,.fq-pm,.f-low{display:none!important}.fq-pc b{padding-top:20px}.address .only{border-bottom:0;margin-bottom:0;padding-bottom:0}.fb{margin-top:28px}@media(max-width:600px){.fb{margin-top:14px}}
+/* Макс 01.01: «много мелких надписей, сделай пунктами» */
+.pts{list-style:none;display:grid;gap:8px;margin:0;padding:0;font-size:18px;line-height:1.3}.pts li{position:relative;padding-left:20px}.pts li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.address .pts{margin:14px 0 16px;gap:6px}.fq-p .pts{margin-top:16px;font-size:clamp(18px,1.4vw,21px);gap:10px}.pr-note{padding:18px 20px}.pr-note .pts{font-size:17px}
+.sys-top,.rod-h{grid-template-columns:1fr}.pr-head{grid-template-columns:auto minmax(0,1fr)}
+.tg .dia{font-size:17px;gap:9px;margin-top:4px}.tg-out{font-size:16px}.tg-out b{font-weight:700}.deal span{font:700 17px/1.2 "Sofia Sans",sans-serif;text-transform:none;letter-spacing:0}.cw-t span{font:700 16px/1.3 "Sofia Sans",sans-serif;text-transform:none;letter-spacing:0}
+.path{margin-top:22px}.path li{align-items:center}.path li::before{grid-row:auto}.kit li{font-size:17px}
+@media(max-width:600px){.pr-head{grid-template-columns:1fr}.fq-tabs b{display:none}.fq-tabs .fq-s{font-size:17px}.fq-tabs button,.fq-tabs [aria-selected=true]{justify-content:center;padding:12px 10px}.kit li{font-size:16px}}
+.sl::after,.cm,.address .stamp b,.cw-sts span{display:none!important}.for{font:700 15px/1.3 "Sofia Sans",sans-serif;text-transform:none;letter-spacing:0}.address .for{letter-spacing:0}
+footer nav a,footer nav b,.fb,.fb *,.cl-t~* a,.sumt a{font-family:"Sofia Sans",sans-serif!important;text-transform:none!important;letter-spacing:0!important}footer nav a{font-size:16px!important}footer nav b{font-size:15px!important}.fb,.fb *{font-size:14px!important}
+@media(min-width:901px){.yours ul{grid-template-columns:repeat(3,max-content)}.pr-note .pts{grid-template-columns:repeat(2,minmax(0,auto));gap:8px 32px}}
+@media(max-width:600px){.f-brand{display:grid;grid-template-columns:1fr;gap:14px;justify-items:start}.f-brand .cta{grid-column:1;grid-row:auto;justify-self:start}}
 </style>
 <link rel="stylesheet" href="rod/rodmap.css">
 <script defer src="rod/rodmap.js" onerror="document.querySelectorAll('.rm').forEach(e=>{e.innerHTML=e.textContent;e.classList.add('off')})"></script>
@@ -451,10 +462,9 @@ footer{color:#fff;background:var(--ink)}
 <svg class="postm" viewBox="0 0 130 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="6.6" textLength="32" lengthAdjust="spacingAndGlyphs" fill="currentColor">GENMETRIKA</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" textLength="30" lengthAdjust="spacingAndGlyphs" fill="currentColor">15.12.26</text></svg>
 <p class="for">Для генеалогических агентств</p>
 <h1 aria-label="Рутину берём на себя"><span aria-hidden="true">Рутину берём</span> <span class="from" id="from" aria-hidden="true"><b class="now">на себя</b></span></h1>
-<p>Система для вашей команды: CRM по заказам, помощник в Telegram, план поиска и запросы в архивы. ИИ делает рутину, выводы остаются за вашими людьми.</p>
-<p class="deal"><b>Бесплатно</b><span>консультация и 7-дневный пилот проекта</span></p>
+<ul class="pts"><li>CRM для ваших заказов</li><li>Помощник в Telegram</li><li>Поиск и запросы в архивы</li></ul>
+<p class="deal"><b>Бесплатно</b><span>7 дней пилота</span></p>
 <div class="actions"><a class="cta" href="#call">Записаться на созвон</a><a href="#system">Посмотреть систему ↓</a></div>
-<p class="only">С частными клиентами тоже сотрудничаем.</p>
 <div class="years" id="years" role="group" aria-label="Запись какого года показать"></div>
 </div>
 <div class="pic">
@@ -470,20 +480,19 @@ footer{color:#fff;background:var(--ink)}
 <main>
 <section class="works" id="split">
 <h2>Что снимаем с вашей команды</h2>
-<p class="lead">Пять дел, на которые у агентства уходит время. Можно взять одно или все сразу.</p>
 <ol class="letter" data-in>
-<li style="--i:0"><img src="cut-5.webp" alt="Руки разбирают старые бумаги и связки писем"><h3 class="f2">Разбор папок</h3><p>Раскладываем сканы и отчёты по папкам, отмечаем дубли. На вашем компьютере, без облака.</p></li>
-<li style="--i:1"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f0">Поиск записей</h3><p>Находки со ссылкой или шифром. И список: где искали и чего не нашли.</p></li>
-<li style="--i:2"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p>Готовим запрос. Агент звонит в архив, говорит, что он ИИ, и отдаёт запись.</p></li>
-<li style="--i:3"><img src="cut-6.webp" alt="Поезд идёт по мосту"><h3 class="f4">Заказы и сроки</h3><p>Все заказы в одной CRM. Помощник в Telegram напомнит, где ждём ответа.</p></li>
-<li style="--i:4" class="you"><img src="cut-2.webp" alt="Карта с дорогами и компас"><h3 class="f5">Сайт рода</h3><p>Карта, древо и фото вместо папки с PDF. Под вашим брендом. <a href="#family">Пример ↓</a></p></li>
+<li style="--i:0"><img src="cut-5.webp" alt="Руки разбирают старые бумаги и связки писем"><h3 class="f2">Разбор папок</h3><p>Сканы по папкам, без дублей</p></li>
+<li style="--i:1"><img src="cut-3.webp" alt="Архивная книга под лупой"><h3 class="f0">Поиск записей</h3><p>Находки со ссылкой или шифром</p></li>
+<li style="--i:2"><img src="cut-4.webp" alt="Старинный телефон и конверт"><h3 class="f3">Запросы и звонки</h3><p>Звоним и пишем в архивы</p></li>
+<li style="--i:3"><img src="cut-6.webp" alt="Поезд идёт по мосту"><h3 class="f4">Заказы и сроки</h3><p>Напомним, где ждём ответа</p></li>
+<li style="--i:4" class="you"><img src="cut-2.webp" alt="Карта с дорогами и компас"><h3 class="f5">Сайт рода</h3><p>Карта, древо и фото<br><a href="#family">Пример ↓</a></p></li>
 </ol>
-<div class="yours" id="terms"><b>Остаётся за вами</b><p>Клиент, проверка и подпись: выводы делает ваш специалист. Работаем под вашим брендом, материалы заказа берём только для работы по нему.</p></div>
+<div class="yours" id="terms"><b>Остаётся за вами</b><ul class="y"><li>Клиент</li><li>Проверка и подпись</li><li>Ваш бренд</li></ul></div>
 </section>
 
 
 <section class="proof" id="system">
-<div class="sys-top"><div><h2>Система для вашей команды</h2></div><p class="lead">Заказы, сканы и клиенты лежат в одной CRM. Помощник в Telegram напоминает о делах и подсказывает, где искать дальше.</p></div>
+<div class="sys-top"><div><h2>Система для вашей команды</h2></div></div>
 <div class="sys" id="sys" data-in>
 <div class="sys-dev">
 <div class="lap lap3d" role="img" aria-label="Пример интерфейса CRM на ноутбуке: поиск по фамилии, приходу и шифру дела, доска заказов по этапам от нового заказа до сдачи, статусы фактов. Имена вымышлены.">
@@ -520,54 +529,51 @@ footer{color:#fff;background:var(--ink)}
 <i class="ph-home"></i>
 </div></div>
 </figure>
-<p class="dev-cap"><b>На компьютере CRM,<br>в телефоне помощник</b></p>
 </div>
-<div class="kit" id="tools"><div><b>Уже работает</b><ul><li>CRM с этапами заказа</li><li>Помощник в Telegram</li><li>План поиска</li><li>Черновики запросов</li><li>Звонки ИИ-агента</li><li>Досье в PDF</li><li>Древо и GEDCOM</li></ul></div><div class="kit-r"><b>Сделаем под вас</b><ul><li>Поиск по нескольким базам</li><li>Чтение рукописей</li><li>Сайт и книга рода</li><li>ИИ-агент под задачу</li></ul></div></div>
+<div class="kit" id="tools"><div><b>Уже работает</b><ul><li>CRM с этапами заказа</li><li>Помощник в Telegram</li><li>План поиска и запросы</li><li>Звонки ИИ-агента</li><li>Досье, древо, GEDCOM</li></ul></div><div class="kit-r"><b>Сделаем под вас</b><ul><li>Поиск по базам</li><li>Чтение рукописей</li><li>Сайт и книга рода</li><li>Свой ИИ-агент</li></ul></div></div>
 </div>
-<p class="note">Пример интерфейса. Имена и данные вымышлены.</p>
 </section>
 
 
 <section class="rod" id="family">
-<div class="rod-h"><div><h2>Сайт рода</h2></div><p class="lead">Семья видит на карте, как расселялись предки. Собираем мы, отдаёте вы под своим брендом.</p></div>
+<div class="rod-h"><div><h2>Сайт рода</h2></div></div>
 <div class="rm" data-map="ru" role="group" aria-label="Карта расселения вымышленной семьи Ворониных: три ветви рода с 1684 года до наших дней"><noscript><img class="rm-pic" src="rod/map-ru.webp" width="1360" height="760" alt="Карта: из деревни Заречье три ветви семьи расходятся в 11 городов"></noscript></div>
-<div class="rod-f"><ul><li>Карта расселения</li><li>Древо</li><li>Люди и фото</li><li>Документы с шифрами</li><li>Вход для семьи по коду</li></ul><p class="rod-p">Цена после консультации</p><a class="cta" href="voroniny/">Открыть пример сайта →</a></div>
+<div class="rod-f"><ul><li>Карта и древо</li><li>Фото и документы</li><li>Вход для семьи по коду</li><li>Под вашим брендом</li></ul><a class="cta" href="voroniny/">Открыть пример сайта →</a></div>
 </section>
 
 
 <section class="price" id="price">
 <i class="cloud" style="width:300px;top:180px;animation-duration:110s;animation-delay:-40s" aria-hidden="true"></i><i class="cloud" style="width:220px;top:62%;animation-duration:140s;animation-delay:-100s" aria-hidden="true"></i>
-<div class="pr-head"><div><h2>Цены</h2></div><p class="lead">Консультация и 7-дневный пилот проекта — бесплатно. Цены на бирках — ориентир, точную называем после консультации.</p><img class="pr-bird" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"></div>
+<div class="pr-head"><div><h2>Цены</h2></div><img class="pr-bird" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"></div>
 <div class="pr-rail">
 <svg class="pr-tw" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 84 1000 4" vector-effect="non-scaling-stroke"/><path d="M0 4Q500 84 1000 4" vector-effect="non-scaling-stroke"/></svg>
 <ul class="pr-tags" tabindex="0" aria-label="Пять форматов по возрастанию цены">
-<li class="tg hot" data-in style="--k:0"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span>7 дней</span></p><p class="tg-band"><b>0 ₽</b></p><h3>Консультация и <span style="white-space:nowrap">7-дневный</span> пилот проекта</h3><ul class="dia" aria-label="Входит"><li>30 минут: находим, где уходит время</li><li>CRM и помощник на неделю на ваших заказах</li><li>План системы и точная цена</li></ul><p class="tg-out"><b>Не входит:</b> внедрение</p></div></div></li>
-<li class="tg us" data-in style="--k:1"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span>за заказ</span></p><p class="tg-band"><b>25 000 ₽</b></p><h3>Ресерч одного заказа</h3><ul class="dia" aria-label="Входит"><li>Один заказ или тупиковая ветка из вашей очереди</li><li>План поиска и запросы с шифром дела</li><li>Досье со статусами и GEDCOM</li></ul><p class="tg-out"><b>Не входит:</b> система для команды</p></div></div></li>
-<li class="tg team" data-in style="--k:2"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span>в месяц</span></p><p class="tg-band"><b><i>от </i>45 000 ₽</b></p><h3>ИИ-агент под запрос</h3><ul class="dia" aria-label="Входит"><li>Помощник в Telegram для команды</li><li>Напоминания, таблица, черновики запросов</li><li>Или агент под одну вашу задачу</li></ul><p class="tg-out"><b>Не входит:</b> CRM, ресерч</p></div></div></li>
-<li class="tg us" data-in style="--k:3"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span>за кейс</span></p><p class="tg-band"><b><i>от </i>75 000 ₽</b></p><h3>Кейс под ключ</h3><ul class="dia" aria-label="Входит"><li>Весь кейс под брендом агентства</li><li>Фонды, переписка и звонки в архивы</li><li>Сводка находок с шифрами дел и статусами</li><li>Ваш старший генеалог проверяет выводы и ведёт клиента</li></ul><p class="tg-out"><b>Не входит:</b> система для команды</p></div></div></li>
-<li class="tg team" data-in style="--k:4"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-no"><span>за внедрение</span></p><p class="tg-band"><b><i>от </i>120 000 ₽</b></p><h3>Система под агентство</h3><ul class="dia" aria-label="Входит"><li>CRM: заказы, имена, документы, задачи</li><li>Перенос вашей базы</li><li>Обучение команды и внедрение</li><li>Помощника подключаем к CRM</li></ul><p class="tg-out"><b>Не входит:</b> помощник (оплата помесячно), ресерч</p></div></div></li>
+<li class="tg hot" data-in style="--k:0"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-band"><b>0 ₽</b></p><h3>Пилот 7 дней</h3><ul class="dia" aria-label="Входит"><li>Созвон 30 минут</li><li>CRM и помощник</li><li>План и точная цена</li></ul><p class="tg-out"><b>Без внедрения</b></p></div></div></li>
+<li class="tg us" data-in style="--k:1"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-band"><b>25 000 ₽</b></p><h3>Один заказ</h3><ul class="dia" aria-label="Входит"><li>План поиска</li><li>Запросы в архивы</li><li>Досье и GEDCOM</li></ul><p class="tg-out"><b>Без системы</b></p></div></div></li>
+<li class="tg team" data-in style="--k:2"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-band"><b><i>от </i>45 000 ₽</b></p><h3>ИИ-агент, в месяц</h3><ul class="dia" aria-label="Входит"><li>Помощник в Telegram</li><li>Напоминания</li><li>Черновики запросов</li></ul><p class="tg-out"><b>Без CRM и ресерча</b></p></div></div></li>
+<li class="tg us" data-in style="--k:3"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-band"><b><i>от </i>75 000 ₽</b></p><h3>Кейс под ключ</h3><ul class="dia" aria-label="Входит"><li>Поиск и звонки</li><li>Находки с шифрами</li><li>Под вашим брендом</li></ul><p class="tg-out"><b>Без системы</b></p></div></div></li>
+<li class="tg team" data-in style="--k:4"><i class="peg" aria-hidden="true"></i><div class="tg-b"><div class="tg-i"><i class="tg-eye" aria-hidden="true"></i><p class="tg-band"><b><i>от </i>120 000 ₽</b></p><h3>Система агентства</h3><ul class="dia" aria-label="Входит"><li>CRM и перенос базы</li><li>Обучение команды</li><li>Связь с помощником</li></ul><p class="tg-out"><b>Помощник отдельно</b></p></div></div></li>
 </ul>
 </div>
-<div class="pr-note"><img class="pr-nb" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"><p>Архивные сборы и пошлины оплачиваются отдельно. Объём ветки и формат договора согласуем на созвоне.</p><a class="cta" href="#call">Записаться на созвон</a></div>
+<div class="pr-note"><img class="pr-nb" src="bird.webp" width="1560" height="1060" alt="" aria-hidden="true"><ul class="pts"><li>Цены ориентировочные, точная после созвона</li><li>Архивные сборы отдельно</li><li>Сайт рода: цена после созвона</li><li>Работаем и с частными клиентами</li></ul><a class="cta" href="#call">Записаться на созвон</a></div>
 </section>
 
 <section class="faq" id="faq">
 <div class="fq-top"><div><h2>Частые вопросы</h2></div></div>
 <div class="fq">
-<div class="fq-tabs" role="tablist" aria-label="Частые вопросы"><button type="button" role="tab" id="fqt1" aria-controls="fqp1" aria-selected="false" tabindex="-1"><b>1</b><span class="fq-l">У нас уже есть свои генеалоги — зачем нам система?</span><span class="fq-s">Свои генеалоги</span></button><button type="button" role="tab" id="fqt2" aria-controls="fqp2" aria-selected="false" tabindex="-1"><b>2</b><span class="fq-l">А если ИИ ошибётся или «додумает» родство?</span><span class="fq-s">Ошибки ИИ</span></button><button type="button" role="tab" id="fqt3" aria-controls="fqp3" aria-selected="false" tabindex="-1"><b>3</b><span class="fq-l">Что нужно для старта и что с данными клиентов?</span><span class="fq-s">Старт и данные</span></button></div>
+<div class="fq-tabs" role="tablist" aria-label="Частые вопросы"><button type="button" role="tab" id="fqt1" aria-controls="fqp1" aria-selected="false" tabindex="-1"><b>1</b><span class="fq-l">Свои генеалоги</span><span class="fq-s">Свои генеалоги</span></button><button type="button" role="tab" id="fqt2" aria-controls="fqp2" aria-selected="false" tabindex="-1"><b>2</b><span class="fq-l">Ошибки ИИ</span><span class="fq-s">Ошибки ИИ</span></button><button type="button" role="tab" id="fqt3" aria-controls="fqp3" aria-selected="false" tabindex="-1"><b>3</b><span class="fq-l">Старт и данные</span><span class="fq-s">Старт и данные</span></button></div>
 <div class="fq-f">
-<div class="fq-p" role="tabpanel" id="fqp1" aria-labelledby="fqt1" tabindex="0"><img src="cut-5.webp" width="504" height="504" alt=""><div><h3>У нас уже есть свои генеалоги — зачем нам система?</h3><p>Мы не заменяем старшего исследователя, а снимаем с него рутину: учёт заказов, напоминания, варианты фамилии, таблицу находок без дублей и черновики запросов. Специалист занимается экспертизой и клиентами.</p></div></div>
-<div class="fq-p" role="tabpanel" id="fqp2" aria-labelledby="fqt2" tabindex="0"><img src="cut-3.webp" width="504" height="504" alt=""><div><h3>А если ИИ ошибётся или «додумает» родство?</h3><p>Каждый факт в досье получает статус: «доказано» (есть шифр или скан), «вероятно», «рассказ» или «гипотеза». ИИ не выдаёт догадку за факт, а итоговое заключение всегда проверяет ваш человек.</p></div></div>
-<div class="fq-p" role="tabpanel" id="fqp3" aria-labelledby="fqt3" tabindex="0"><img src="cut-2.webp" width="504" height="504" alt=""><div><h3>Что нужно для старта и что с данными клиентов?</h3><p>Созвон на 30 минут, примеры заказов и заметок, а также пара человек из команды, которые попробуют систему. Режим хранения и конфиденциальность фиксируем в договоре до старта.</p></div></div>
-<a class="fq-pc" href="https://t.me/aistudio_max" target="_blank" rel="noopener noreferrer"><span class="fq-ps" aria-hidden="true"><img src="cut-4.webp" width="504" height="504" alt=""></span><svg class="fq-pm" viewBox="0 0 130 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="6.6" textLength="32" lengthAdjust="spacingAndGlyphs" fill="currentColor">GENMETRIKA</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">ВОПРОС</text></svg><b>Не нашли ответ?</b><span>Напишите в Telegram</span><span class="cta">@aistudio_max →</span></a>
+<div class="fq-p" role="tabpanel" id="fqp1" aria-labelledby="fqt1" tabindex="0"><img src="cut-5.webp" width="504" height="504" alt=""><div><h3>Зачем система, если есть генеалоги?</h3><ul class="pts"><li>Ведёт заказы и напоминает</li><li>Убирает дубли в находках</li><li>Готовит черновики запросов</li></ul></div></div>
+<div class="fq-p" role="tabpanel" id="fqp2" aria-labelledby="fqt2" tabindex="0"><img src="cut-3.webp" width="504" height="504" alt=""><div><h3>А если ИИ ошибётся?</h3><ul class="pts"><li>У каждого факта есть статус</li><li>«Доказано» только с шифром или сканом</li><li>Вывод проверяет ваш человек</li></ul></div></div>
+<div class="fq-p" role="tabpanel" id="fqp3" aria-labelledby="fqt3" tabindex="0"><img src="cut-2.webp" width="504" height="504" alt=""><div><h3>Что нужно для старта?</h3><ul class="pts"><li>Созвон на 30 минут</li><li>Примеры заказов и два человека</li><li>Хранение данных прописываем в договоре</li></ul></div></div>
+<a class="fq-pc" href="https://t.me/aistudio_max" target="_blank" rel="noopener noreferrer"><span class="fq-ps" aria-hidden="true"><img src="cut-4.webp" width="504" height="504" alt=""></span><svg class="fq-pm" viewBox="0 0 130 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-dasharray="2 3"/><path d="M62 18q8-5 16 0t16 0 16 0 16 0M62 32q8-5 16 0t16 0 16 0 16 0M62 46q8-5 16 0t16 0 16 0 16 0"/></g><text x="32" y="30" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="6.6" textLength="32" lengthAdjust="spacingAndGlyphs" fill="currentColor">GENMETRIKA</text><text x="32" y="41" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="currentColor">ВОПРОС</text></svg><b>Не нашли ответ?</b><span class="cta">@aistudio_max →</span></a>
 </div>
 </div>
 </section>
 
 <section class="call" id="call">
-<div class="cl-t"><h2>Начнём с консультации</h2><p class="lead">Созвон и неделя пилота бесплатны.</p>
-<ol class="path" id="pilot"><li><b>Созвон, 30 минут</b>Показываете, как ведёте заказы.</li><li><b>Пилот, 7 дней</b>CRM и помощник на ваших заказах.</li><li><b>План и точная цена</b>Решаете, идти ли дальше.</li></ol></div>
-<div class="cl-wall"><div class="cw5" id="cw5" role="group" aria-label="Выберите день и время созвона, время московское"><p class="cw-t"><b>Выберите время созвона</b><span>30 минут · бесплатно · время московское</span></p></div></div>
+<div class="cl-t"><h2>Начнём с консультации</h2><ol class="path" id="pilot"><li><b>Созвон 30 минут, бесплатно</b></li><li><b>Пилот 7 дней, бесплатно</b></li><li><b>План и точная цена</b></li></ol></div>
+<div class="cl-wall"><div class="cw5" id="cw5" role="group" aria-label="Выберите день и время созвона, время московское"><p class="cw-t"><b>Выберите время созвона</b><span>Время московское</span></p></div></div>
 <div class="sumt"><b id="cl-pick" aria-live="polite">Напишите удобное время</b><a class="cta" id="bk-tg" href="https://t.me/aistudio_max" target="_blank" rel="noopener noreferrer">Написать в Telegram</a><a class="cl-cal" href="https://calendly.com/thegreatgatsby456/30min" target="_blank" rel="noopener noreferrer">или выбрать время в Calendly →</a><span class="rub" id="booked" hidden>Выбрано</span></div>
 </section>
 </main>
@@ -578,7 +584,7 @@ footer{color:#fff;background:var(--ink)}
 <svg class="f-flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 100 100 0"/></svg>
 <div class="f-seal" aria-hidden="true"><svg class="symbol"><use href="#g"/></svg><b>GENMETRIKA</b></div>
 <div class="ft">
-<div class="f-brand"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><p>Помогаем генеалогическим агентствам наладить операционную работу: заказы, архивы, база и команда.</p><a class="cta" href="#call">Записаться на созвон</a></div>
+<div class="f-brand"><a class="wordmark" href="#top"><svg class="symbol" aria-hidden="true"><use href="#g"/></svg>GENMETRIKA</a><a class="cta" href="#call">Записаться на созвон</a></div>
 <nav aria-label="Страница"><b>Страница</b><a href="#split">Что берём</a><a href="#system">Система</a><a href="#family">Сайт рода</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
 <nav aria-label="Связь"><b>Связь</b><a href="https://t.me/aistudio_max" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:hello@genmetrika.com">hello@genmetrika.com</a><a href="#call">Созвон 30 минут</a></nav>
 </div>
