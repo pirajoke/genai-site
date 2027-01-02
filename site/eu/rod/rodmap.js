@@ -4,9 +4,9 @@
 const BASE = document.currentScript.src.replace(/[^/]*$/, ''), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ru3 = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
 const WORDS = {
-  ru: { gen: n => ru3(n, 'поколение', 'поколения', 'поколений'), ppl: n => ru3(n, 'человек', 'человека', 'человек'), plc: n => ru3(n, 'место', 'места', 'мест'), small: ' чел.', leaves: y => `Уйдёт из деревни в ${y} году.`, play: 'Пустить время', pause: 'Пауза', again: 'Сначала', year: 'Год' },
-  fr: { gen: n => n === 1 ? 'génération' : 'générations', ppl: n => n === 1 ? 'personne' : 'personnes', plc: n => n === 1 ? 'lieu' : 'lieux', small: ' pers.', leaves: y => `Quittera le village en ${y}.`, play: 'Lancer le temps', pause: 'Pause', again: 'Recommencer', year: 'Année' },
-  en: { gen: n => n === 1 ? 'generation' : 'generations', ppl: n => n === 1 ? 'person' : 'people', plc: n => n === 1 ? 'place' : 'places', small: ' people', leaves: y => `Will leave the village in ${y}.`, play: 'Start the clock', pause: 'Pause', again: 'Start again', year: 'Year' },
+  ru: { gen: n => ru3(n, 'поколение', 'поколения', 'поколений'), ppl: n => ru3(n, 'человек', 'человека', 'человек'), plc: n => ru3(n, 'место', 'места', 'мест'), small: ' чел.', leaves: y => `Уйдёт из деревни в ${y} году.`, play: 'Пустить время', pause: 'Пауза', again: 'Сначала', year: 'Год', son: 'Включить музыку', soff: 'Выключить музыку' },
+  fr: { gen: n => n === 1 ? 'génération' : 'générations', ppl: n => n === 1 ? 'personne' : 'personnes', plc: n => n === 1 ? 'lieu' : 'lieux', small: ' pers.', leaves: y => `Quittera le village en ${y}.`, play: 'Lancer le temps', pause: 'Pause', again: 'Recommencer', year: 'Année', son: 'Activer la musique', soff: 'Couper la musique' },
+  en: { gen: n => n === 1 ? 'generation' : 'generations', ppl: n => n === 1 ? 'person' : 'people', plc: n => n === 1 ? 'place' : 'places', small: ' people', leaves: y => `Will leave the village in ${y}.`, play: 'Start the clock', pause: 'Pause', again: 'Start again', year: 'Year', son: 'Turn music on', soff: 'Turn music off' },
 };
 let geo;
 const load = f => fetch(BASE + f).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); });
@@ -18,7 +18,7 @@ document.querySelectorAll('.rm').forEach(root => {
 });
 function boot(root, D) {
   const L10 = WORDS[root.dataset.map], lane = n => `<div class="rm-ln gl" data-b="${n}"><i class="rm-bar"></i><div class="crd"></div></div>`;
-  root.innerHTML = `<canvas aria-hidden="true"></canvas><div class="rm-o"></div><div class="rm-ui"><div class="rm-yr gl"><b>1684</b><div><p></p><div class="rm-n"></div></div></div><div class="rm-ls">${lane(0) + lane(1) + lane(2)}</div><div class="rm-t gl"><button type="button" class="rm-play"></button><div class="rm-tl"><div class="rm-sg"></div><div class="rm-sg on"></div><input class="rm-r" type="range" min="0" max="1000" step="1" value="0" aria-label="${L10.year}"><div class="rm-ys">${[1684, 1811, 1854, 1890, 1910, 2026].map(y => `<button type="button" tabindex="-1">${y}</button>`).join('')}</div></div></div></div>`;
+  root.innerHTML = `<canvas aria-hidden="true"></canvas><div class="rm-o"></div><div class="rm-ui"><div class="rm-yr gl"><b>1684</b><div><p></p><div class="rm-n"></div></div></div><div class="rm-ls">${lane(0) + lane(1) + lane(2)}</div><div class="rm-t gl"><button type="button" class="rm-play"></button><div class="rm-tl"><div class="rm-sg"></div><div class="rm-sg on"></div><input class="rm-r" type="range" min="0" max="1000" step="1" value="0" aria-label="${L10.year}"><div class="rm-ys">${[1684, 1811, 1854, 1890, 1910, 2026].map(y => `<button type="button" tabindex="-1">${y}</button>`).join('')}</div></div><button type="button" class="rm-snd"></button></div></div>`;
   D.legs.forEach(l => { if (l.img) l.img = BASE + l.img; });
   const $ = s => root.querySelector(s), cv = $('canvas'), g = cv.getContext('2d'), ov = $('.rm-o'), rg = $('.rm-r'), ui = $('.rm-ui');
   const DUR = 34;
@@ -79,17 +79,31 @@ function boot(root, D) {
   function follow(dt) { const t = target(cl(u + (play ? .012 : 0))); if (!cam || calm) { cam = t; vel = { x: 0, y: 0, w: 0 }; return 0; } let m = 0; const w = 4.2, n = Math.max(1, Math.ceil(dt / .008)), h = dt / n; for (const k of ['x', 'y', 'w']) { for (let i = 0; i < n; i++) { vel[k] += (w * w * (t[k] - cam[k]) - 2 * w * vel[k]) * h; cam[k] += vel[k] * h; } const sc = k === 'w' ? 400 : 1; m += Math.abs(t[k] - cam[k]) * sc + Math.abs(vel[k]) * sc * .2; } return m; }
   function tick(t) {
     raf = 0; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; speed += ((play ? 1 : 0) - speed) * (1 - Math.exp(-dt * 5)); if (!play && speed < .01) speed = 0; // play and pause ease in and out
-    if (seek) { const p = cl((seek.t += dt) / seek.d); u = mix(seek.a, seek.b, ss(p)); if (p >= 1) { seek = null; icon(); } } else if (speed) { u += dt / DUR * speed; if (u >= 1) { u = 1; speed = 0; stop(); } }
+    if (seek) { const p = cl((seek.t += dt) / seek.d); u = mix(seek.a, seek.b, ss(p)); if (p >= 1) { seek = null; icon(); } } else if (speed) { u += dt / DUR * speed; if (u >= 1) { u = 1; speed = 0; stop(); } else music.sync(); }
     const m = follow(dt); draw(); hud(); if (play || speed || seek || m > .05) wake();
   }
   function wake() { if (!raf && W) raf = requestAnimationFrame(tick); }
   const icon = () => { $('.rm-play').innerHTML = play ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : u >= 1 ? '<svg viewBox="0 0 24 24"><path d="M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>'; $('.rm-play').setAttribute('aria-label', play ? L10.pause : u >= 1 ? L10.again : L10.play); };
-  function stop() { play = false; icon(); }
-  function start() { if (u >= 1) return go(0, true); play = true; seek = null; last = performance.now(); icon(); wake(); }
-  function go(v, then) { stop(); speed = 0; seek = { a: u, b: v, t: 0, d: calm ? .01 : cl(Math.abs(v - u) * 8, 1.2, 4) }; last = performance.now(); if (then) setTimeout(() => { if (vis && !play && u < .02) start(); }, seek.d * 1000 + 500); wake(); }
+  // Music box (rod-music.mp3, 34 s like the clock, made by shot/music.py). It sounds only after a press of ▶ or of the speaker, never by itself; the file loads at that moment.
+  // The melody follows the clock: start, pause, another year. At the end the last chord rings out.
+  const music = (() => {
+    const btn = $('.rm-snd'), A = window.AudioContext || window.webkitAudioContext; let ac = null, buf = null, src = null, on = false, off = false, turn = 0, t0 = 0;
+    const face = () => { btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/>${on ? '<path class="w" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 5.8a9 9 0 0 1 0 12.4"/>' : '<path class="w" d="m16.5 9.5 5 5m0-5-5 5"/>'}</svg>`; btn.title = on ? L10.soff : L10.son; btn.setAttribute('aria-label', btn.title); btn.classList.toggle('on', on); btn.classList.toggle('ask', play && !on && !off); };
+    const file = () => buf ||= fetch(new URL('../../rod-music.mp3', BASE)).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(b => new Promise((y, n) => ac.decodeAudioData(b, y, n)));
+    const hush = (d = .35) => { turn++; if (!src) return; const { n, g } = src, t = ac.currentTime; src = null; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + d); n.stop(t + d + .05); };
+    const begin = () => { hush(.12); face(); if (!on || !play || document.hidden) return; const my = turn;
+      file().then(b => { if (my !== turn || !play) return; const n = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime, a = u * DUR; n.buffer = b; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + (a < .5 ? .03 : .5)); n.connect(g).connect(ac.destination); n.start(t, a); t0 = t - a; src = { n, g }; }).catch(() => { buf = null; on = false; face(); }); };
+    const allow = () => { if (!A) return; ac ||= new A(); if (ac.state !== 'running') ac.resume(); on = true; off = false; face(); }; // inside a press: browsers let sound start only there
+    btn.hidden = !A; face(); btn.onclick = () => { if (on) { on = false; off = true; hush(); face(); } else { allow(); play ? begin() : start(); } };
+    document.addEventListener('visibilitychange', () => document.hidden ? hush() : begin());
+    return { begin, hush, press: () => { if (!off) allow(); }, sync: () => { if (src && ac.state === 'running' && Math.abs(ac.currentTime - t0 - u * DUR) > .7) begin(); } }; // a slow device falls behind: catch up
+  })();
+  function stop() { if (u < 1) music.hush(); play = false; icon(); }
+  function start() { if (u >= 1) return go(0, true); play = true; seek = null; last = performance.now(); icon(); wake(); music.begin(); }
+  function go(v, then) { stop(); music.hush(); speed = 0; seek = { a: u, b: v, t: 0, d: calm ? .01 : cl(Math.abs(v - u) * 8, 1.2, 4) }; last = performance.now(); if (then) setTimeout(() => { if (vis && !play && u < .02) start(); }, seek.d * 1000 + 500); wake(); }
   const paint = () => { ['a', 'b', 'c'].forEach((k, i) => root.style.setProperty('--c' + i, C.c[i])); };
   root.rmSet = v => { stop(); speed = 0; u = v; seek = null; cam = target(u); vel = { x: 0, y: 0, w: 0 }; draw(); hud(); icon(); }; root.rmPlay = start; root.rmDraw = draw;
-  $('.rm-play').onclick = () => play ? stop() : start(); rg.oninput = () => { stop(); speed = 0; seek = null; u = rg.value / 1000; icon(); last = performance.now(); wake(); };
+  $('.rm-play').onclick = () => { if (play) return stop(); music.press(); start(); }; rg.oninput = () => { stop(); music.hush(); speed = 0; seek = null; u = rg.value / 1000; icon(); last = performance.now(); wake(); };
   root.querySelectorAll('.rm-ys button').forEach(b => { const v = U(+b.textContent); b.style.left = v * 100 + '%'; b.onclick = () => go(v); });
   root.querySelectorAll('.rm-sg').forEach(e => e.innerHTML = legs.map(l => `<i data-b="${l.br}" style="left:${l.ua * 100}%;width:${(l.ub - l.ua) * 100}%;top:${3 + l.br * 6}px"></i>`).join(''));
   const fit = () => { const b = root.getBoundingClientRect(); if (!b.width || !cv.isConnected) return; W = b.width; H = b.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); wide = W > 1080; const y = $('.rm-yr').getBoundingClientRect(), l = $('.rm-ls').getBoundingClientRect(); safe = wide ? { l: 0, r: b.right - l.left, t: 0, b: b.bottom - $('.rm-t').getBoundingClientRect().top } : { l: 0, r: 0, t: y.bottom - b.top, b: b.bottom - l.top }; cam = target(u); vel = { x: 0, y: 0, w: 0 }; draw(); hud(); };
